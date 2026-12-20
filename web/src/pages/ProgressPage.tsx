@@ -16,7 +16,6 @@ import {
   List,
   ListItem,
   ListItemText,
-  LinearProgress,
   Paper,
   Stack,
   Typography,
@@ -27,7 +26,7 @@ import { ApiError, getProgress, importMatrix, syncSkillMatrix, type MatrixImport
 import { EmptyState, ErrorState, LoadingState } from '../components/AsyncState';
 import { useAsyncResource } from '../hooks/useAsyncResource';
 import { useKeycloakAuth } from '../hooks/useKeycloakAuth';
-import { formatDate, progressPercent } from '../utils/format';
+import { formatDate } from '../utils/format';
 
 const MAX_MATRIX_UPLOAD_BYTES = 5 * 1024 * 1024;
 
@@ -50,7 +49,7 @@ function StatBox({ label, value }: { label: string; value: string }) {
   );
 }
 
-/** Экран прогресса: официальный план матрицы, компетенции, категории и пробелы. */
+/** Экран прогресса: только официальные данные матрицы компетенций. */
 export function ProgressPage() {
   const resource = useAsyncResource((signal) => getProgress(signal), []);
   const auth = useKeycloakAuth();
@@ -137,26 +136,20 @@ export function ProgressPage() {
   }
 
   const progress = resource.data;
-  if (
-    !progress.official &&
-    progress.categories.length === 0 &&
-    progress.studying.length === 0 &&
-    progress.confirmed.length === 0
-  ) {
+  const official = progress.official;
+  if (!official && progress.studying.length === 0 && progress.confirmed.length === 0) {
     return (
       <EmptyState
-        title="Пока нет данных о прогрессе"
-        text="Проверьте профиль и цель: категории и компетенции появятся после загрузки данных."
+        title="Пока нет официальных данных о прогрессе"
+        text="Войдите через Keycloak и нажмите «Обновить из матрицы», чтобы получить официальный план и компетенции."
         action={
-          <Button variant="contained" onClick={resource.reload}>
-            Повторить
+          <Button variant="outlined" startIcon={<LoginIcon />} onClick={auth.login}>
+            Войти через Keycloak
           </Button>
         }
       />
     );
   }
-
-  const official = progress.official;
 
   return (
     <Stack spacing={3}>
@@ -167,7 +160,7 @@ export function ProgressPage() {
       >
         <Box>
           <Typography variant="caption" color="text.secondary" sx={{ textTransform: 'uppercase', letterSpacing: 1 }}>
-            Цель: {progress.targetLevel}
+            Цель: {official?.plannedLevel || progress.targetLevel}
           </Typography>
           <Typography variant="h1">Прогресс к цели</Typography>
         </Box>
@@ -233,11 +226,6 @@ export function ProgressPage() {
         </Alert>
       )}
       {matrixError && <Alert severity="error">{matrixError}</Alert>}
-      {progress.alerts.map((alert) => (
-        <Alert key={alert} severity="warning">
-          {alert}
-        </Alert>
-      ))}
 
       {official && (
         <Paper variant="outlined" sx={{ p: 2.5 }}>
@@ -260,14 +248,32 @@ export function ProgressPage() {
                 value={`${official.remainsMain} осн. / ${official.remainsAdditional} доп.`}
               />
             </Box>
-            <Typography variant="body2" color="text.secondary">
-              Не хватает компетенций: {official.missingCompetences}
-              {official.missingClusters.length > 0
-                ? ` · кластеры: ${official.missingClusters.join(', ')}`
-                : ''}
-            </Typography>
           </Stack>
         </Paper>
+      )}
+
+      {official && (
+        <Box component="section" aria-label="Пробелы официального плана">
+          <Stack spacing={1.5}>
+            <Typography variant="h2">Пробелы</Typography>
+            <Paper variant="outlined" sx={{ p: 2 }}>
+              <Stack spacing={1.5}>
+                <Typography variant="body2">
+                  Не хватает компетенций: <strong>{official.missingCompetences}</strong>
+                </Typography>
+                {official.missingClusters.length === 0 ? (
+                  <Typography color="text.secondary">Пробелов по кластерам нет.</Typography>
+                ) : (
+                  <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
+                    {official.missingClusters.map((cluster) => (
+                      <Chip key={cluster} size="small" label={cluster} />
+                    ))}
+                  </Stack>
+                )}
+              </Stack>
+            </Paper>
+          </Stack>
+        </Box>
       )}
 
       <Box component="section" aria-label="Компетенции на изучении">
@@ -338,92 +344,6 @@ export function ProgressPage() {
           )}
         </AccordionDetails>
       </Accordion>
-
-      <Box component="section" aria-label="Уровни">
-        <Box sx={statGridSx}>
-          <StatBox label="Утверждён" value={progress.approvedLevel ?? 'Не определён'} />
-          <StatBox label="Заработан" value={progress.earnedLevel} />
-          <StatBox label="Следующий" value={progress.nextLevel ?? '—'} />
-          <StatBox label="Цель" value={progress.targetLevel} />
-        </Box>
-      </Box>
-
-      <Box component="section">
-        <Stack spacing={1.5}>
-          <Typography variant="h2">Категории</Typography>
-          <Box
-            sx={{
-              display: 'grid',
-              gridTemplateColumns: {
-                xs: '1fr',
-                sm: 'repeat(2, minmax(0, 1fr))',
-                lg: 'repeat(4, minmax(0, 1fr))',
-              },
-              gap: 1.5,
-            }}
-          >
-            {progress.categories.map((category) => {
-              const percent = progressPercent(category.score, category.targetThreshold);
-              return (
-                <Card key={category.id} variant="outlined">
-                  <CardContent sx={{ display: 'flex', flexDirection: 'column', gap: 1.25 }}>
-                    <Stack direction="row" spacing={1} sx={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>
-                      <Typography variant="h3">{category.name}</Typography>
-                      {!category.affectsLevel && <Chip size="small" label="не влияет на уровень" />}
-                    </Stack>
-                    <Typography variant="body2">
-                      <Box component="span" sx={{ fontWeight: 700, fontSize: '1.1rem' }}>
-                        {category.score}
-                      </Box>{' '}
-                      / {category.targetThreshold} баллов
-                    </Typography>
-                    <LinearProgress
-                      variant="determinate"
-                      value={percent}
-                      aria-label={`${category.name}: ${percent}%`}
-                    />
-                    <Typography variant="body2" color="text.secondary">
-                      Не хватает компетенций: {category.missing}
-                      {category.nextThreshold !== null
-                        ? ` · порог следующего уровня: ${category.nextThreshold}`
-                        : ''}
-                    </Typography>
-                  </CardContent>
-                </Card>
-              );
-            })}
-          </Box>
-        </Stack>
-      </Box>
-
-      <Box component="section">
-        <Stack spacing={1.5}>
-          <Typography variant="h2">Пробелы</Typography>
-          <Paper variant="outlined" sx={{ p: 2 }}>
-            <Stack spacing={1.5}>
-              <Typography variant="body2">
-                Всего: <strong>{progress.missing.total}</strong> · изучается:{' '}
-                {progress.missing.byStatus.studying} · не начато:{' '}
-                {progress.missing.byStatus.not_started}
-              </Typography>
-              {progress.missing.byCluster.length === 0 ? (
-                <Typography color="text.secondary">Пробелов по кластерам нет.</Typography>
-              ) : (
-                <List dense disablePadding>
-                  {progress.missing.byCluster.map((cluster, index) => (
-                    <ListItem key={cluster.cluster} disableGutters divider={index < progress.missing.byCluster.length - 1}>
-                      <ListItemText
-                        primary={cluster.cluster}
-                        secondary={`${cluster.total} всего · ${cluster.studying} изучается · ${cluster.notStarted} не начато`}
-                      />
-                    </ListItem>
-                  ))}
-                </List>
-              )}
-            </Stack>
-          </Paper>
-        </Stack>
-      </Box>
     </Stack>
   );
 }

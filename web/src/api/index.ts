@@ -1,5 +1,6 @@
 export {
   ApiError,
+  deleteTask,
   getEvidencePack,
   getEvidencePackMarkdown,
   getEvidencePlan,
@@ -16,6 +17,7 @@ export type {
   Artifact,
   CategoryProgress,
   ClusterGap,
+  DeleteTaskResult,
   EvidenceAction,
   EvidenceFile,
   EvidenceItem,

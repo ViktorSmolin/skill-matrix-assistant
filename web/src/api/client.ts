@@ -1,4 +1,5 @@
 import type {
+  DeleteTaskResult,
   EvidencePack,
   EvidencePlan,
   ImportSummary,
@@ -79,7 +80,7 @@ function mapRequestError(error: unknown, timedOut: boolean): never {
 }
 
 interface RequestOptions {
-  method?: 'GET' | 'POST';
+  method?: 'GET' | 'POST' | 'DELETE';
   body?: unknown;
   signal?: AbortSignal;
   parse?: 'json' | 'text';
@@ -162,6 +163,11 @@ export function getTasks(signal?: AbortSignal): Promise<{ items: TaskCard[] }> {
 /** Загружает карточку рабочей задачи; taskId кодируется в URL. */
 export function getTask(taskId: string, signal?: AbortSignal): Promise<TaskCard> {
   return request<TaskCard>(taskPath(taskId), { signal });
+}
+
+/** Удаляет рабочую задачу по id; taskId кодируется в URL. */
+export function deleteTask(taskId: string, signal?: AbortSignal): Promise<DeleteTaskResult> {
+  return request<DeleteTaskResult>(taskPath(taskId), { method: 'DELETE', signal });
 }
 
 /** Импортирует задачи из JSON-массива или объекта с полем tasks. */

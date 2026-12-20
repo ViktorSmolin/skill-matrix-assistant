@@ -40,6 +40,7 @@ SPA на React 19 + Vite поверх Fastify API: прогресс, задач�
 
 - `vitest.config.ts`: `testTimeout` поднят с 15 с до 45 с из-за параллельного запуска тяжёлых CLI/server-main тестов вместе с веб-тестами; обосновано в `architecture.md`.
 - Дополнительно к §5: добавлены `web/src/__tests__/client.test.ts`, JSDoc к публичным экспортам, WIG-правки (`skip-link`, `prefers-reduced-motion`, атрибуты полей, `theme-color`); контракты API и сервера не менялись.
+- По отдельному запросу пользователя после реализации добавлено удаление рабочей задачи: `DELETE /api/tasks/:taskId`, кнопки «Удалить» с подтверждением в списке и карточке задачи; вне §2 исходного scope, покрыто `tests/server-api.test.ts`.
 
 ### Follow-up
 

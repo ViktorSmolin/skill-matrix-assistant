@@ -406,6 +406,17 @@ ol {
   color: var(--text);
 }
 
+.btn.danger {
+  background: var(--surface);
+  border-color: #e3b3b3;
+  color: var(--danger);
+}
+
+.btn.danger:hover:not(:disabled) {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
 .btn.ghost {
   background: transparent;
   color: var(--text-muted);

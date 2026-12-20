@@ -1,4 +1,5 @@
-import { getTask, getTaskMatches, type Artifact } from '../api';
+import { useState } from 'react';
+import { deleteTask, getTask, getTaskMatches, type Artifact } from '../api';
 import { EmptyState, ErrorState, LoadingState } from '../components/AsyncState';
 import { VerdictBadge } from '../components/StatusBadge';
 import { useAsyncResource } from '../hooks/useAsyncResource';
@@ -33,6 +34,8 @@ export function TaskDetailPage({ taskId }: { taskId: string }) {
     ]);
     return { task, matches };
   }, [taskId]);
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
 
   if (resource.status === 'loading') return <LoadingState label="Загружаем задачу и матчи…" />;
   if (resource.status === 'error') {
@@ -47,6 +50,22 @@ export function TaskDetailPage({ taskId }: { taskId: string }) {
 
   const { task, matches } = resource.data;
   const safeTaskUrl = safeHttpUrl(task.url);
+
+  async function handleDelete(): Promise<void> {
+    if (deleting) return;
+    if (!window.confirm(`Удалить задачу ${task.taskId}? Действие нельзя отменить.`)) return;
+    setDeleteError(null);
+    setDeleting(true);
+    try {
+      await deleteTask(task.taskId);
+      window.location.hash = '#/tasks';
+    } catch (error) {
+      setDeleteError(
+        error instanceof Error ? error.message : 'Не удалось удалить задачу. Попробуйте ещё раз.',
+      );
+      setDeleting(false);
+    }
+  }
 
   return (
     <div className="page">
@@ -64,10 +83,26 @@ export function TaskDetailPage({ taskId }: { taskId: string }) {
             {task.project} · source: {task.source} · обновлена {formatDate(task.updatedAt)}
           </p>
         </div>
-        <a className="btn secondary" href="#/tasks">
-          ← К задачам
-        </a>
+        <div className="actions">
+          <a className="btn secondary" href="#/tasks">
+            ← К задачам
+          </a>
+          <button
+            type="button"
+            className="btn danger"
+            onClick={() => void handleDelete()}
+            disabled={deleting}
+          >
+            {deleting ? 'Удаляем…' : 'Удалить задачу'}
+          </button>
+        </div>
       </header>
+
+      {deleteError && (
+        <p className="alert alert-error" role="alert">
+          {deleteError}
+        </p>
+      )}
 
       <div className="badge-row">
         <span className="badge">{task.projectType}</span>

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
-import { getTasks, importTasks, type ImportSummary, type TaskCard } from '../api';
+import { deleteTask, getTasks, importTasks, type ImportSummary, type TaskCard } from '../api';
 import { EmptyState, ErrorState, LoadingState } from '../components/AsyncState';
 import { useAsyncResource } from '../hooks/useAsyncResource';
 import { taskHash } from '../routing';
@@ -16,7 +16,13 @@ function isImportPayload(payload: unknown): boolean {
   );
 }
 
-function TaskListItem({ task }: { task: TaskCard }) {
+interface TaskListItemProps {
+  task: TaskCard;
+  deleting: boolean;
+  onDelete: (task: TaskCard) => void;
+}
+
+function TaskListItem({ task, deleting, onDelete }: TaskListItemProps) {
   return (
     <article className="card task-card">
       <div className="task-card-main">
@@ -28,9 +34,19 @@ function TaskListItem({ task }: { task: TaskCard }) {
             {task.taskId} · {task.project} · обновлена {formatDate(task.updatedAt)}
           </p>
         </div>
-        <a className="btn secondary" href={taskHash(task.taskId)}>
-          Открыть
-        </a>
+        <div className="actions">
+          <a className="btn secondary" href={taskHash(task.taskId)}>
+            Открыть
+          </a>
+          <button
+            type="button"
+            className="btn danger"
+            onClick={() => onDelete(task)}
+            disabled={deleting}
+          >
+            {deleting ? 'Удаляем…' : 'Удалить'}
+          </button>
+        </div>
       </div>
       <div className="badge-row">
         <span className="badge">{task.projectType}</span>
@@ -55,6 +71,25 @@ export function TasksPage() {
   const [fileError, setFileError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [summary, setSummary] = useState<ImportSummary | null>(null);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
+
+  async function handleDelete(task: TaskCard): Promise<void> {
+    if (deletingId) return;
+    if (!window.confirm(`Удалить задачу ${task.taskId}? Действие нельзя отменить.`)) return;
+    setDeleteError(null);
+    setDeletingId(task.taskId);
+    try {
+      await deleteTask(task.taskId);
+      resource.reload();
+    } catch (error) {
+      setDeleteError(
+        error instanceof Error ? error.message : 'Не удалось удалить задачу. Попробуйте ещё раз.',
+      );
+    } finally {
+      setDeletingId(null);
+    }
+  }
 
   useEffect(
     () => () => {
@@ -187,6 +222,12 @@ export function TasksPage() {
         </div>
       )}
 
+      {deleteError && (
+        <p className="alert alert-error" role="alert">
+          {deleteError}
+        </p>
+      )}
+
       {panelOpen && (
         <section className="panel import-panel" aria-label="Импорт задач">
           <div className="panel-header">
@@ -274,7 +315,12 @@ export function TasksPage() {
           <p className="muted">Найдено задач: {tasks.length}</p>
           <div className="task-list">
             {tasks.map((task) => (
-              <TaskListItem key={task.taskId} task={task} />
+              <TaskListItem
+                key={task.taskId}
+                task={task}
+                deleting={deletingId === task.taskId}
+                onDelete={(item) => void handleDelete(item)}
+              />
             ))}
           </div>
         </section>

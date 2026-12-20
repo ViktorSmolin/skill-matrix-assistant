@@ -62,7 +62,7 @@ npm run dev:web
 
 UI откроется на `http://localhost:5173`; запросы `/api` проксируются на `http://127.0.0.1:3000` (переопределяется через `VITE_API_PROXY_TARGET` в `.env`). Для ручной проверки подготовьте `APP_DATA_DIR` с копиями `tests/fixtures/profile.seed.json`, `goal.seed.json`, `tasks.seed.json`.
 
-Экраны: «Прогресс», «Задачи» (список и импорт JSON), «Задача и матчи», «Пакет доказательств» (скачивание Markdown и копирование комментария). Переходы на задачу и пакет используют hash-маршруты и кодируют `taskId` с `#`: `#/tasks/AB%231001`.
+Экраны: «Прогресс», «Задачи» (список, импорт JSON и удаление с подтверждением), «Задача и матчи», «Пакет доказательств» (скачивание Markdown и копирование комментария). Переходы на задачу и пакет используют hash-маршруты и кодируют `taskId` с `#`: `#/tasks/AB%231001`.
 
 Сборка и предпросмотр:
 
@@ -91,7 +91,7 @@ docker compose up --build -d
 - `GET /health`, `GET /ready`
 - `GET /api/progress`
 - `GET /api/criteria`, `GET /api/criteria/:id`
-- `GET /api/tasks`, `GET /api/tasks/:taskId`, `POST /api/tasks/import`
+- `GET /api/tasks`, `GET /api/tasks/:taskId`, `DELETE /api/tasks/:taskId`, `POST /api/tasks/import`
 - `GET /api/tasks/:taskId/matches`, `GET /api/competences/:id/matches`
 - `GET /api/tasks/:taskId/competences/:competenceId/plan`
 - `GET /api/tasks/:taskId/competences/:competenceId/pack` (`?format=markdown`)

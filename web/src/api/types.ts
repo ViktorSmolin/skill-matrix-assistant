@@ -145,6 +145,12 @@ export interface EvidencePack {
   history: string[];
 }
 
+/** Результат удаления задачи. */
+export interface DeleteTaskResult {
+  taskId: string;
+  deleted: boolean;
+}
+
 /** Итог импорта задач из JSON. */
 export interface ImportSummary {
   imported: number;

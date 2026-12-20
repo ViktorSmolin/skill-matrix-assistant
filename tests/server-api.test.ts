@@ -300,6 +300,34 @@ describe('server tasks', () => {
     }
   });
 
+  it('удаляет рабочую задачу и не трогает pet/неизвестные', async () => {
+    const dir = makeTempDir();
+    copyFixtures(dir, ['tasks.seed.json']);
+    const app = makeApp(makeConfig(dir));
+
+    const deleted = await app.inject({ method: 'DELETE', url: '/api/tasks/AB%231001' });
+    expect(deleted.statusCode).toBe(200);
+    expect(deleted.json()).toEqual({ taskId: 'AB#1001', deleted: true });
+
+    const list = await app.inject({ method: 'GET', url: '/api/tasks' });
+    expect(list.statusCode).toBe(200);
+    const ids = (list.json() as { items: Array<{ taskId: string }> }).items.map((item) => item.taskId);
+    expect(ids).not.toContain('AB#1001');
+    expect(ids).toContain('AB#1002');
+
+    const stored = JSON.parse(
+      fs.readFileSync(path.join(dir, 'tasks.seed.json'), 'utf8'),
+    ) as { tasks: Array<{ taskId: string }> };
+    expect(stored.tasks.map((task) => task.taskId)).not.toContain('AB#1001');
+
+    const again = await app.inject({ method: 'DELETE', url: '/api/tasks/AB%231001' });
+    expect(again.statusCode).toBe(404);
+    expect(errorCode(again.body)).toBe('NOT_FOUND');
+
+    const pet = await app.inject({ method: 'DELETE', url: '/api/tasks/PET%231' });
+    expect(pet.statusCode).toBe(404);
+  });
+
   it('нормализует ошибки запроса: 400, 413, 404', async () => {
     const dir = makeTempDir();
     const app = makeApp(makeConfig(dir));

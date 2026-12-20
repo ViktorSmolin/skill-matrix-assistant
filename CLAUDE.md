@@ -1,0 +1,69 @@
+# Skill Matrix Assistant (Claude)
+
+Project entry point for the Extra Powers harness.
+
+- Project rules live in `.claude/rules/`.
+- Universal standing rules are installed at user level in `~/.claude/rules/extra-powers/`.
+- Harness skills and runtime are provided by the machine plugin.
+- Recipe map: `.extra-powers/README.md`.
+
+## Project Overview
+
+Личный помощник по матрице компетенций PRG.FRNT: сопоставляет реальные рабочие задачи с критериями компетенций, подсказывает недостающие доказательства и считает прогресс до цели. Засчитываются только рабочие проекты; pet-проекты не принимаются; автоподтверждения нет. Доступен через CLI и HTTP API.
+
+Стек: TypeScript 5.x (strict, ESM) + Node.js 22.12+, CLI-first, JSON-хранилище, Vitest, Fastify-сервер, Docker, React 19 + Vite (UI).
+
+## Structure
+
+- `src/core/` — логика 8 блоков (matrix, profile, tasks, matching, evidence, progress, review, llm), без привязки к CLI/HTTP/UI.
+- `src/cli/` — тонкий CLI-адаптер.
+- `src/server/` — тонкий HTTP-адаптер на Fastify (health/ready, API, ошибки, запуск).
+- `web/` — SPA на React 19 + Vite: hash-маршруты, API-клиент, экраны прогресса/задач/матчей/пакета; `web/README` нет, правила — здесь и в `README.md`.
+- `Dockerfile`, `docker-compose.yml`, `.dockerignore`, `.env.example` — контейнер и compose с named volume.
+- `matrix.seed.json`, `criteria.seed.json` — канон матрицы и критериев.
+- `APP_SCHEME.md` — схема и логика блоков; `SYSTEM_DESIGN.md` — системный дизайн MVP; `README.md` — краткое описание и глоссарий.
+- `tools/` — импорт матрицы и генераторы документов.
+- `sources/prod/`, `profile.seed.json`, `tasks.seed.json`, `decisions.json`, `submissions.json`, `packs/`, `llm-runs/` — локальные данные, в `.gitignore`.
+
+## Setup / Build & Test
+
+```bash
+npm install
+npm run dev -- progress
+npm run dev -- progress --json
+npm run dev -- task import --file <path>
+npm run dev -- task list
+npm run dev -- match task <taskId> [--llm] [--json]
+npm run dev -- match competence <id> [--json]
+npm run dev -- plan <competenceId> <taskId> [--json]
+npm run dev -- pack <competenceId> <taskId> [--out <path>] [--json]
+npm run dev -- study <competenceId> [--json]
+npm run dev:server
+npm run dev:web
+npm run build
+npm run build:web
+npm run preview:web
+npm start
+npm run smoke:docker
+docker compose up --build -d
+npm run typecheck
+npm test
+```
+
+Локальные seed-файлы: `profile.seed.json` (в `.gitignore`) и `goal.seed.json` в корне проекта; путь профиля/цели можно переопределить через `APP_DATA_DIR`, путь матрицы — через `APP_MATRIX_PATH`, путь критериев — через `APP_CRITERIA_PATH`, путь материалов — через `APP_RESOURCES_PATH`, дату расчёта study — через `APP_NOW`. UI-переменные: `VITE_API_PROXY_TARGET` (по умолчанию `http://127.0.0.1:3000`), `VITE_API_BASE_URL` — только пусто или относительный путь.
+
+Сервер: `src/server` отдаёт `/health`, `/ready`, `/api/progress`, `/api/criteria`, `/api/tasks` (импорт/список/деталь), `/api/tasks/:taskId/matches`, `/api/competences/:id/matches`, `/api/tasks/:taskId/competences/:competenceId/plan|pack`, `/api/competences/:id/study`; `taskId` с `#` в URL кодируется (`AB%231001`). Env сервера: `HOST`, `PORT`, `LOG_LEVEL`, `HOST_PORT` (compose), `APP_*`. Контейнер работает non-root, данные — в named volume `skill-matrix-data:/app/data`; `docker compose cp profile.seed.json api:/app/data/profile.seed.json` и так же для `goal.seed.json`.
+
+UI: `web/src/api/urls.ts` — единственное место построения путей с `taskId` (всегда `encodeURIComponent`); `web/src/routing.ts` — hash-маршруты `#/progress`, `#/tasks`, `#/tasks/:encodedTaskId`, `#/tasks/:encodedTaskId/competences/:competenceId`. `npm run typecheck` проверяет и сервер (`tsconfig.json`), и web (`tsconfig.web.json`). Тесты веб-логики — `web/src/__tests__/*.test.ts`. UI-паттерны и microcopy — в `frontend.md` фазы `07-web-ui`.
+
+Утилиты:
+
+- `node tools/import-matrix.js <file.xlsx|file.json> --out matrix.seed.json --version <label>`
+- `node tools/generate_criteria_catalog.js`
+- `node tools/generate_smolin_md.js`
+
+## Agent Behavior
+
+- Always: отвечай по-русски; проверяй изменения исполняемыми командами; правки минимальные, по стилю соседних файлов.
+- Ask: новые зависимости; изменение контрактов seed-файлов; удаление данных.
+- Never: коммитить секреты и персональные данные из `sources/prod/`; засчитывать pet-проекты; менять официальный прогресс без подтверждения проверяющего; править сгенерированные `SMOLIN_COMPETENCIES.md` и `CRITERIA_CATALOG.md` руками вместо seed/генераторов.

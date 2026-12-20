@@ -1,0 +1,57 @@
+# Секреты и переменные окружения
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Персональные данные и сырые выгрузки (ФИО, email, табельные номера, оценки)
+sources/prod/
+sources/dev/
+sources/raw/
+
+# Локальные данные профиля/задач/пакетов (рабочие задачи и доказательства)
+profile.seed.json
+!tests/fixtures/profile.seed.json
+profile.local.json
+tasks.seed.json
+tasks.local.json
+decisions.json
+submissions.json
+packs/
+runs/
+llm-runs/
+evidence/
+output/
+reports/
+tmp/
+local/
+data/
+
+# Артефакты браузерных MCP/Playwright
+.playwright-mcp/
+test-results/
+playwright-report/
+playwright/.cache/
+
+# Зависимости и сборка
+node_modules/
+dist/
+build/
+.nuxt/
+.next/
+coverage/
+.cache/
+*.tsbuildinfo
+
+# Логи и системный мусор
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.DS_Store
+Thumbs.db
+desktop.ini

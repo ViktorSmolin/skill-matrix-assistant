@@ -1,0 +1,63 @@
+---
+name: ProjectName
+colors:
+  primary: "#1A1C1E"
+  secondary: "#6C7278"
+  accent: "#2563EB"
+  neutral: "#F7F5F2"
+typography:
+  h1:
+    fontFamily: system-ui
+    fontSize: 2rem
+  body:
+    fontFamily: system-ui
+    fontSize: 1rem
+  label:
+    fontFamily: system-ui
+    fontSize: 0.875rem
+rounded:
+  sm: 4px
+  md: 8px
+spacing:
+  sm: 8px
+  md: 16px
+  lg: 24px
+components:
+  button-primary:
+    backgroundColor: "{colors.accent}"
+    textColor: "#ffffff"
+    rounded: "{rounded.md}"
+    padding: 12px
+---
+
+<!-- Copy to project root as DESIGN.md. Index: /expd-qdrant. Lint: npx -p @google/design.md designmd lint DESIGN.md. Spec: https://github.com/google-labs-code/design.md -->
+
+## Overview
+
+One paragraph: brand feel, density (compact vs airy), primary use cases (admin, marketing, etc.).
+
+## Colors
+
+- **Primary:** headlines and core text
+- **Secondary:** borders, captions, metadata
+- **Accent:** interactive elements (links, primary buttons)
+- **Neutral:** page background
+
+## Typography
+
+- **h1:** page titles
+- **body:** default copy
+- **label:** form labels, table headers
+
+## Layout
+
+Default page structure, max width, section spacing. Reference canonical screens if they exist.
+
+## Components
+
+How to use kit primitives vs one-offs. Link paths: `src/components/...`
+
+## Do's and Don'ts
+
+- Do: reuse kit components, one primary action per screen
+- Don't: invent new button styles without logging in phase `frontend.md` § UX decisions

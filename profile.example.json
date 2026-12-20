@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "person": {
+    "id": 0,
+    "name": "Иванов Иван Иванович",
+    "specialization": "PRG.FRNT",
+    "specId": 28
+  },
+  "approvedLevel": "Middle",
+  "confirmed": [
+    { "competenceId": 538, "knowledge": "Зачтено, регулярно", "confirmedAt": "2024-09-19" },
+    { "competenceId": 539, "knowledge": "Зачтено, регулярно", "confirmedAt": "2024-09-19" },
+    { "competenceId": 544, "knowledge": "Зачтено, регулярно", "confirmedAt": "2024-09-19" },
+    { "competenceId": 547, "knowledge": "Зачтено, регулярно", "confirmedAt": "2024-09-19" }
+  ],
+  "studying": [
+    { "competenceId": 8375, "knowledge": "Готовится, изучает с нуля", "addedAt": "2026-12-16" },
+    { "competenceId": 8374, "knowledge": "Готовится, изучает с нуля", "addedAt": "2026-12-16" },
+    { "competenceId": 8377, "knowledge": "Готовится, изучает с нуля", "addedAt": "2026-12-16" },
+    { "competenceId": 8379, "knowledge": "Готовится, изучает с нуля", "addedAt": "2026-12-16" }
+  ],
+  "matrixVersion": "2026-12-11",
+  "updatedAt": "2026-12-17"
+}

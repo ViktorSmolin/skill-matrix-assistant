@@ -1,0 +1,4 @@
+{
+  "_comment": "Guard-конфиг: prettier проекта-потребителя находит его вложенным поиском и форматирует внутри .extra-powers/ только файлы с явной pragma (requirePragma) — payload плагина по умолчанию не трогается. JSON под этот флаг не подпадает (в JSON нет комментариев для pragma), для JSON-файлов payload держим канонический вывод самого prettier у источника.",
+  "requirePragma": true
+}

@@ -1,0 +1,1597 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-16",
+  "purpose": "Каталог критериев для личного помощника по сопоставлению рабочих задач с компетенциями матрицы PRG.FRNT. Не является системой автоподтверждения компетенций.",
+  "sources": {
+    "apiBase": "https://skill-matrix.apps.ocpp.sib.evraz.com",
+    "specialization": "PRG.FRNT",
+    "specId": 28,
+    "matrixRelease": "2026-12-11",
+    "reportFile": "Competency_matrix_report.xlsx (Оценка сотрудников - дек 2026, столбец AA)",
+    "profileId": 580,
+    "profileName": "СМОЛИН ВИКТОР АЛЕКСАНДРОВИЧ"
+  },
+  "rules": {
+    "workProjectsOnly": true,
+    "petProjectsAllowed": false,
+    "autoConfirmAllowed": false,
+    "manualApprovalRequired": true,
+    "approver": "ТОКАРЕНКО ПАВЕЛ ВЛАДИМИРОВИЧ",
+    "note": "Защита компетенций принимается только на рабочих проектах; pet-проекты не засчитываются. Приложение — рекомендательный помощник: финальное подтверждение делает проверяющий."
+  },
+  "goal": {
+    "targetLevel": "Middle+",
+    "mainScoreThreshold": 128,
+    "additionalScoreThreshold": 42,
+    "efficiencyScoreThreshold": 15,
+    "currentApprovedLevel": "Middle",
+    "currentEarnedLevel": "НЕ ОПРЕДЕЛЕН",
+    "currentMainScores": 0,
+    "currentAdditionalScores": 7,
+    "currentEfficiencyConfirmedIds": [
+      538,
+      539,
+      544,
+      547
+    ]
+  },
+  "appContract": {
+    "matchInput": {
+      "required": [
+        "taskId",
+        "project",
+        "projectType",
+        "title",
+        "description",
+        "url",
+        "artifacts"
+      ],
+      "projectTypeValues": [
+        "work",
+        "pet",
+        "unknown"
+      ],
+      "rule": "Если projectType != work — матчинг не выполняется."
+    },
+    "matchOutputItem": {
+      "competenceId": "number (только из competencies[].id)",
+      "confidence": "number 0..100",
+      "matchedCriteria": "string[] — что из критерия уже есть в задаче",
+      "missingEvidence": "string[] — чего не хватает по чек-листу/пакету доказательств",
+      "evidenceQuotes": "string[] — цитаты/ссылки из задачи, PR, CI, логов",
+      "recommendedArtifacts": "string[] — что приложить",
+      "status": "suggested | needs_evidence | ready_for_review"
+    },
+    "hardRules": [
+      "Не предлагать competenceId вне competencies[].id",
+      "Не предлагать pet-проекты",
+      "Не выставлять статус confirmed автоматически",
+      "Для каждого кандидата указывать missingEvidence или подтверждённые ссылки на артефакты"
+    ]
+  },
+  "counts": {
+    "total": 18,
+    "ai": 11,
+    "traineeGate": 7
+  },
+  "competencies": [
+    {
+      "order": 1,
+      "id": 8375,
+      "name": "Spec-driven development: исполнение спецификации",
+      "category": "Основные",
+      "cluster": "AI Engineering",
+      "minLevel": "Junior",
+      "minLevelScores": 2,
+      "levels": [
+        {
+          "level": "Junior",
+          "scores": 2
+        },
+        {
+          "level": "Junior+",
+          "scores": 2
+        },
+        {
+          "level": "Middle",
+          "scores": 2
+        },
+        {
+          "level": "Middle+",
+          "scores": 2
+        },
+        {
+          "level": "Senior",
+          "scores": 2
+        }
+      ],
+      "approver": "ТОКАРЕНКО ПАВЕЛ ВЛАДИМИРОВИЧ",
+      "priorityGroup": "AI Engineering (тимлид: закрывать первыми)",
+      "status": {
+        "code": "studying",
+        "label": "На изучении",
+        "knowledge": "Готовится, изучает с нуля",
+        "addedAt": "2026-12-16T09:36:28.363345+00:00",
+        "approver": "ТОКАРЕНКО ПАВЕЛ ВЛАДИМИРОВИЧ"
+      },
+      "source": {
+        "description": "До генерации использует структурированную спецификацию: цель, контекст, acceptance criteria, ограничения, non-goals, тесты и definition of done.",
+        "controlEvaluationTools": "Для 100% AI-assisted задач свыше согласованного порога сложности спецификация сохранена; все acceptance criteria имеют проверку.",
+        "usefulResources": null,
+        "indicator": "Спецификация, harness-log, PR и тесты одной завершённой задачи."
+      },
+      "criteria": {
+        "criterionType": [
+          "метрика",
+          "артефакт"
+        ],
+        "threshold": "100% AI-assisted задач выше согласованного порога сложности имеют сохранённую спецификацию; все acceptance criteria имеют проверку",
+        "period": "отчётный период (уточнить у проверяющего)",
+        "evidencePackage": [
+          "Спецификация: цель, контекст, acceptance criteria, ограничения, non-goals, тесты, definition of done",
+          "harness-log (лог AI-ассистента)",
+          "PR со ссылкой на задачу/спецификацию",
+          "Тесты или проверки к каждому acceptance criterion"
+        ],
+        "taskChecklist": [
+          "Задача из рабочего проекта и рабочего трекера",
+          "Спецификация сохранена до генерации кода (в задаче или репозитории)",
+          "Каждое acceptance criterion имеет тест или проверку",
+          "В PR/harness-log видно, что реализация шла по спецификации",
+          "Зафиксирован порог сложности и выборка AI-assisted задач за период"
+        ],
+        "dataSources": [
+          "Azure Boards / TFS (ID задачи, описание, acceptance criteria)",
+          "Git/PR",
+          "CI-ран",
+          "лог AI harness"
+        ],
+        "questionsForApprover": [
+          "Какой порог сложности считается «свыше согласованного»?",
+          "Где фиксировать спецификацию: в задаче, в репозитории или отдельным документом?",
+          "Какие задачи включаются в выборку 100% AI-assisted задач?"
+        ],
+        "candidateTaskSignals": [
+          "спецификация",
+          "acceptance criteria",
+          "spec-driven",
+          "AI-assisted",
+          "harness-log",
+          "definition of done"
+        ],
+        "notCounted": [
+          "pet-проект",
+          "код без сохранённой спецификации",
+          "задача без acceptance criteria"
+        ]
+      }
+    },
+    {
+      "order": 2,
+      "id": 8374,
+      "name": "Проверка AI-сгенерированного результата",
+      "category": "Основные",
+      "cluster": "AI Engineering",
+      "minLevel": "Junior",
+      "minLevelScores": 2,
+      "levels": [
+        {
+          "level": "Junior",
+          "scores": 2
+        },
+        {
+          "level": "Junior+",
+          "scores": 2
+        },
+        {
+          "level": "Middle",
+          "scores": 2
+        },
+        {
+          "level": "Middle+",
+          "scores": 2
+        },
+        {
+          "level": "Senior",
+          "scores": 2
+        }
+      ],
+      "approver": "ТОКАРЕНКО ПАВЕЛ ВЛАДИМИРОВИЧ",
+      "priorityGroup": "AI Engineering (тимлид: закрывать первыми)",
+      "status": {
+        "code": "studying",
+        "label": "На изучении",
+        "knowledge": "Готовится, изучает с нуля",
+        "addedAt": "2026-12-16T09:37:27.361031+00:00",
+        "approver": "ТОКАРЕНКО ПАВЕЛ ВЛАДИМИРОВИЧ"
+      },
+      "source": {
+        "description": "Не принимает код по факту генерации: проверяет diff, типы, тесты, зависимости, безопасность, доступность и соответствие локальным правилам.",
+        "controlEvaluationTools": "100% AI-generated diff проходит те же gates, что ручной код; 0 merge с неработающими/выдуманными API; автор может трассировать код к требованиям.",
+        "usefulResources": null,
+        "indicator": "AI-транскрипт/лог, PR, CI и результаты ручной проверки минимум по 3 задачам."
+      },
+      "criteria": {
+        "criterionType": [
+          "метрика",
+          "процесс",
+          "артефакт"
+        ],
+        "threshold": "100% AI-generated diff проходит те же gates, что ручной код; 0 merge с неработающими/выдуманными API; код трассируется к требованиям",
+        "period": "отчётный период (уточнить у проверяющего)",
+        "evidencePackage": [
+          "AI-транскрипт/лог",
+          "PR с diff",
+          "CI: build, typecheck, tests, lint, security",
+          "Результаты ручной проверки минимум по 3 задачам"
+        ],
+        "taskChecklist": [
+          "AI-изменения прошли те же quality gates, что и ручной код",
+          "0 merge с неработающими или выдуманными API",
+          "Автор может объяснить и протрассировать изменения к требованиям",
+          "Проверены diff, типы, зависимости, безопасность, доступность и локальные правила",
+          "Есть ручная проверка минимум по 3 задачам"
+        ],
+        "dataSources": [
+          "Git PR",
+          "CI",
+          "AI-транскрипт/лог",
+          "Azure Boards задача"
+        ],
+        "questionsForApprover": [
+          "Какие gates обязательны для AI-generated diff в проекте?",
+          "Достаточно ли CI + code review или нужен отдельный чек-лист ручной проверки?"
+        ],
+        "candidateTaskSignals": [
+          "AI-generated",
+          "diff",
+          "typecheck",
+          "tests",
+          "lint",
+          "security",
+          "manual review",
+          "проверка AI-кода"
+        ],
+        "notCounted": [
+          "pet-проект",
+          "AI-код, принятый без проверки diff и CI",
+          "задача без ссылки на транскрипт/PR"
+        ]
+      }
+    },
+    {
+      "order": 3,
+      "id": 8377,
+      "name": "Prompt engineering для frontend",
+      "category": "Основные",
+      "cluster": "AI Engineering",
+      "minLevel": "Junior+",
+      "minLevelScores": 2,
+      "levels": [
+        {
+          "level": "Junior+",
+          "scores": 2
+        },
+        {
+          "level": "Middle",
+          "scores": 2
+        },
+        {
+          "level": "Middle+",
+          "scores": 2
+        },
+        {
+          "level": "Senior",
+          "scores": 2
+        }
+      ],
+      "approver": "ТОКАРЕНКО ПАВЕЛ ВЛАДИМИРОВИЧ",
+      "priorityGroup": "AI Engineering (тимлид: закрывать первыми)",
+      "status": {
+        "code": "studying",
+        "label": "На изучении",
+        "knowledge": "Готовится, изучает с нуля",
+        "addedAt": "2026-12-16T09:38:49.765933+00:00",
+        "approver": "ТОКАРЕНКО ПАВЕЛ ВЛАДИМИРОВИЧ"
+      },
+      "source": {
+        "description": "Формирует структурированные инструкции с ролью, контекстом, ограничениями React/TS, форматом результата, критериями качества и примерами; устраняет неоднозначность.",
+        "controlEvaluationTools": "Не менее 80% обязательных критериев выполняется первой проверяемой итерацией; не более 2 корректирующих итераций до валидного решения.",
+        "usefulResources": null,
+        "indicator": "Сохранённые промпты и сравнение результата минимум по 3 задачам."
+      },
+      "criteria": {
+        "criterionType": [
+          "метрика",
+          "артефакт"
+        ],
+        "threshold": "≥80% обязательных критериев выполнено первой проверяемой итерацией; ≤2 корректирующих итерации до валидного решения",
+        "period": "отчётный период (уточнить у проверяющего)",
+        "evidencePackage": [
+          "Сохранённые промпты: роль, контекст, ограничения React/TS, формат результата, критерии качества, примеры",
+          "Сравнение результата минимум по 3 задачам",
+          "Ссылки на PR/задачи"
+        ],
+        "taskChecklist": [
+          "Промпт структурирован: роль, контекст, ограничения React/TS, формат, критерии, примеры",
+          "Для ≥3 рабочих задач сохранены промпты и результаты",
+          "Посчитана доля обязательных критериев, выполненных с первой итерации (≥80%)",
+          "Число корректирующих итераций до валидного решения ≤2"
+        ],
+        "dataSources": [
+          "Сохранённые промпты",
+          "PR/задачи",
+          "лог итераций AI harness"
+        ],
+        "questionsForApprover": [
+          "Какие критерии считать обязательными для первой итерации?",
+          "Нужно ли сравнивать разные модели/промпты или достаточно 3 задач?"
+        ],
+        "candidateTaskSignals": [
+          "prompt",
+          "промпт",
+          "итерация",
+          "критерии качества",
+          "React/TS constraints"
+        ],
+        "notCounted": [
+          "pet-проект",
+          "промпт без сохранённого результата",
+          "одна итерация без сравнения по 3 задачам"
+        ]
+      }
+    },
+    {
+      "order": 4,
+      "id": 8379,
+      "name": "Agentic workflow и управление harness",
+      "category": "Основные",
+      "cluster": "AI Engineering",
+      "minLevel": "Middle",
+      "minLevelScores": 3,
+      "levels": [
+        {
+          "level": "Middle",
+          "scores": 3
+        },
+        {
+          "level": "Middle+",
+          "scores": 3
+        },
+        {
+          "level": "Senior",
+          "scores": 3
+        }
+      ],
+      "approver": "ТОКАРЕНКО ПАВЕЛ ВЛАДИМИРОВИЧ",
+      "priorityGroup": "AI Engineering (тимлид: закрывать первыми)",
+      "status": {
+        "code": "studying",
+        "label": "На изучении",
+        "knowledge": "Готовится, изучает с нуля",
+        "addedAt": "2026-12-16T09:38:19.275763+00:00",
+        "approver": "ТОКАРЕНКО ПАВЕЛ ВЛАДИМИРОВИЧ"
+      },
+      "source": {
+        "description": "Настраивает repo instructions, tool permissions, checkpoints, plan/implement/test/review-loop; разделяет генерацию и независимую проверку.",
+        "controlEvaluationTools": "100% запусков соблюдают разрешённую область; destructive actions требуют подтверждения; итог проходит CI без ручного сокрытия ошибок.",
+        "usefulResources": null,
+        "indicator": "Конфигурация репозитория и логи минимум 3 агентных запусков."
+      },
+      "criteria": {
+        "criterionType": [
+          "метрика",
+          "процесс",
+          "артефакт"
+        ],
+        "threshold": "100% запусков соблюдают разрешённую область; destructive actions требуют подтверждения; итог проходит CI без ручного сокрытия ошибок",
+        "period": "отчётный период (уточнить у проверяющего)",
+        "evidencePackage": [
+          "Конфигурация репозитория: repo instructions, tool permissions, checkpoints, plan/implement/test/review-loop",
+          "Логи минимум 3 агентных запусков",
+          "PR и успешный CI"
+        ],
+        "taskChecklist": [
+          "Настроены repo instructions и tool permissions",
+          "Есть checkpoints и разделение plan/implement/test/review",
+          "В логах ≥3 агентных запусков видно соблюдение разрешённой области",
+          "Destructive actions требуют подтверждения",
+          "CI проходит без ручного сокрытия ошибок"
+        ],
+        "dataSources": [
+          "Конфигурация репозитория",
+          "логи агентных запусков",
+          "PR",
+          "CI"
+        ],
+        "questionsForApprover": [
+          "Какие инструменты и агентные режимы считаются одобренным harness в проекте?",
+          "Минимум 3 запуска — за какой период и на каких задачах?"
+        ],
+        "candidateTaskSignals": [
+          "agentic workflow",
+          "harness",
+          "repo instructions",
+          "tool permissions",
+          "checkpoint",
+          "plan/implement/test/review",
+          "destructive actions"
+        ],
+        "notCounted": [
+          "pet-проект",
+          "запуски без логов и конфигурации",
+          "автономные destructive actions без подтверждения"
+        ]
+      }
+    },
+    {
+      "order": 5,
+      "id": 8373,
+      "name": "Безопасное использование AI harness",
+      "category": "Основные",
+      "cluster": "AI Engineering",
+      "minLevel": "Junior",
+      "minLevelScores": 2,
+      "levels": [
+        {
+          "level": "Junior",
+          "scores": 2
+        },
+        {
+          "level": "Junior+",
+          "scores": 2
+        },
+        {
+          "level": "Middle",
+          "scores": 2
+        },
+        {
+          "level": "Middle+",
+          "scores": 2
+        },
+        {
+          "level": "Senior",
+          "scores": 2
+        }
+      ],
+      "approver": "ТОКАРЕНКО ПАВЕЛ ВЛАДИМИРОВИЧ",
+      "priorityGroup": "AI Engineering (тимлид: закрывать первыми)",
+      "status": {
+        "code": "not_started",
+        "label": "Не начато"
+      },
+      "source": {
+        "description": "Работает через одобренный IDE/CLI/agent harness; соблюдает правила передачи кода и данных, ограничивает инструменты и область изменений, не передаёт секреты.",
+        "controlEvaluationTools": "100% AI-assisted задач используют одобренный инструмент; 0 секретов/закрытых данных; область изменений соответствует задаче.",
+        "usefulResources": null,
+        "indicator": "Логи harness, PR и security/secret scan реальных задач."
+      },
+      "criteria": {
+        "criterionType": [
+          "метрика",
+          "процесс",
+          "артефакт"
+        ],
+        "threshold": "100% AI-assisted задач используют одобренный инструмент; 0 секретов/закрытых данных; область изменений соответствует задаче",
+        "period": "отчётный период (уточнить у проверяющего)",
+        "evidencePackage": [
+          "Логи harness",
+          "PR",
+          "security/secret scan реальных задач"
+        ],
+        "taskChecklist": [
+          "Используется только одобренный IDE/CLI/agent harness",
+          "Нет передачи секретов и закрытых данных",
+          "Ограничены инструменты и область изменений",
+          "Diff соответствует задаче, лишние файлы не затронуты",
+          "Приложены логи harness, PR и security/secret scan"
+        ],
+        "dataSources": [
+          "Логи harness",
+          "Git PR",
+          "security/secret scan",
+          "Azure Boards задача"
+        ],
+        "questionsForApprover": [
+          "Какие harness/инструменты считаются одобренными?",
+          "Какие правила передачи кода и данных действуют в компании?"
+        ],
+        "candidateTaskSignals": [
+          "harness",
+          "secret scan",
+          "security scan",
+          "tool permissions",
+          "approved tool",
+          "scope diff"
+        ],
+        "notCounted": [
+          "pet-проект",
+          "использование неодобренного инструмента",
+          "утечка секретов или закрытых данных"
+        ]
+      }
+    },
+    {
+      "order": 6,
+      "id": 8376,
+      "name": "Контекст и декомпозиция задачи для ИИ",
+      "category": "Основные",
+      "cluster": "AI Engineering",
+      "minLevel": "Junior+",
+      "minLevelScores": 2,
+      "levels": [
+        {
+          "level": "Junior+",
+          "scores": 2
+        },
+        {
+          "level": "Middle",
+          "scores": 2
+        },
+        {
+          "level": "Middle+",
+          "scores": 2
+        },
+        {
+          "level": "Senior",
+          "scores": 2
+        }
+      ],
+      "approver": "ТОКАРЕНКО ПАВЕЛ ВЛАДИМИРОВИЧ",
+      "priorityGroup": "AI Engineering (тимлид: закрывать первыми)",
+      "status": {
+        "code": "not_started",
+        "label": "Не начато"
+      },
+      "source": {
+        "description": "Выбирает релевантные файлы и документацию, разбивает работу на проверяемые шаги, ограничивает diff и явно задаёт запреты и критерии остановки.",
+        "controlEvaluationTools": "Не менее 80% задач завершаются без полного перезапуска контекста; нерелевантные изменения составляют менее 10% diff и удалены до merge.",
+        "usefulResources": null,
+        "indicator": "Логи минимум 3 задач и соответствующие PR."
+      },
+      "criteria": {
+        "criterionType": [
+          "метрика",
+          "процесс",
+          "артефакт"
+        ],
+        "threshold": "≥80% задач без полного перезапуска контекста; нерелевантные изменения <10% diff и удалены до merge",
+        "period": "отчётный период (уточнить у проверяющего)",
+        "evidencePackage": [
+          "Логи минимум 3 задач: выбор файлов/документации, шаги, запреты, критерии остановки",
+          "Соответствующие PR"
+        ],
+        "taskChecklist": [
+          "Выбраны релевантные файлы и документация",
+          "Работа разбита на проверяемые шаги",
+          "Явно заданы запреты и критерии остановки",
+          "Diff ограничен; нерелевантные изменения <10% и удалены до merge",
+          "≥80% задач завершены без полного перезапуска контекста"
+        ],
+        "dataSources": [
+          "Логи задач AI harness",
+          "Git PR",
+          "Azure Boards задача"
+        ],
+        "questionsForApprover": [
+          "Как измеряется «полный перезапуск контекста»?",
+          "Нужно ли фиксировать логи в отдельном шаблоне?"
+        ],
+        "candidateTaskSignals": [
+          "context",
+          "декомпозиция",
+          "diff",
+          "шаги",
+          "критерии остановки",
+          "relevant files"
+        ],
+        "notCounted": [
+          "pet-проект",
+          "логи без привязки к PR/задаче",
+          "выход за область задачи"
+        ]
+      }
+    },
+    {
+      "order": 7,
+      "id": 8378,
+      "name": "Spec-driven development: проектирование",
+      "category": "Основные",
+      "cluster": "AI Engineering",
+      "minLevel": "Middle",
+      "minLevelScores": 3,
+      "levels": [
+        {
+          "level": "Middle",
+          "scores": 3
+        },
+        {
+          "level": "Middle+",
+          "scores": 3
+        },
+        {
+          "level": "Senior",
+          "scores": 3
+        }
+      ],
+      "approver": "ТОКАРЕНКО ПАВЕЛ ВЛАДИМИРОВИЧ",
+      "priorityGroup": "AI Engineering (тимлид: закрывать первыми)",
+      "status": {
+        "code": "not_started",
+        "label": "Не начато"
+      },
+      "source": {
+        "description": "Создаёт спецификации для комплексных функций: контракты, state model, edge cases, миграция, security, performance, observability и test plan.",
+        "controlEvaluationTools": "Не менее 2 функций за период; после начала реализации не более 10% acceptance criteria добавлено из-за пропусков автора.",
+        "usefulResources": null,
+        "indicator": "Спецификация и реализация функции, затрагивающей минимум 3 модуля или внешний контракт."
+      },
+      "criteria": {
+        "criterionType": [
+          "метрика",
+          "артефакт"
+        ],
+        "threshold": "≥2 функций за период; после начала реализации ≤10% acceptance criteria добавлено из-за пропусков автора",
+        "period": "отчётный период (уточнить у проверяющего)",
+        "evidencePackage": [
+          "Спецификации комплексных функций: контракты, state model, edge cases, миграция, security, performance, observability, test plan",
+          "Реализация функции, затрагивающей минимум 3 модуля или внешний контракт"
+        ],
+        "taskChecklist": [
+          "≥2 комплексные функции за период",
+          "В спецификации есть контракты, state model, edge cases, миграция, security/performance/observability и test plan",
+          "Функция затрагивает ≥3 модуля или внешний контракт",
+          "После старта реализации добавлено ≤10% acceptance criteria из-за пропусков"
+        ],
+        "dataSources": [
+          "Спецификации в репозитории/задаче",
+          "PR",
+          "Azure Boards задача",
+          "тесты"
+        ],
+        "questionsForApprover": [
+          "Что считается комплексной функцией и отчётным периодом?",
+          "Где хранить спецификации проектирования?"
+        ],
+        "candidateTaskSignals": [
+          "complex feature",
+          "контракт",
+          "state model",
+          "edge cases",
+          "миграция",
+          "test plan",
+          "observability",
+          "3 modules"
+        ],
+        "notCounted": [
+          "pet-проект",
+          "спецификация одной простой функции",
+          "спецификация без реализации"
+        ]
+      }
+    },
+    {
+      "order": 8,
+      "id": 8380,
+      "name": "AI evals и воспроизводимость",
+      "category": "Основные",
+      "cluster": "AI Engineering",
+      "minLevel": "Middle+",
+      "minLevelScores": 4,
+      "levels": [
+        {
+          "level": "Middle+",
+          "scores": 4
+        },
+        {
+          "level": "Senior",
+          "scores": 4
+        }
+      ],
+      "approver": "ТОКАРЕНКО ПАВЕЛ ВЛАДИМИРОВИЧ",
+      "priorityGroup": "AI Engineering (тимлид: закрывать первыми)",
+      "status": {
+        "code": "not_started",
+        "label": "Не начато"
+      },
+      "source": {
+        "description": "Создаёт набор эталонных задач и автоматические проверки результата AI: build, typecheck, tests, lint, security, diff constraints; сравнивает модели/промпты.",
+        "controlEvaluationTools": "Не менее 10 репрезентативных кейсов; повторный pass rate ≥90%; регрессии harness/prompts блокируются CI или фиксируются.",
+        "usefulResources": null,
+        "indicator": "Eval-набор в репозитории и отчёт минимум двух запусков/вариантов."
+      },
+      "criteria": {
+        "criterionType": [
+          "метрика",
+          "артефакт"
+        ],
+        "threshold": "≥10 репрезентативных кейсов; повторный pass rate ≥90%; регрессии harness/prompts блокируются CI или фиксируются",
+        "period": "отчётный период (уточнить у проверяющего)",
+        "evidencePackage": [
+          "Eval-набор в репозитории: ≥10 кейсов и автопроверки build/typecheck/tests/lint/security/diff constraints",
+          "Отчёт минимум двух запусков/вариантов"
+        ],
+        "taskChecklist": [
+          "Набор ≥10 репрезентативных кейсов в репозитории",
+          "Автопроверки: build, typecheck, tests, lint, security, diff constraints",
+          "Повторный pass rate ≥90%",
+          "Регрессии harness/prompts блокируются CI или фиксируются",
+          "Есть отчёт минимум двух запусков/вариантов (сравнение моделей/промптов)"
+        ],
+        "dataSources": [
+          "Репозиторий eval-набора",
+          "CI",
+          "отчёты запусков/сравнений"
+        ],
+        "questionsForApprover": [
+          "Какие кейсы репрезентативны для проекта?",
+          "Где хранить отчёты и как считать pass rate?"
+        ],
+        "candidateTaskSignals": [
+          "evals",
+          "eval set",
+          "pass rate",
+          "regression",
+          "benchmark",
+          "prompts comparison"
+        ],
+        "notCounted": [
+          "pet-проект",
+          "набор <10 кейсов",
+          "разовый ручной прогон без повторяемости"
+        ]
+      }
+    },
+    {
+      "order": 9,
+      "id": 8381,
+      "name": "Архитектура AI-assisted разработки",
+      "category": "Основные",
+      "cluster": "AI Engineering",
+      "minLevel": "Middle+",
+      "minLevelScores": 4,
+      "levels": [
+        {
+          "level": "Middle+",
+          "scores": 4
+        },
+        {
+          "level": "Senior",
+          "scores": 4
+        }
+      ],
+      "approver": "ТОКАРЕНКО ПАВЕЛ ВЛАДИМИРОВИЧ",
+      "priorityGroup": "AI Engineering (тимлид: закрывать первыми)",
+      "status": {
+        "code": "not_started",
+        "label": "Не начато"
+      },
+      "source": {
+        "description": "Определяет, какие действия можно делегировать ИИ, обязательные точки человеческой проверки, provenance, хранение логов, модель угроз и fallback.",
+        "controlEvaluationTools": "100% AI-assisted изменений проекта трассируются к спецификации и проверкам; отсутствуют неаудируемые автономные merge/deploy.",
+        "usefulResources": null,
+        "indicator": "ADR/стандарт и применение минимум на одном проекте."
+      },
+      "criteria": {
+        "criterionType": [
+          "метрика",
+          "артефакт",
+          "процесс"
+        ],
+        "threshold": "100% AI-assisted изменений трассируются к спецификации и проверкам; отсутствуют неаудируемые автономные merge/deploy",
+        "period": "отчётный период (уточнить у проверяющего)",
+        "evidencePackage": [
+          "ADR/стандарт: делегируемые действия, human checkpoints, provenance, хранение логов, threat model, fallback",
+          "Применение минимум на одном рабочем проекте"
+        ],
+        "taskChecklist": [
+          "Определено, какие действия можно делегировать ИИ",
+          "Описаны обязательные точки человеческой проверки",
+          "Настроены provenance, хранение логов, threat model и fallback",
+          "100% AI-assisted изменений трассируются к спецификации и проверкам",
+          "Нет неаудируемых автономных merge/deploy"
+        ],
+        "dataSources": [
+          "ADR/стандарт в репозитории",
+          "PR",
+          "CI",
+          "логи harness"
+        ],
+        "questionsForApprover": [
+          "Нужен ли отдельный ADR или допустим раздел в docs проекта?",
+          "Какие логи и provenance обязательны для аудита?"
+        ],
+        "candidateTaskSignals": [
+          "ADR",
+          "standard",
+          "provenance",
+          "human checkpoint",
+          "fallback",
+          "threat model",
+          "traceability"
+        ],
+        "notCounted": [
+          "pet-проект",
+          "документ без применения на рабочем проекте",
+          "автономные merge/deploy без аудита"
+        ]
+      }
+    },
+    {
+      "order": 10,
+      "id": 8407,
+      "name": "Локальные модели и приватный AI-контур",
+      "category": "Основные",
+      "cluster": "AI Engineering",
+      "minLevel": "Middle+",
+      "minLevelScores": 4,
+      "levels": [
+        {
+          "level": "Middle+",
+          "scores": 4
+        },
+        {
+          "level": "Senior",
+          "scores": 4
+        }
+      ],
+      "approver": "ТОКАРЕНКО ПАВЕЛ ВЛАДИМИРОВИЧ",
+      "priorityGroup": "AI Engineering (тимлид: закрывать первыми)",
+      "status": {
+        "code": "not_started",
+        "label": "Не начато"
+      },
+      "source": {
+        "description": "Разворачивает/интегрирует одобренные модели и gateway с контролем данных, логированием, лимитами и fallback.",
+        "controlEvaluationTools": "Закрытые данные не покидают разрешённый контур; запросы аудируются; availability/cost укладываются в установленный бюджет.",
+        "usefulResources": null,
+        "indicator": "Рабочий pilot/production integration и threat model."
+      },
+      "criteria": {
+        "criterionType": [
+          "метрика",
+          "процесс",
+          "артефакт"
+        ],
+        "threshold": "Закрытые данные не покидают разрешённый контур; запросы аудируются; availability/cost укладываются в установленный бюджет",
+        "period": "отчётный период / период пилота (уточнить у проверяющего)",
+        "evidencePackage": [
+          "Рабочий pilot/production integration: одобренная модель или gateway",
+          "Threat model",
+          "Логи/аудит запросов, лимиты, fallback, метрики availability/cost"
+        ],
+        "taskChecklist": [
+          "Развёрнута/интегрирована одобренная модель или gateway",
+          "Настроены контроль данных, логирование, лимиты и fallback",
+          "Закрытые данные не покидают разрешённый контур",
+          "Запросы аудируются",
+          "Availability/cost укладываются в бюджет; есть threat model"
+        ],
+        "dataSources": [
+          "Репозиторий интеграции/gateway",
+          "логи и аудит",
+          "метрики availability/cost",
+          "threat model"
+        ],
+        "questionsForApprover": [
+          "Какие модель, контур и бюджет считаются одобренными?",
+          "Какой срок пилота и какие метрики availability/cost фиксировать?"
+        ],
+        "candidateTaskSignals": [
+          "local model",
+          "gateway",
+          "private AI",
+          "data boundary",
+          "audit",
+          "fallback",
+          "budget",
+          "threat model"
+        ],
+        "notCounted": [
+          "pet-проект",
+          "использование внешней модели без контроля данных",
+          "пилот без threat model и логов"
+        ]
+      }
+    },
+    {
+      "order": 11,
+      "id": 8408,
+      "name": "Создание инструментов для AI harness",
+      "category": "Основные",
+      "cluster": "AI Engineering",
+      "minLevel": "Middle+",
+      "minLevelScores": 4,
+      "levels": [
+        {
+          "level": "Middle+",
+          "scores": 4
+        },
+        {
+          "level": "Senior",
+          "scores": 4
+        }
+      ],
+      "approver": "ТОКАРЕНКО ПАВЕЛ ВЛАДИМИРОВИЧ",
+      "priorityGroup": "AI Engineering (тимлид: закрывать первыми)",
+      "status": {
+        "code": "not_started",
+        "label": "Не начато"
+      },
+      "source": {
+        "description": "Реализует безопасные repo tools/MCP-серверы/скрипты для поиска контекста, запуска проверок и стандартизованного изменения проекта.",
+        "controlEvaluationTools": "Tool имеет allowlist операций, тесты и audit log; используется не менее месяца без high-severity инцидентов.",
+        "usefulResources": null,
+        "indicator": "Код инструмента, permission model и использование минимум одним проектом."
+      },
+      "criteria": {
+        "criterionType": [
+          "метрика",
+          "артефакт",
+          "процесс"
+        ],
+        "threshold": "Tool имеет allowlist операций, тесты и audit log; используется не менее месяца без high-severity инцидентов",
+        "period": "не менее 1 месяца использования (уточнить период фиксации)",
+        "evidencePackage": [
+          "Код инструмента: repo tool / MCP-сервер / скрипт",
+          "Permission model / allowlist операций",
+          "Тесты и audit log",
+          "Подтверждение использования ≥1 месяца минимум одним рабочим проектом"
+        ],
+        "taskChecklist": [
+          "Реализован repo tool/MCP-сервер/скрипт для поиска контекста, проверок или стандартизованного изменения проекта",
+          "Есть allowlist операций и permission model",
+          "Есть тесты и audit log",
+          "Инструмент используется ≥1 месяца минимум одним рабочим проектом",
+          "За период нет high-severity инцидентов"
+        ],
+        "dataSources": [
+          "Репозиторий инструмента",
+          "permission model",
+          "тесты",
+          "audit log",
+          "история использования в рабочем проекте"
+        ],
+        "questionsForApprover": [
+          "Какие операции нужны в allowlist?",
+          "Где фиксировать использование инструмента и отсутствие инцидентов?"
+        ],
+        "candidateTaskSignals": [
+          "MCP",
+          "tool",
+          "harness tool",
+          "allowlist",
+          "audit log",
+          "script",
+          "automation"
+        ],
+        "notCounted": [
+          "pet-проект",
+          "инструмент без тестов/allowlist/audit log",
+          "использование менее месяца или только вне рабочего проекта"
+        ]
+      }
+    },
+    {
+      "order": 12,
+      "id": 8333,
+      "name": "Базовая строгая типизация",
+      "category": "Основные",
+      "cluster": "JavaScript",
+      "minLevel": "Trainee",
+      "minLevelScores": 1,
+      "levels": [
+        {
+          "level": "Trainee",
+          "scores": 1
+        },
+        {
+          "level": "Junior",
+          "scores": 1
+        },
+        {
+          "level": "Junior+",
+          "scores": 1
+        },
+        {
+          "level": "Middle",
+          "scores": 1
+        },
+        {
+          "level": "Middle+",
+          "scores": 1
+        },
+        {
+          "level": "Senior",
+          "scores": 1
+        }
+      ],
+      "approver": "ТОКАРЕНКО ПАВЕЛ ВЛАДИМИРОВИЧ",
+      "priorityGroup": "Гейт Trainee (быстрые победы)",
+      "status": {
+        "code": "not_started",
+        "label": "Не начато"
+      },
+      "source": {
+        "description": "Использует strict, вывод типов, union, literal types, narrowing, readonly, интерфейсы и type aliases. Не заменяет модель данных типами any и object.",
+        "controlEvaluationTools": "strict=true; 0 новых неразрешённых ошибок TypeScript; any допускается только с локальным обоснованием.",
+        "usefulResources": null,
+        "indicator": "tsconfig, CI и анализ PR."
+      },
+      "criteria": {
+        "criterionType": [
+          "метрика",
+          "артефакт"
+        ],
+        "threshold": "strict=true; 0 новых неразрешённых ошибок TypeScript; any допускается только с локальным обоснованием",
+        "period": "отчётный период / проверка PR и CI (уточнить)",
+        "evidencePackage": [
+          "tsconfig",
+          "CI: вывод по ошибкам TypeScript",
+          "Анализ PR"
+        ],
+        "taskChecklist": [
+          "strict=true в tsconfig",
+          "CI: 0 новых неразрешённых ошибок TypeScript",
+          "Модель данных не заменена any/object; any только с локальным обоснованием",
+          "В PR есть ссылка на проверку типов"
+        ],
+        "dataSources": [
+          "tsconfig в репозитории",
+          "CI",
+          "выборка PR"
+        ],
+        "questionsForApprover": [
+          "Какой baseline по существующим ошибкам TS допустим на момент проверки?"
+        ],
+        "candidateTaskSignals": [
+          "strict",
+          "tsconfig",
+          "TypeScript",
+          "types",
+          "any",
+          "narrowing",
+          "union",
+          "type alias"
+        ],
+        "notCounted": [
+          "pet-проект",
+          "PR с новыми неразрешёнными ошибками TS",
+          "any без локального обоснования"
+        ]
+      }
+    },
+    {
+      "order": 13,
+      "id": 8330,
+      "name": "Современный JavaScript для Chrome 135+",
+      "category": "Основные",
+      "cluster": "JavaScript",
+      "minLevel": "Trainee",
+      "minLevelScores": 1,
+      "levels": [
+        {
+          "level": "Trainee",
+          "scores": 1
+        },
+        {
+          "level": "Junior",
+          "scores": 1
+        },
+        {
+          "level": "Junior+",
+          "scores": 1
+        },
+        {
+          "level": "Middle",
+          "scores": 1
+        },
+        {
+          "level": "Middle+",
+          "scores": 1
+        },
+        {
+          "level": "Senior",
+          "scores": 1
+        }
+      ],
+      "approver": "ТОКАРЕНКО ПАВЕЛ ВЛАДИМИРОВИЧ",
+      "priorityGroup": "Гейт Trainee (быстрые победы)",
+      "status": {
+        "code": "not_started",
+        "label": "Не начато"
+      },
+      "source": {
+        "description": "Корректно применяет модули, области видимости, замыкания, коллекции, деструктуризацию, optional chaining, nullish coalescing, итераторы и современные Web API без необоснованных полифилов.",
+        "controlEvaluationTools": "В 100% нового кода отсутствуют var, неявные глобальные переменные и необоснованный legacy-синтаксис.",
+        "usefulResources": null,
+        "indicator": "Статический анализ и выборка PR из реальных проектов."
+      },
+      "criteria": {
+        "criterionType": [
+          "метрика",
+          "артефакт"
+        ],
+        "threshold": "В 100% нового кода отсутствуют var, неявные глобальные переменные и необоснованный legacy-синтаксис",
+        "period": "отчётный период / выборка PR (уточнить)",
+        "evidencePackage": [
+          "Статический анализ",
+          "Выборка PR из рабочих проектов"
+        ],
+        "taskChecklist": [
+          "В новом коде отсутствует var",
+          "Нет неявных глобальных переменных",
+          "Нет необоснованного legacy-синтаксиса и полифилов",
+          "Используются современные возможности JS/Web API: модули, деструктуризация, optional chaining, nullish coalescing, итераторы и т.д."
+        ],
+        "dataSources": [
+          "Статический анализ/линтер",
+          "выборка PR из рабочих проектов"
+        ],
+        "questionsForApprover": [
+          "Нужна ли выборка PR за период или достаточно представительного PR?"
+        ],
+        "candidateTaskSignals": [
+          "modern JS",
+          "var",
+          "let/const",
+          "optional chaining",
+          "nullish coalescing",
+          "modules",
+          "static analysis"
+        ],
+        "notCounted": [
+          "pet-проект",
+          "legacy-код без изменений",
+          "необоснованные полифилы"
+        ]
+      }
+    },
+    {
+      "order": 14,
+      "id": 8328,
+      "name": "Диагностика в Chrome DevTools",
+      "category": "Основные",
+      "cluster": "Инженерная база",
+      "minLevel": "Trainee",
+      "minLevelScores": 1,
+      "levels": [
+        {
+          "level": "Trainee",
+          "scores": 1
+        },
+        {
+          "level": "Junior",
+          "scores": 1
+        },
+        {
+          "level": "Junior+",
+          "scores": 1
+        },
+        {
+          "level": "Middle",
+          "scores": 1
+        },
+        {
+          "level": "Middle+",
+          "scores": 1
+        },
+        {
+          "level": "Senior",
+          "scores": 1
+        }
+      ],
+      "approver": "ТОКАРЕНКО ПАВЕЛ ВЛАДИМИРОВИЧ",
+      "priorityGroup": "Гейт Trainee (быстрые победы)",
+      "status": {
+        "code": "not_started",
+        "label": "Не начато"
+      },
+      "source": {
+        "description": "Использует Elements, Console, Sources, Network и Application для диагностики DOM, CSS, JavaScript, HTTP, storage и runtime-ошибок.",
+        "controlEvaluationTools": "Не менее 3 подтверждённых диагностик за период; для релевантных дефектов причина зафиксирована до исправления.",
+        "usefulResources": null,
+        "indicator": "Ссылки на задачи/дефекты и PR, где причина подтверждена данными DevTools."
+      },
+      "criteria": {
+        "criterionType": [
+          "метрика",
+          "артефакт",
+          "наблюдение"
+        ],
+        "threshold": "≥3 подтверждённых диагностик за период; причина релевантного дефекта зафиксирована до исправления",
+        "period": "отчётный период (уточнить у проверяющего)",
+        "evidencePackage": [
+          "Ссылки на задачи/дефекты",
+          "PR",
+          "Данные DevTools (Elements/Console/Sources/Network/Application), подтверждающие причину"
+        ],
+        "taskChecklist": [
+          "≥3 диагностики за период",
+          "Для каждой релевантной задачи причина зафиксирована до исправления",
+          "Есть подтверждение данными DevTools: скриншот/лог/описание",
+          "Есть ссылки на задачу/дефект и PR"
+        ],
+        "dataSources": [
+          "Azure Boards дефекты/задачи",
+          "Git PR",
+          "DevTools: скриншоты, логи, описание причины"
+        ],
+        "questionsForApprover": [
+          "Какой период для подсчёта 3 диагностик?",
+          "В каком виде прикладывать подтверждение данных DevTools?"
+        ],
+        "candidateTaskSignals": [
+          "DevTools",
+          "Network",
+          "Console",
+          "Sources",
+          "diagnostics",
+          "debug",
+          "DOM",
+          "storage",
+          "runtime error"
+        ],
+        "notCounted": [
+          "pet-проект",
+          "диагностика без ссылки на задачу/PR",
+          "причина не зафиксирована до исправления"
+        ]
+      }
+    },
+    {
+      "order": 15,
+      "id": 8371,
+      "name": "Линтинг и автоматические проверки",
+      "category": "Основные",
+      "cluster": "Качество кода",
+      "minLevel": "Trainee",
+      "minLevelScores": 1,
+      "levels": [
+        {
+          "level": "Trainee",
+          "scores": 1
+        },
+        {
+          "level": "Junior",
+          "scores": 1
+        },
+        {
+          "level": "Junior+",
+          "scores": 1
+        },
+        {
+          "level": "Middle",
+          "scores": 1
+        },
+        {
+          "level": "Middle+",
+          "scores": 1
+        },
+        {
+          "level": "Senior",
+          "scores": 1
+        }
+      ],
+      "approver": "ТОКАРЕНКО ПАВЕЛ ВЛАДИМИРОВИЧ",
+      "priorityGroup": "Гейт Trainee (быстрые победы)",
+      "status": {
+        "code": "not_started",
+        "label": "Не начато"
+      },
+      "source": {
+        "description": "Использует ESLint, TypeScript, formatter и project-specific rules; не отключает проверки без локального обоснования.",
+        "controlEvaluationTools": "100% PR проходят quality gates; 0 глобальных отключений правил без ADR.",
+        "usefulResources": null,
+        "indicator": "CI и выборка PR."
+      },
+      "criteria": {
+        "criterionType": [
+          "метрика",
+          "артефакт"
+        ],
+        "threshold": "100% PR проходят quality gates; 0 глобальных отключений правил без ADR",
+        "period": "отчётный период (уточнить у проверяющего)",
+        "evidencePackage": [
+          "CI-конфиг/пайплайн",
+          "Выборка PR",
+          "ADR при отключении правил"
+        ],
+        "taskChecklist": [
+          "ESLint, TypeScript, formatter и project-specific rules настроены и входят в quality gates",
+          "100% PR проходят quality gates",
+          "0 глобальных отключений правил без ADR",
+          "Локальные отключения обоснованы в PR"
+        ],
+        "dataSources": [
+          "CI-конфигурация",
+          "выборка PR",
+          "ADR"
+        ],
+        "questionsForApprover": [
+          "Какие проверки обязательны в quality gates проекта?",
+          "Допускаются ли локальные eslint-disable и в каком формате?"
+        ],
+        "candidateTaskSignals": [
+          "ESLint",
+          "lint",
+          "formatter",
+          "CI",
+          "quality gates",
+          "rules"
+        ],
+        "notCounted": [
+          "pet-проект",
+          "глобальное отключение правил без ADR",
+          "PR в обход quality gates"
+        ]
+      }
+    },
+    {
+      "order": 16,
+      "id": 8326,
+      "name": "Рабочий цикл Git",
+      "category": "Основные",
+      "cluster": "Инженерная база",
+      "minLevel": "Trainee",
+      "minLevelScores": 1,
+      "levels": [
+        {
+          "level": "Trainee",
+          "scores": 1
+        },
+        {
+          "level": "Junior",
+          "scores": 1
+        },
+        {
+          "level": "Junior+",
+          "scores": 1
+        },
+        {
+          "level": "Middle",
+          "scores": 1
+        },
+        {
+          "level": "Middle+",
+          "scores": 1
+        },
+        {
+          "level": "Senior",
+          "scores": 1
+        }
+      ],
+      "approver": "ТОКАРЕНКО ПАВЕЛ ВЛАДИМИРОВИЧ",
+      "priorityGroup": "Гейт Trainee (быстрые победы)",
+      "status": {
+        "code": "not_started",
+        "label": "Не начато"
+      },
+      "source": {
+        "description": "Клонирует репозиторий, создаёт ветки, формирует атомарные коммиты, обновляет PR, не включает секреты и посторонние изменения.",
+        "controlEvaluationTools": "Не менее 90% проверенных PR соответствуют регламенту; отсутствуют утечки секретов.",
+        "usefulResources": null,
+        "indicator": "История Git и PR минимум по 3 завершённым задачам."
+      },
+      "criteria": {
+        "criterionType": [
+          "метрика",
+          "процесс",
+          "артефакт"
+        ],
+        "threshold": "≥90% проверенных PR соответствуют регламенту; отсутствуют утечки секретов",
+        "period": "отчётный период (уточнить у проверяющего)",
+        "evidencePackage": [
+          "История Git",
+          "PR минимум по 3 завершённым задачам"
+        ],
+        "taskChecklist": [
+          "Клонирование, ветки по стандарту, атомарные коммиты",
+          "PR обновляются и содержат только нужные изменения",
+          "Есть история/PR минимум по 3 завершённым задачам",
+          "≥90% проверенных PR соответствуют регламенту",
+          "Нет секретов и посторонних изменений"
+        ],
+        "dataSources": [
+          "Git-история",
+          "PR в рабочем репозитории",
+          "secret scan"
+        ],
+        "questionsForApprover": [
+          "Ссылка на регламент ветвления и коммитов",
+          "Как проверяется выборка 90% PR?"
+        ],
+        "candidateTaskSignals": [
+          "git",
+          "branch",
+          "commit",
+          "PR",
+          "secrets",
+          "merge",
+          "rebase"
+        ],
+        "notCounted": [
+          "pet-проект",
+          "PR с секретами/посторонними изменениями",
+          "задачи без commit/PR"
+        ]
+      }
+    },
+    {
+      "order": 17,
+      "id": 8338,
+      "name": "Семантика веб-приложений",
+      "category": "Основные",
+      "cluster": "HTML/CSS",
+      "minLevel": "Trainee",
+      "minLevelScores": 1,
+      "levels": [
+        {
+          "level": "Trainee",
+          "scores": 1
+        },
+        {
+          "level": "Junior",
+          "scores": 1
+        },
+        {
+          "level": "Junior+",
+          "scores": 1
+        },
+        {
+          "level": "Middle",
+          "scores": 1
+        },
+        {
+          "level": "Middle+",
+          "scores": 1
+        },
+        {
+          "level": "Senior",
+          "scores": 1
+        }
+      ],
+      "approver": "ТОКАРЕНКО ПАВЕЛ ВЛАДИМИРОВИЧ",
+      "priorityGroup": "Гейт Trainee (быстрые победы)",
+      "status": {
+        "code": "not_started",
+        "label": "Не начато"
+      },
+      "source": {
+        "description": "Использует корректные landmarks, heading hierarchy, кнопки, ссылки, таблицы, списки, dialog и popover по назначению; не заменяет интерактивные элементы div.",
+        "controlEvaluationTools": "100% новых экранов не содержат некорректных интерактивных div/span; семантические замечания устранены до приёмки.",
+        "usefulResources": null,
+        "indicator": "Анализ DOM и ручная проверка завершённых пользовательских сценариев."
+      },
+      "criteria": {
+        "criterionType": [
+          "метрика",
+          "артефакт",
+          "наблюдение"
+        ],
+        "threshold": "100% новых экранов не содержат некорректных интерактивных div/span; семантические замечания устранены до приёмки",
+        "period": "отчётный период (уточнить у проверяющего)",
+        "evidencePackage": [
+          "Анализ DOM",
+          "Ручная проверка завершённых пользовательских сценариев",
+          "Скриншоты/ссылки на PR"
+        ],
+        "taskChecklist": [
+          "Используются landmarks и корректная иерархия заголовков",
+          "Кнопки, ссылки, таблицы, списки, dialog и popover используются по назначению",
+          "Нет некорректных интерактивных div/span",
+          "Семантические замечания устранены до приёмки",
+          "Есть результат анализа DOM и ручной проверки сценариев"
+        ],
+        "dataSources": [
+          "Анализ DOM",
+          "PR/скриншоты",
+          "ручная проверка сценариев"
+        ],
+        "questionsForApprover": [
+          "Какие экраны считаются «новыми» в отчётном периоде?",
+          "Чем фиксировать ручную проверку: чек-лист в PR или задаче?"
+        ],
+        "candidateTaskSignals": [
+          "semantics",
+          "DOM",
+          "landmarks",
+          "heading",
+          "a11y",
+          "div/span",
+          "accessibility"
+        ],
+        "notCounted": [
+          "pet-проект",
+          "экран с интерактивными div/span",
+          "замечания не устранены до приёмки"
+        ]
+      }
+    },
+    {
+      "order": 18,
+      "id": 8349,
+      "name": "Функциональные компоненты и JSX",
+      "category": "Основные",
+      "cluster": "React 19+",
+      "minLevel": "Trainee",
+      "minLevelScores": 1,
+      "levels": [
+        {
+          "level": "Trainee",
+          "scores": 1
+        },
+        {
+          "level": "Junior",
+          "scores": 1
+        },
+        {
+          "level": "Junior+",
+          "scores": 1
+        },
+        {
+          "level": "Middle",
+          "scores": 1
+        },
+        {
+          "level": "Middle+",
+          "scores": 1
+        },
+        {
+          "level": "Senior",
+          "scores": 1
+        }
+      ],
+      "approver": "ТОКАРЕНКО ПАВЕЛ ВЛАДИМИРОВИЧ",
+      "priorityGroup": "Гейт Trainee (быстрые победы)",
+      "status": {
+        "code": "not_started",
+        "label": "Не начато"
+      },
+      "source": {
+        "description": "Создаёт небольшие функциональные компоненты, разделяет представление и логику, использует props и composition вместо скрытой связанности.",
+        "controlEvaluationTools": "100% нового React-кода — функциональные компоненты; отсутствуют необоснованные монолитные компоненты.",
+        "usefulResources": null,
+        "indicator": "Анализ минимум 3 PR."
+      },
+      "criteria": {
+        "criterionType": [
+          "метрика",
+          "артефакт"
+        ],
+        "threshold": "100% нового React-кода — функциональные компоненты; отсутствуют необоснованные монолитные компоненты",
+        "period": "отчётный период / анализ PR (уточнить)",
+        "evidencePackage": [
+          "Анализ минимум 3 PR рабочих проектов"
+        ],
+        "taskChecklist": [
+          "Весь новый React-код — функциональные компоненты",
+          "Компоненты небольшие, представление и логика разделены",
+          "Props и composition используются вместо скрытой связанности",
+          "Есть анализ минимум 3 PR",
+          "Нет необоснованных монолитных компонентов"
+        ],
+        "dataSources": [
+          "Выборка PR рабочих проектов",
+          "описание/скриншоты компонентов"
+        ],
+        "questionsForApprover": [
+          "Какой порог размера/сложности считается «монолитным компонентом»?"
+        ],
+        "candidateTaskSignals": [
+          "React",
+          "functional component",
+          "JSX",
+          "props",
+          "composition",
+          "hooks"
+        ],
+        "notCounted": [
+          "pet-проект",
+          "классовые компоненты в новом коде",
+          "монолитные компоненты без обоснования"
+        ]
+      }
+    }
+  ]
+}

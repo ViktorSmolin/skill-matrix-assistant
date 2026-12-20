@@ -1,0 +1,3854 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "competency_matrix",
+  "importedAt": "2026-12-17T15:58:40.218Z",
+  "version": "2026-12-11",
+  "source": {
+    "format": "json-api",
+    "fileName": "specialization.json",
+    "sha256": "9dbe10d0c7306993bad684b06080c55e3166848d60301b8b4d990dcb7112d8bc",
+    "sheetName": null,
+    "headerRow": null
+  },
+  "matrix": {
+    "specialization": "PRG.FRNT",
+    "specId": 28,
+    "levels": [
+      "Trainee",
+      "Junior",
+      "Junior+",
+      "Middle",
+      "Middle+",
+      "Senior"
+    ],
+    "levelIds": {
+      "Trainee": 7,
+      "Junior": 2,
+      "Junior+": 3,
+      "Middle": 4,
+      "Middle+": 5,
+      "Senior": 6
+    }
+  },
+  "counts": {
+    "total": 101,
+    "actual": 101,
+    "archivedSkipped": 59,
+    "byCategory": {
+      "Эффективность": 11,
+      "Лидерство": 7,
+      "Основные": 66,
+      "Дополнительные": 17
+    },
+    "clusters": 28
+  },
+  "validation": {
+    "ok": true,
+    "warnings": []
+  },
+  "categories": [
+    {
+      "id": 1,
+      "name": "Основные",
+      "code": "BASIC",
+      "clusters": [
+        {
+          "key": "1:JavaScript",
+          "name": "JavaScript",
+          "competenceIds": [
+            8333,
+            8330,
+            8331,
+            8332,
+            8334,
+            8335,
+            8336,
+            8337
+          ],
+          "count": 8
+        },
+        {
+          "key": "1:Инженерная база",
+          "name": "Инженерная база",
+          "competenceIds": [
+            8328,
+            8326,
+            8327,
+            8329
+          ],
+          "count": 4
+        },
+        {
+          "key": "1:Качество кода",
+          "name": "Качество кода",
+          "competenceIds": [
+            8371,
+            8372
+          ],
+          "count": 2
+        },
+        {
+          "key": "1:HTML/CSS",
+          "name": "HTML/CSS",
+          "competenceIds": [
+            8338,
+            8340,
+            8342,
+            8339,
+            8341
+          ],
+          "count": 5
+        },
+        {
+          "key": "1:React 19+",
+          "name": "React 19+",
+          "competenceIds": [
+            8349,
+            8350,
+            8351,
+            8353,
+            8352,
+            8354,
+            8355,
+            8356
+          ],
+          "count": 8
+        },
+        {
+          "key": "1:HTTP и данные",
+          "name": "HTTP и данные",
+          "competenceIds": [
+            8345,
+            8347,
+            8346,
+            8348
+          ],
+          "count": 4
+        },
+        {
+          "key": "1:AI Engineering",
+          "name": "AI Engineering",
+          "competenceIds": [
+            8375,
+            8373,
+            8374,
+            8377,
+            8376,
+            8379,
+            8378,
+            8380,
+            8381,
+            8407,
+            8408
+          ],
+          "count": 11
+        },
+        {
+          "key": "1:Сборка и поставка",
+          "name": "Сборка и поставка",
+          "competenceIds": [
+            8361,
+            8362,
+            8363
+          ],
+          "count": 3
+        },
+        {
+          "key": "1:Доступность",
+          "name": "Доступность",
+          "competenceIds": [
+            8343,
+            8344
+          ],
+          "count": 2
+        },
+        {
+          "key": "1:Тестирование",
+          "name": "Тестирование",
+          "competenceIds": [
+            8357,
+            8358,
+            8359,
+            8360
+          ],
+          "count": 4
+        },
+        {
+          "key": "1:Безопасность",
+          "name": "Безопасность",
+          "competenceIds": [
+            8367,
+            8368
+          ],
+          "count": 2
+        },
+        {
+          "key": "1:Web API",
+          "name": "Web API",
+          "competenceIds": [
+            8399,
+            8400,
+            8401,
+            8398,
+            8402
+          ],
+          "count": 5
+        },
+        {
+          "key": "1:Архитектура",
+          "name": "Архитектура",
+          "competenceIds": [
+            8364,
+            8365,
+            8366
+          ],
+          "count": 3
+        },
+        {
+          "key": "1:Наблюдаемость",
+          "name": "Наблюдаемость",
+          "competenceIds": [
+            8370
+          ],
+          "count": 1
+        },
+        {
+          "key": "1:Производительность",
+          "name": "Производительность",
+          "competenceIds": [
+            8369
+          ],
+          "count": 1
+        },
+        {
+          "key": "1:Senior-экспертиза",
+          "name": "Senior-экспертиза",
+          "competenceIds": [
+            8382,
+            8383,
+            8384
+          ],
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Дополнительные",
+      "code": "ADDITIONAL",
+      "clusters": [
+        {
+          "key": "2:Legacy",
+          "name": "Legacy",
+          "competenceIds": [
+            8388,
+            8389
+          ],
+          "count": 2
+        },
+        {
+          "key": "2:Vue",
+          "name": "Vue",
+          "competenceIds": [
+            8385,
+            8386,
+            8387
+          ],
+          "count": 3
+        },
+        {
+          "key": "2:Bun",
+          "name": "Bun",
+          "competenceIds": [
+            8395
+          ],
+          "count": 1
+        },
+        {
+          "key": "2:UI Platform",
+          "name": "UI Platform",
+          "competenceIds": [
+            8403
+          ],
+          "count": 1
+        },
+        {
+          "key": "2:Node.js",
+          "name": "Node.js",
+          "competenceIds": [
+            8393,
+            8394
+          ],
+          "count": 2
+        },
+        {
+          "key": "2:Data/API",
+          "name": "Data/API",
+          "competenceIds": [
+            8405,
+            8404
+          ],
+          "count": 2
+        },
+        {
+          "key": "2:Next.js",
+          "name": "Next.js",
+          "competenceIds": [
+            8390,
+            8391,
+            8392
+          ],
+          "count": 3
+        },
+        {
+          "key": "2:PWA",
+          "name": "PWA",
+          "competenceIds": [
+            8397
+          ],
+          "count": 1
+        },
+        {
+          "key": "2:Frontend Security",
+          "name": "Frontend Security",
+          "competenceIds": [
+            8406
+          ],
+          "count": 1
+        },
+        {
+          "key": "2:Microfrontend",
+          "name": "Microfrontend",
+          "competenceIds": [
+            8396
+          ],
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Эффективность",
+      "code": "ADDITIONAL",
+      "clusters": [
+        {
+          "key": "3:Эффективность",
+          "name": "Эффективность",
+          "competenceIds": [
+            545,
+            539,
+            540,
+            546,
+            547,
+            543,
+            538,
+            541,
+            542,
+            537,
+            544
+          ],
+          "count": 11
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Лидерство",
+      "code": "NOT_EVALUATED",
+      "clusters": [
+        {
+          "key": "4:Лидерство",
+          "name": "Лидерство",
+          "competenceIds": [
+            976,
+            977,
+            975,
+            974,
+            972,
+            3218,
+            973
+          ],
+          "count": 7
+        }
+      ]
+    }
+  ],
+  "competencies": [
+    {
+      "id": 537,
+      "name": "Эффективность подопечного, наставляемого",
+      "category": "Эффективность",
+      "categoryId": 3,
+      "clusterTypeId": 3,
+      "cluster": "Эффективность",
+      "clusterKey": "3:Эффективность",
+      "description": "Берет на себя ответственность по наставничеству коллег ниже уровнем подготовки, разгружает лидера направления, обеспеичвает рост компетенций у наставляемого",
+      "controlEvaluationTools": "Источник данных: ИПР наставляемого",
+      "usefulResources": null,
+      "indicator": "Выполнение подопечным не менее 85% задач своевременно, без необходимости доработок по сути.",
+      "levels": [
+        {
+          "level": "Trainee",
+          "scores": 1
+        },
+        {
+          "level": "Junior",
+          "scores": 1
+        },
+        {
+          "level": "Junior+",
+          "scores": 1
+        },
+        {
+          "level": "Middle",
+          "scores": 1
+        },
+        {
+          "level": "Middle+",
+          "scores": 1
+        },
+        {
+          "level": "Senior",
+          "scores": 1
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 538,
+      "name": "Эффективность выполнения поставленных задач",
+      "category": "Эффективность",
+      "categoryId": 3,
+      "clusterTypeId": 3,
+      "cluster": "Эффективность",
+      "clusterKey": "3:Эффективность",
+      "description": "Умеет ставить SMART задачи коллегам, берет на себя ответственность",
+      "controlEvaluationTools": "Источник данных: план работ",
+      "usefulResources": null,
+      "indicator": "90% поставленных  задач выполнены в срок",
+      "levels": [
+        {
+          "level": "Trainee",
+          "scores": 4
+        },
+        {
+          "level": "Junior",
+          "scores": 4
+        },
+        {
+          "level": "Junior+",
+          "scores": 4
+        },
+        {
+          "level": "Middle",
+          "scores": 4
+        },
+        {
+          "level": "Middle+",
+          "scores": 4
+        },
+        {
+          "level": "Senior",
+          "scores": 4
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 539,
+      "name": "Анализ процессов (предметная область)",
+      "category": "Эффективность",
+      "categoryId": 3,
+      "clusterTypeId": 3,
+      "cluster": "Эффективность",
+      "clusterKey": "3:Эффективность",
+      "description": "Погружается в необходимую предметную область для решения своих задач и помощи коллегам",
+      "controlEvaluationTools": "Наблюдение в практической деятельности. Источник данных: Pmsys\\Azure",
+      "usefulResources": null,
+      "indicator": "тестирование бизнес\\системным аналитиком при водит не более чем к 10% доработок по замечаниям",
+      "levels": [
+        {
+          "level": "Trainee",
+          "scores": 1
+        },
+        {
+          "level": "Junior",
+          "scores": 1
+        },
+        {
+          "level": "Junior+",
+          "scores": 1
+        },
+        {
+          "level": "Middle",
+          "scores": 1
+        },
+        {
+          "level": "Middle+",
+          "scores": 1
+        },
+        {
+          "level": "Senior",
+          "scores": 1
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 540,
+      "name": "Выявление требований (Продвинутый)",
+      "category": "Эффективность",
+      "categoryId": 3,
+      "clusterTypeId": 3,
+      "cluster": "Эффективность",
+      "clusterKey": "3:Эффективность",
+      "description": "Умеет получить нужную информацию от заказчика",
+      "controlEvaluationTools": "Наблюдение в практической деятельности. Источник данных: Pmsys\\Azure",
+      "usefulResources": null,
+      "indicator": "затраты по проекту не вырастают более чем на 10% в ходе исполнения работ",
+      "levels": [
+        {
+          "level": "Trainee",
+          "scores": 2
+        },
+        {
+          "level": "Junior",
+          "scores": 2
+        },
+        {
+          "level": "Junior+",
+          "scores": 2
+        },
+        {
+          "level": "Middle",
+          "scores": 2
+        },
+        {
+          "level": "Middle+",
+          "scores": 2
+        },
+        {
+          "level": "Senior",
+          "scores": 2
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 541,
+      "name": "Эффективность планиирования и решения задач, командное",
+      "category": "Эффективность",
+      "categoryId": 3,
+      "clusterTypeId": 3,
+      "cluster": "Эффективность",
+      "clusterKey": "3:Эффективность",
+      "description": "Участие/\\контроль планирования работ/\\времени на проектах у сотрудников. Просчитывание стыковок и рисков",
+      "controlEvaluationTools": "Наблюдение в практической деятельности. Источник данных: Pmsys\\Azure",
+      "usefulResources": null,
+      "indicator": "сроки не сдвигаются более чем на 20%, порядок исполнения задач не меняется более чем на 20%",
+      "levels": [
+        {
+          "level": "Trainee",
+          "scores": 1
+        },
+        {
+          "level": "Junior",
+          "scores": 1
+        },
+        {
+          "level": "Junior+",
+          "scores": 1
+        },
+        {
+          "level": "Middle",
+          "scores": 1
+        },
+        {
+          "level": "Middle+",
+          "scores": 1
+        },
+        {
+          "level": "Senior",
+          "scores": 1
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 542,
+      "name": "Эффективность планиирования и решения задач, личное",
+      "category": "Эффективность",
+      "categoryId": 3,
+      "clusterTypeId": 3,
+      "cluster": "Эффективность",
+      "clusterKey": "3:Эффективность",
+      "description": "Умение планировать свой день, неделю, следование плану, умение подстраиваться под ситуацию для оптимизации своего времени ",
+      "controlEvaluationTools": "Наблюдение в практической деятельности. Источник данных: Pmsys\\Azure",
+      "usefulResources": null,
+      "indicator": "сроки не сдвигаются более чем на 10%, порядок исполнения задач не меняется более чем на 10%",
+      "levels": [
+        {
+          "level": "Trainee",
+          "scores": 1
+        },
+        {
+          "level": "Junior",
+          "scores": 1
+        },
+        {
+          "level": "Junior+",
+          "scores": 1
+        },
+        {
+          "level": "Middle",
+          "scores": 1
+        },
+        {
+          "level": "Middle+",
+          "scores": 1
+        },
+        {
+          "level": "Senior",
+          "scores": 1
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 543,
+      "name": "Улучшение текущих ИТ процессов",
+      "category": "Эффективность",
+      "categoryId": 3,
+      "clusterTypeId": 3,
+      "cluster": "Эффективность",
+      "clusterKey": "3:Эффективность",
+      "description": "Участвует в обсуждении актуальных проблем, предлагает идеи, готов браться за релизацию и апробацию своих предложений",
+      "controlEvaluationTools": "Наблюдение в практической деятельности. Источник данных: ИПР",
+      "usefulResources": null,
+      "indicator": "от сотрудника поступают предложения по улучшения ИТ процессам, что зафиксировано лидером направления\\непосредственным руководителем\\руководителем проекта. Минимум 2 предложения за последний год находятся на реализации\\тестируются\\реализованы",
+      "levels": [
+        {
+          "level": "Trainee",
+          "scores": 1
+        },
+        {
+          "level": "Junior",
+          "scores": 1
+        },
+        {
+          "level": "Junior+",
+          "scores": 1
+        },
+        {
+          "level": "Middle",
+          "scores": 1
+        },
+        {
+          "level": "Middle+",
+          "scores": 1
+        },
+        {
+          "level": "Senior",
+          "scores": 1
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 544,
+      "name": "своевременная эскалация",
+      "category": "Эффективность",
+      "categoryId": 3,
+      "clusterTypeId": 3,
+      "cluster": "Эффективность",
+      "clusterKey": "3:Эффективность",
+      "description": "понимает в каких случаях необходимо эскалировать ситуацию",
+      "controlEvaluationTools": "Наблюдение в практической деятельности. Источник данных: Pmsys\\Azure. Оценка лидером направления+РП по ИТ",
+      "usefulResources": null,
+      "indicator": "нет задач, ожидающих решения более спринта\\2-х недель",
+      "levels": [
+        {
+          "level": "Trainee",
+          "scores": 1
+        },
+        {
+          "level": "Junior",
+          "scores": 1
+        },
+        {
+          "level": "Junior+",
+          "scores": 1
+        },
+        {
+          "level": "Middle",
+          "scores": 1
+        },
+        {
+          "level": "Middle+",
+          "scores": 1
+        },
+        {
+          "level": "Senior",
+          "scores": 1
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 545,
+      "name": "Agile разработка",
+      "category": "Эффективность",
+      "categoryId": 3,
+      "clusterTypeId": 3,
+      "cluster": "Эффективность",
+      "clusterKey": "3:Эффективность",
+      "description": "Базовые принципы: планирование спринта, дйэлики, демо, ретроспективы, работа с Kanban/\\Scrum доской",
+      "controlEvaluationTools": "Наблюдение в практической деятельности. Источник данных : Azure",
+      "usefulResources": null,
+      "indicator": "Сотрудник демонстрирует навык работы по Agile методологии, выполняет создание решения  без четкого технического задания, карточка продвигается по доске проекта в соответствии со сроками и зафиксированными объемами работ",
+      "levels": [
+        {
+          "level": "Trainee",
+          "scores": 1
+        },
+        {
+          "level": "Junior",
+          "scores": 1
+        },
+        {
+          "level": "Junior+",
+          "scores": 1
+        },
+        {
+          "level": "Middle",
+          "scores": 1
+        },
+        {
+          "level": "Middle+",
+          "scores": 1
+        },
+        {
+          "level": "Senior",
+          "scores": 1
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 546,
+      "name": "Документирование собственных разработок",
+      "category": "Эффективность",
+      "categoryId": 3,
+      "clusterTypeId": 3,
+      "cluster": "Эффективность",
+      "clusterKey": "3:Эффективность",
+      "description": "выполняет документирование собственых разработок",
+      "controlEvaluationTools": "Наблюдение в практической деятельности. Источник данных: Azure",
+      "usefulResources": null,
+      "indicator": "результат работ документирован в 100% результах работ",
+      "levels": [
+        {
+          "level": "Trainee",
+          "scores": 1
+        },
+        {
+          "level": "Junior",
+          "scores": 1
+        },
+        {
+          "level": "Junior+",
+          "scores": 1
+        },
+        {
+          "level": "Middle",
+          "scores": 1
+        },
+        {
+          "level": "Middle+",
+          "scores": 1
+        },
+        {
+          "level": "Senior",
+          "scores": 1
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 547,
+      "name": "Соблюдение регламентов ведения разработок",
+      "category": "Эффективность",
+      "categoryId": 3,
+      "clusterTypeId": 3,
+      "cluster": "Эффективность",
+      "clusterKey": "3:Эффективность",
+      "description": "Соблюдает регламенты разработок",
+      "controlEvaluationTools": "Наблюдение в практической деятельности. Источник данных: Azure",
+      "usefulResources": null,
+      "indicator": "результат работ не имеет отклонений от регламентов в 100% результатах работ",
+      "levels": [
+        {
+          "level": "Trainee",
+          "scores": 1
+        },
+        {
+          "level": "Junior",
+          "scores": 1
+        },
+        {
+          "level": "Junior+",
+          "scores": 1
+        },
+        {
+          "level": "Middle",
+          "scores": 1
+        },
+        {
+          "level": "Middle+",
+          "scores": 1
+        },
+        {
+          "level": "Senior",
+          "scores": 1
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 972,
+      "name": "Проведение технических собеседований",
+      "category": "Лидерство",
+      "categoryId": 4,
+      "clusterTypeId": 4,
+      "cluster": "Лидерство",
+      "clusterKey": "4:Лидерство",
+      "description": "Способность индикативно оценить квалификацию специалиста по матрице компетенций в рамках технического собеседования",
+      "controlEvaluationTools": "Опрос рабочей группы собеседования",
+      "usefulResources": null,
+      "indicator": "В последние 18 месяцев провел техническое собеседование, по результатам которого не было замечаний у HR-партнера и лидера направления",
+      "levels": [
+        {
+          "level": "Trainee",
+          "scores": 4
+        },
+        {
+          "level": "Junior",
+          "scores": 4
+        },
+        {
+          "level": "Junior+",
+          "scores": 4
+        },
+        {
+          "level": "Middle",
+          "scores": 4
+        },
+        {
+          "level": "Middle+",
+          "scores": 4
+        },
+        {
+          "level": "Senior",
+          "scores": 4
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 973,
+      "name": "Экспертная оценка проектов",
+      "category": "Лидерство",
+      "categoryId": 4,
+      "clusterTypeId": 4,
+      "cluster": "Лидерство",
+      "clusterKey": "4:Лидерство",
+      "description": "Способность проводить оценку проектов ЦТ, в режиме +(-) 25% трудозатрат",
+      "controlEvaluationTools": "Анализ доски проекта Azure Boards",
+      "usefulResources": null,
+      "indicator": "Не более 50% оцененных задач(юзер стори) (выборка не меньше 10) за отчётный период завершено в пределах оценки трудозатрат",
+      "levels": [
+        {
+          "level": "Trainee",
+          "scores": 3
+        },
+        {
+          "level": "Junior",
+          "scores": 3
+        },
+        {
+          "level": "Junior+",
+          "scores": 3
+        },
+        {
+          "level": "Middle",
+          "scores": 3
+        },
+        {
+          "level": "Middle+",
+          "scores": 3
+        },
+        {
+          "level": "Senior",
+          "scores": 3
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 974,
+      "name": "Оценка задач",
+      "category": "Лидерство",
+      "categoryId": 4,
+      "clusterTypeId": 4,
+      "cluster": "Лидерство",
+      "clusterKey": "4:Лидерство",
+      "description": "Способность оценивать выполнение задач, в т.ч. Другими специалистами",
+      "controlEvaluationTools": "Анализ доски проекта Azure Boards.",
+      "usefulResources": null,
+      "indicator": "Не менее 80% оцененных задач завершаются с превышением по срокам и трудозатратам не более 10% (без учета форс-мажоров, в случае появления инцидентов или смены приоритетов ППР перепланируется)",
+      "levels": [
+        {
+          "level": "Trainee",
+          "scores": 3
+        },
+        {
+          "level": "Junior",
+          "scores": 3
+        },
+        {
+          "level": "Junior+",
+          "scores": 3
+        },
+        {
+          "level": "Middle",
+          "scores": 3
+        },
+        {
+          "level": "Middle+",
+          "scores": 3
+        },
+        {
+          "level": "Senior",
+          "scores": 3
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 975,
+      "name": "Контроль качества кода (code review)",
+      "category": "Лидерство",
+      "categoryId": 4,
+      "clusterTypeId": 4,
+      "cluster": "Лидерство",
+      "clusterKey": "4:Лидерство",
+      "description": "Навык проведения код-ревью",
+      "controlEvaluationTools": "Анализ исходного кода",
+      "usefulResources": null,
+      "indicator": "Не более 20% изменений прошедших ревью специалиста получают дополнительные замечания по этому направлению",
+      "levels": [
+        {
+          "level": "Trainee",
+          "scores": 2
+        },
+        {
+          "level": "Junior",
+          "scores": 2
+        },
+        {
+          "level": "Junior+",
+          "scores": 2
+        },
+        {
+          "level": "Middle",
+          "scores": 2
+        },
+        {
+          "level": "Middle+",
+          "scores": 2
+        },
+        {
+          "level": "Senior",
+          "scores": 2
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 976,
+      "name": "Анализ инцидентов",
+      "category": "Лидерство",
+      "categoryId": 4,
+      "clusterTypeId": 4,
+      "cluster": "Лидерство",
+      "clusterKey": "4:Лидерство",
+      "description": "Навык анализа корневых причин инцидентов для привлечения специалистов смежных направлений",
+      "controlEvaluationTools": "Анализ PMSys",
+      "usefulResources": null,
+      "indicator": "Не более 10% инцидентов, направляемых на другие направления оказываются маршрутизированы ошибочно",
+      "levels": [
+        {
+          "level": "Trainee",
+          "scores": 2
+        },
+        {
+          "level": "Junior",
+          "scores": 2
+        },
+        {
+          "level": "Junior+",
+          "scores": 2
+        },
+        {
+          "level": "Middle",
+          "scores": 2
+        },
+        {
+          "level": "Middle+",
+          "scores": 2
+        },
+        {
+          "level": "Senior",
+          "scores": 2
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 977,
+      "name": "Ведение группы разработчиков",
+      "category": "Лидерство",
+      "categoryId": 4,
+      "clusterTypeId": 4,
+      "cluster": "Лидерство",
+      "clusterKey": "4:Лидерство",
+      "description": "Навык планирования и контроля работ кросс-функциональной команды, или команды из 3х специалистов одного направления",
+      "controlEvaluationTools": "Опрос рабочей группы",
+      "usefulResources": null,
+      "indicator": "Отсутствие критических замечаний к планированию и контролю работ от членов команды и их руководителей (в т.ч. Критическим замечанием считается превышение бюджета по направлению в рамках задач спринта >10%)",
+      "levels": [
+        {
+          "level": "Trainee",
+          "scores": 4
+        },
+        {
+          "level": "Junior",
+          "scores": 4
+        },
+        {
+          "level": "Junior+",
+          "scores": 4
+        },
+        {
+          "level": "Middle",
+          "scores": 4
+        },
+        {
+          "level": "Middle+",
+          "scores": 4
+        },
+        {
+          "level": "Senior",
+          "scores": 4
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 3218,
+      "name": "Экспертиза Технической Документации",
+      "category": "Лидерство",
+      "categoryId": 4,
+      "clusterTypeId": 4,
+      "cluster": "Лидерство",
+      "clusterKey": "4:Лидерство",
+      "description": "Выполнение экспертизы технической документации",
+      "controlEvaluationTools": "Анализ технической документации",
+      "usefulResources": null,
+      "indicator": "Не более 20% изменений прошедших экспертизу  специалиста получают дополнительные замечания по этому направлению",
+      "levels": [
+        {
+          "level": "Trainee",
+          "scores": 2
+        },
+        {
+          "level": "Junior",
+          "scores": 2
+        },
+        {
+          "level": "Junior+",
+          "scores": 2
+        },
+        {
+          "level": "Middle",
+          "scores": 2
+        },
+        {
+          "level": "Middle+",
+          "scores": 2
+        },
+        {
+          "level": "Senior",
+          "scores": 2
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8326,
+      "name": "Рабочий цикл Git",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "Инженерная база",
+      "clusterKey": "1:Инженерная база",
+      "description": "Клонирует репозиторий, создаёт ветки, формирует атомарные коммиты, обновляет PR, не включает секреты и посторонние изменения.",
+      "controlEvaluationTools": "Не менее 90% проверенных PR соответствуют регламенту; отсутствуют утечки секретов.",
+      "usefulResources": null,
+      "indicator": "История Git и PR минимум по 3 завершённым задачам.",
+      "levels": [
+        {
+          "level": "Trainee",
+          "scores": 1
+        },
+        {
+          "level": "Junior",
+          "scores": 1
+        },
+        {
+          "level": "Junior+",
+          "scores": 1
+        },
+        {
+          "level": "Middle",
+          "scores": 1
+        },
+        {
+          "level": "Middle+",
+          "scores": 1
+        },
+        {
+          "level": "Senior",
+          "scores": 1
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8327,
+      "name": "Разрешение конфликтов и безопасная история",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "Инженерная база",
+      "clusterKey": "1:Инженерная база",
+      "description": "Самостоятельно разрешает конфликты, использует merge/rebase согласно регламенту, восстанавливает потерянные изменения через reflog или аналогичные средства.",
+      "controlEvaluationTools": "100% возникших конфликтов разрешены без потери изменений; после Junior+ не требуется помощь старшего специалиста.",
+      "usefulResources": null,
+      "indicator": "История репозитория и PR с реальными конфликтами либо зафиксированный восстановительный сценарий на проекте.",
+      "levels": [
+        {
+          "level": "Junior+",
+          "scores": 1
+        },
+        {
+          "level": "Middle",
+          "scores": 1
+        },
+        {
+          "level": "Middle+",
+          "scores": 1
+        },
+        {
+          "level": "Senior",
+          "scores": 1
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8328,
+      "name": "Диагностика в Chrome DevTools",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "Инженерная база",
+      "clusterKey": "1:Инженерная база",
+      "description": "Использует Elements, Console, Sources, Network и Application для диагностики DOM, CSS, JavaScript, HTTP, storage и runtime-ошибок.",
+      "controlEvaluationTools": "Не менее 3 подтверждённых диагностик за период; для релевантных дефектов причина зафиксирована до исправления.",
+      "usefulResources": null,
+      "indicator": "Ссылки на задачи/дефекты и PR, где причина подтверждена данными DevTools.",
+      "levels": [
+        {
+          "level": "Trainee",
+          "scores": 1
+        },
+        {
+          "level": "Junior",
+          "scores": 1
+        },
+        {
+          "level": "Junior+",
+          "scores": 1
+        },
+        {
+          "level": "Middle",
+          "scores": 1
+        },
+        {
+          "level": "Middle+",
+          "scores": 1
+        },
+        {
+          "level": "Senior",
+          "scores": 1
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8329,
+      "name": "Профилирование браузера",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "Инженерная база",
+      "clusterKey": "1:Инженерная база",
+      "description": "Использует Performance, Memory и React Profiler; различает scripting, rendering, layout, paint, network и утечки памяти.",
+      "controlEvaluationTools": "Не менее 2 устранённых проблем за период; улучшение целевой метрики не менее 20% либо достижение проектного бюджета.",
+      "usefulResources": null,
+      "indicator": "До/после-профили по реальной задаче производительности.",
+      "levels": [
+        {
+          "level": "Middle",
+          "scores": 2
+        },
+        {
+          "level": "Middle+",
+          "scores": 2
+        },
+        {
+          "level": "Senior",
+          "scores": 2
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8330,
+      "name": "Современный JavaScript для Chrome 135+",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "JavaScript",
+      "clusterKey": "1:JavaScript",
+      "description": "Корректно применяет модули, области видимости, замыкания, коллекции, деструктуризацию, optional chaining, nullish coalescing, итераторы и современные Web API без необоснованных полифилов.",
+      "controlEvaluationTools": "В 100% нового кода отсутствуют var, неявные глобальные переменные и необоснованный legacy-синтаксис.",
+      "usefulResources": null,
+      "indicator": "Статический анализ и выборка PR из реальных проектов.",
+      "levels": [
+        {
+          "level": "Trainee",
+          "scores": 1
+        },
+        {
+          "level": "Junior",
+          "scores": 1
+        },
+        {
+          "level": "Junior+",
+          "scores": 1
+        },
+        {
+          "level": "Middle",
+          "scores": 1
+        },
+        {
+          "level": "Middle+",
+          "scores": 1
+        },
+        {
+          "level": "Senior",
+          "scores": 1
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8331,
+      "name": "Асинхронность и event loop",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "JavaScript",
+      "clusterKey": "1:JavaScript",
+      "description": "Применяет Promise и async/await, понимает очереди задач, предотвращает race condition, корректно отменяет запросы через AbortController и очищает ресурсы.",
+      "controlEvaluationTools": "В 100% релевантных задач отсутствуют необработанные Promise rejection и обновления после отмены/размонтирования.",
+      "usefulResources": null,
+      "indicator": "PR с конкурентными запросами, отменой операций или исправлением асинхронного дефекта; автоматические тесты.",
+      "levels": [
+        {
+          "level": "Junior",
+          "scores": 1
+        },
+        {
+          "level": "Junior+",
+          "scores": 1
+        },
+        {
+          "level": "Middle",
+          "scores": 1
+        },
+        {
+          "level": "Middle+",
+          "scores": 1
+        },
+        {
+          "level": "Senior",
+          "scores": 1
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8332,
+      "name": "Работа с данными без скрытых мутаций",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "JavaScript",
+      "clusterKey": "1:JavaScript",
+      "description": "Выбирает map/filter/reduce, циклы и структуры данных по смыслу; не вводит мутации, нарушающие контракты состояния; учитывает стоимость алгоритмов.",
+      "controlEvaluationTools": "Нет дефектов из-за непреднамеренной мутации; замечания о неоправданной сложности устранены до merge.",
+      "usefulResources": null,
+      "indicator": "Анализ кода и тестов минимум по 3 задачам.",
+      "levels": [
+        {
+          "level": "Junior",
+          "scores": 1
+        },
+        {
+          "level": "Junior+",
+          "scores": 1
+        },
+        {
+          "level": "Middle",
+          "scores": 1
+        },
+        {
+          "level": "Middle+",
+          "scores": 1
+        },
+        {
+          "level": "Senior",
+          "scores": 1
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8333,
+      "name": "Базовая строгая типизация",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "JavaScript",
+      "clusterKey": "1:JavaScript",
+      "description": "Использует strict, вывод типов, union, literal types, narrowing, readonly, интерфейсы и type aliases. Не заменяет модель данных типами any и object.",
+      "controlEvaluationTools": "strict=true; 0 новых неразрешённых ошибок TypeScript; any допускается только с локальным обоснованием.",
+      "usefulResources": null,
+      "indicator": "tsconfig, CI и анализ PR.",
+      "levels": [
+        {
+          "level": "Trainee",
+          "scores": 1
+        },
+        {
+          "level": "Junior",
+          "scores": 1
+        },
+        {
+          "level": "Junior+",
+          "scores": 1
+        },
+        {
+          "level": "Middle",
+          "scores": 1
+        },
+        {
+          "level": "Middle+",
+          "scores": 1
+        },
+        {
+          "level": "Senior",
+          "scores": 1
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8334,
+      "name": "Типизация внешних данных",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "JavaScript",
+      "clusterKey": "1:JavaScript",
+      "description": "Считает ответы API, storage, URL и postMessage недоверенными данными; применяет unknown, runtime-валидацию и преобразование в доменную модель.",
+      "controlEvaluationTools": "100% новых внешних контрактов валидируются на границе либо генерируются из доверенной схемы с проверкой ошибок.",
+      "usefulResources": null,
+      "indicator": "Исходный код слоя интеграции и негативные тесты схем.",
+      "levels": [
+        {
+          "level": "Junior+",
+          "scores": 2
+        },
+        {
+          "level": "Middle",
+          "scores": 2
+        },
+        {
+          "level": "Middle+",
+          "scores": 2
+        },
+        {
+          "level": "Senior",
+          "scores": 2
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8335,
+      "name": "Generics и переиспользуемые API",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "JavaScript",
+      "clusterKey": "1:JavaScript",
+      "description": "Проектирует типобезопасные generic-функции, хуки и компоненты; применяет keyof, indexed access, utility и conditional types без избыточной сложности.",
+      "controlEvaluationTools": "API используется минимум в 2 местах; в потребителях отсутствуют приведения типов для штатного сценария.",
+      "usefulResources": null,
+      "indicator": "Не менее 2 используемых проектом API и их type/runtime-тесты.",
+      "levels": [
+        {
+          "level": "Middle",
+          "scores": 2
+        },
+        {
+          "level": "Middle+",
+          "scores": 2
+        },
+        {
+          "level": "Senior",
+          "scores": 2
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8336,
+      "name": "Моделирование состояний и домена",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "JavaScript",
+      "clusterKey": "1:JavaScript",
+      "description": "Применяет discriminated unions, исчерпывающие проверки и явные состояния загрузки, ошибки, успеха и прав доступа; исключает невозможные комбинации.",
+      "controlEvaluationTools": "Не менее 2 моделей за период; 100% вариантов обрабатываются компилятором или тестами.",
+      "usefulResources": null,
+      "indicator": "PR с доменной моделью и тестами переходов состояний.",
+      "levels": [
+        {
+          "level": "Middle",
+          "scores": 2
+        },
+        {
+          "level": "Middle+",
+          "scores": 2
+        },
+        {
+          "level": "Senior",
+          "scores": 2
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8337,
+      "name": "Контракты и стратегия типизации",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "JavaScript",
+      "clusterKey": "1:JavaScript",
+      "description": "Определяет правила типов для API, библиотек и модулей, мигрирует legacy JS по плану, управляет сложностью публичных типов.",
+      "controlEvaluationTools": "Решение применено минимум в одном проекте/подсистеме; нет роста any и @ts-ignore; миграционные критерии выполнены.",
+      "usefulResources": null,
+      "indicator": "ADR/техническое решение, миграционный PR и результаты CI.",
+      "levels": [
+        {
+          "level": "Middle+",
+          "scores": 3
+        },
+        {
+          "level": "Senior",
+          "scores": 3
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8338,
+      "name": "Семантика веб-приложений",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "HTML/CSS",
+      "clusterKey": "1:HTML/CSS",
+      "description": "Использует корректные landmarks, heading hierarchy, кнопки, ссылки, таблицы, списки, dialog и popover по назначению; не заменяет интерактивные элементы div.",
+      "controlEvaluationTools": "100% новых экранов не содержат некорректных интерактивных div/span; семантические замечания устранены до приёмки.",
+      "usefulResources": null,
+      "indicator": "Анализ DOM и ручная проверка завершённых пользовательских сценариев.",
+      "levels": [
+        {
+          "level": "Trainee",
+          "scores": 1
+        },
+        {
+          "level": "Junior",
+          "scores": 1
+        },
+        {
+          "level": "Junior+",
+          "scores": 1
+        },
+        {
+          "level": "Middle",
+          "scores": 1
+        },
+        {
+          "level": "Middle+",
+          "scores": 1
+        },
+        {
+          "level": "Senior",
+          "scores": 1
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8339,
+      "name": "Формы и валидация",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "HTML/CSS",
+      "clusterKey": "1:HTML/CSS",
+      "description": "Реализует доступные формы, связку label/control, состояния disabled/readonly/error, нативную семантику и интеграцию с React.",
+      "controlEvaluationTools": "100% новых форм доступны с клавиатуры; ошибки связаны с полями; успешный и ошибочный сценарии автоматизированы.",
+      "usefulResources": null,
+      "indicator": "Проверка реальной формы клавиатурой, скринридером/деревом accessibility и автотестами.",
+      "levels": [
+        {
+          "level": "Junior",
+          "scores": 1
+        },
+        {
+          "level": "Junior+",
+          "scores": 1
+        },
+        {
+          "level": "Middle",
+          "scores": 1
+        },
+        {
+          "level": "Middle+",
+          "scores": 1
+        },
+        {
+          "level": "Senior",
+          "scores": 1
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8340,
+      "name": "Layout веб-приложений",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "HTML/CSS",
+      "clusterKey": "1:HTML/CSS",
+      "description": "Использует Grid, Flexbox, logical properties, overflow и intrinsic sizing для shell, панелей, таблиц, форм, модальных окон и рабочих областей.",
+      "controlEvaluationTools": "100% новых экранов проходят проектный набор viewport; отсутствуют непредусмотренные горизонтальные прокрутки.",
+      "usefulResources": null,
+      "indicator": "Визуальная проверка и screenshot-тесты на согласованных viewport в Chrome 135+.",
+      "levels": [
+        {
+          "level": "Junior",
+          "scores": 1
+        },
+        {
+          "level": "Junior+",
+          "scores": 1
+        },
+        {
+          "level": "Middle",
+          "scores": 1
+        },
+        {
+          "level": "Middle+",
+          "scores": 1
+        },
+        {
+          "level": "Senior",
+          "scores": 1
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8341,
+      "name": "Адаптивность компонентов",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "HTML/CSS",
+      "clusterKey": "1:HTML/CSS",
+      "description": "Строит компоненты относительно доступного контейнера, применяет container queries и @media только по необходимости, учитывает zoom и длинный контент.",
+      "controlEvaluationTools": "Для 100% новых адаптивных компонентов проверены минимум 3 ширины контейнера и zoom 200%.",
+      "usefulResources": null,
+      "indicator": "Storybook/стенд и визуальные тесты компонента в разных контейнерах.",
+      "levels": [
+        {
+          "level": "Junior+",
+          "scores": 2
+        },
+        {
+          "level": "Middle",
+          "scores": 2
+        },
+        {
+          "level": "Middle+",
+          "scores": 2
+        },
+        {
+          "level": "Senior",
+          "scores": 2
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8342,
+      "name": "Состояния и современный CSS",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "HTML/CSS",
+      "clusterKey": "1:HTML/CSS",
+      "description": "Использует cascade layers, custom properties, :focus-visible, :has(), aspect-ratio, subgrid и другие возможности Chrome 135+, если они упрощают решение.",
+      "controlEvaluationTools": "100% интерактивных компонентов имеют hover/focus/disabled/error/loading; отсутствуют необоснованные JS-обходы возможностей CSS.",
+      "usefulResources": null,
+      "indicator": "Анализ CSS и визуальные тесты состояний.",
+      "levels": [
+        {
+          "level": "Junior",
+          "scores": 1
+        },
+        {
+          "level": "Junior+",
+          "scores": 1
+        },
+        {
+          "level": "Middle",
+          "scores": 1
+        },
+        {
+          "level": "Middle+",
+          "scores": 1
+        },
+        {
+          "level": "Senior",
+          "scores": 1
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8343,
+      "name": "Базовая доступность интерфейса",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "Доступность",
+      "clusterKey": "1:Доступность",
+      "description": "Обеспечивает клавиатурную навигацию, видимый focus, accessible name, корректный tab order и управление фокусом.",
+      "controlEvaluationTools": "100% новых пользовательских сценариев проходят без мыши; 0 critical/serious axe-ошибок в изменённой области.",
+      "usefulResources": null,
+      "indicator": "axe/Lighthouse как вспомогательный контроль плюс ручное прохождение ключевого сценария без мыши.",
+      "levels": [
+        {
+          "level": "Junior",
+          "scores": 1
+        },
+        {
+          "level": "Junior+",
+          "scores": 1
+        },
+        {
+          "level": "Middle",
+          "scores": 1
+        },
+        {
+          "level": "Middle+",
+          "scores": 1
+        },
+        {
+          "level": "Senior",
+          "scores": 1
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8344,
+      "name": "Сложные интерактивные паттерны",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "Доступность",
+      "clusterKey": "1:Доступность",
+      "description": "Реализует dialog, combobox, tabs, menu, grid и live region с корректными ARIA-паттернами и управлением фокусом.",
+      "controlEvaluationTools": "100% реализованных сложных паттернов проходят утверждённый keyboard checklist; 0 критических нарушений.",
+      "usefulResources": null,
+      "indicator": "Компонентные тесты клавиатуры и проверка accessibility tree.",
+      "levels": [
+        {
+          "level": "Middle",
+          "scores": 2
+        },
+        {
+          "level": "Middle+",
+          "scores": 2
+        },
+        {
+          "level": "Senior",
+          "scores": 2
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8345,
+      "name": "HTTP и REST-контракты",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "HTTP и данные",
+      "clusterKey": "1:HTTP и данные",
+      "description": "Корректно использует методы, коды ответов, заголовки, query/path/body, content types, идемпотентность и обработку ошибок.",
+      "controlEvaluationTools": "100% новых endpoint-интеграций обрабатывают согласованные успешные и ошибочные ответы.",
+      "usefulResources": null,
+      "indicator": "Код слоя API, Network trace и интеграционные тесты.",
+      "levels": [
+        {
+          "level": "Junior",
+          "scores": 1
+        },
+        {
+          "level": "Junior+",
+          "scores": 1
+        },
+        {
+          "level": "Middle",
+          "scores": 1
+        },
+        {
+          "level": "Middle+",
+          "scores": 1
+        },
+        {
+          "level": "Senior",
+          "scores": 1
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8346,
+      "name": "Управление запросами и server state",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "HTTP и данные",
+      "clusterKey": "1:HTTP и данные",
+      "description": "Реализует отмену, дедупликацию, cache invalidation, retry только для безопасных операций, состояния loading/error/empty/stale.",
+      "controlEvaluationTools": "Для 100% новых data-driven экранов проверены success/error/empty/loading; отсутствуют дублирующиеся запросы из-за ошибок реализации.",
+      "usefulResources": null,
+      "indicator": "Интеграционные тесты и PR реального экрана.",
+      "levels": [
+        {
+          "level": "Junior+",
+          "scores": 2
+        },
+        {
+          "level": "Middle",
+          "scores": 2
+        },
+        {
+          "level": "Middle+",
+          "scores": 2
+        },
+        {
+          "level": "Senior",
+          "scores": 2
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8347,
+      "name": "Аутентификация и авторизация на клиенте",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "HTTP и данные",
+      "clusterKey": "1:HTTP и данные",
+      "description": "Интегрирует корпоративный OIDC/OAuth2/Keycloak-поток, обрабатывает expiry/refresh/logout; понимает, что клиентская проверка прав не является защитой API.",
+      "controlEvaluationTools": "Все согласованные сценарии проходят; токены и секреты не попадают в URL, логи и репозиторий.",
+      "usefulResources": null,
+      "indicator": "Реальная интеграция и тесты login/logout/expiry/forbidden.",
+      "levels": [
+        {
+          "level": "Junior+",
+          "scores": 2
+        },
+        {
+          "level": "Middle",
+          "scores": 2
+        },
+        {
+          "level": "Middle+",
+          "scores": 2
+        },
+        {
+          "level": "Senior",
+          "scores": 2
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8348,
+      "name": "Реальное время и устойчивость соединения",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "HTTP и данные",
+      "clusterKey": "1:HTTP и данные",
+      "description": "Реализует WebSocket/SSE, reconnect/backoff, очистку подписок, дедупликацию сообщений и согласование состояния после восстановления.",
+      "controlEvaluationTools": "В 100% релевантных проектов проверены reconnect и отсутствие дублирующих подписок/сообщений.",
+      "usefulResources": null,
+      "indicator": "Интеграционный тест с разрывом соединения.",
+      "levels": [
+        {
+          "level": "Middle",
+          "scores": 2
+        },
+        {
+          "level": "Middle+",
+          "scores": 2
+        },
+        {
+          "level": "Senior",
+          "scores": 2
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8349,
+      "name": "Функциональные компоненты и JSX",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "React 19+",
+      "clusterKey": "1:React 19+",
+      "description": "Создаёт небольшие функциональные компоненты, разделяет представление и логику, использует props и composition вместо скрытой связанности.",
+      "controlEvaluationTools": "100% нового React-кода — функциональные компоненты; отсутствуют необоснованные монолитные компоненты.",
+      "usefulResources": null,
+      "indicator": "Анализ минимум 3 PR.",
+      "levels": [
+        {
+          "level": "Trainee",
+          "scores": 1
+        },
+        {
+          "level": "Junior",
+          "scores": 1
+        },
+        {
+          "level": "Junior+",
+          "scores": 1
+        },
+        {
+          "level": "Middle",
+          "scores": 1
+        },
+        {
+          "level": "Middle+",
+          "scores": 1
+        },
+        {
+          "level": "Senior",
+          "scores": 1
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8350,
+      "name": "Состояние и однонаправленный поток данных",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "React 19+",
+      "clusterKey": "1:React 19+",
+      "description": "Выбирает локальное, поднятое, URL-, server- и глобальное состояние по назначению; не дублирует вычисляемые данные.",
+      "controlEvaluationTools": "В 100% проверенных задач отсутствуют рассинхронизированные копии состояния и обновление state во время render.",
+      "usefulResources": null,
+      "indicator": "PR и тесты переходов состояния.",
+      "levels": [
+        {
+          "level": "Junior",
+          "scores": 2
+        },
+        {
+          "level": "Junior+",
+          "scores": 2
+        },
+        {
+          "level": "Middle",
+          "scores": 2
+        },
+        {
+          "level": "Middle+",
+          "scores": 2
+        },
+        {
+          "level": "Senior",
+          "scores": 2
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8351,
+      "name": "Эффекты и синхронизация",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "React 19+",
+      "clusterKey": "1:React 19+",
+      "description": "Использует useEffect только для синхронизации с внешними системами, корректно управляет зависимостями и cleanup; не использует эффект для вычисляемого состояния.",
+      "controlEvaluationTools": "0 отключений exhaustive-deps без документированного обоснования; отсутствуют утечки подписок и запросов.",
+      "usefulResources": null,
+      "indicator": "Статический анализ hooks и выборка PR.",
+      "levels": [
+        {
+          "level": "Junior",
+          "scores": 1
+        },
+        {
+          "level": "Junior+",
+          "scores": 1
+        },
+        {
+          "level": "Middle",
+          "scores": 1
+        },
+        {
+          "level": "Middle+",
+          "scores": 1
+        },
+        {
+          "level": "Senior",
+          "scores": 1
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8352,
+      "name": "События, формы и optimistic UI",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "React 19+",
+      "clusterKey": "1:React 19+",
+      "description": "Реализует формы и мутации с pending/error/success-состояниями; применяет React 19 Actions, useActionState, useOptimistic там, где они уменьшают сложность.",
+      "controlEvaluationTools": "Для 100% новых мутаций предотвращена повторная отправка; optimistic update имеет rollback/reconcile.",
+      "usefulResources": null,
+      "indicator": "Код реального сценария и тесты успешной/ошибочной отправки.",
+      "levels": [
+        {
+          "level": "Junior+",
+          "scores": 2
+        },
+        {
+          "level": "Middle",
+          "scores": 2
+        },
+        {
+          "level": "Middle+",
+          "scores": 2
+        },
+        {
+          "level": "Senior",
+          "scores": 2
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8353,
+      "name": "Пользовательские хуки",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "React 19+",
+      "clusterKey": "1:React 19+",
+      "description": "Выделяет переиспользуемую stateful-логику, проектирует устойчивый API хука, не скрывает неожиданные side effects.",
+      "controlEvaluationTools": "Публичный контракт типизирован; основные переходы и cleanup покрыты тестами.",
+      "usefulResources": null,
+      "indicator": "Не менее 2 хуков с тестами и минимум 2 потребителями либо обоснованной доменной ценностью.",
+      "levels": [
+        {
+          "level": "Junior+",
+          "scores": 2
+        },
+        {
+          "level": "Middle",
+          "scores": 2
+        },
+        {
+          "level": "Middle+",
+          "scores": 2
+        },
+        {
+          "level": "Senior",
+          "scores": 2
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8354,
+      "name": "Suspense, transitions и границы ошибок",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "React 19+",
+      "clusterKey": "1:React 19+",
+      "description": "Использует Suspense, lazy loading, transitions и error boundaries в поддерживаемой проектной архитектуре, а не как случайную оптимизацию.",
+      "controlEvaluationTools": "100% применений имеют fallback/error path; отсутствуют зависшие или неразрешимые состояния.",
+      "usefulResources": null,
+      "indicator": "Реальный экран, тесты loading/error и профиль перехода.",
+      "levels": [
+        {
+          "level": "Middle",
+          "scores": 2
+        },
+        {
+          "level": "Middle+",
+          "scores": 2
+        },
+        {
+          "level": "Senior",
+          "scores": 2
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8355,
+      "name": "Производительность React",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "React 19+",
+      "clusterKey": "1:React 19+",
+      "description": "Измеряет рендеры; применяет мемоизацию только после профилирования; устраняет нестабильные зависимости и лишнюю связанность состояния. Учитывает React Compiler, если он принят проектом.",
+      "controlEvaluationTools": "Не менее 2 подтверждённых улучшений за период; целевая commit duration/render count улучшена не менее чем на 20% либо достигнут бюджет.",
+      "usefulResources": null,
+      "indicator": "React Profiler до/после и PR.",
+      "levels": [
+        {
+          "level": "Middle",
+          "scores": 2
+        },
+        {
+          "level": "Middle+",
+          "scores": 2
+        },
+        {
+          "level": "Senior",
+          "scores": 2
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8356,
+      "name": "Архитектура React-приложения",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "React 19+",
+      "clusterKey": "1:React 19+",
+      "description": "Определяет границы feature/domain/shared, правила импортов, data flow, routing, error handling, публичные API модулей и стратегию состояния.",
+      "controlEvaluationTools": "Нет циклических зависимостей; архитектурные правила автоматизированы; решение принято и соблюдается минимум в 80% релевантных изменений.",
+      "usefulResources": null,
+      "indicator": "ADR и реализация минимум в одной подсистеме.",
+      "levels": [
+        {
+          "level": "Middle+",
+          "scores": 3
+        },
+        {
+          "level": "Senior",
+          "scores": 3
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8357,
+      "name": "Компонентные тесты",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "Тестирование",
+      "clusterKey": "1:Тестирование",
+      "description": "Пишет тесты поведения компонентов через доступный пользовательский интерфейс, а не детали реализации. Использует Testing Library или принятый аналог.",
+      "controlEvaluationTools": "100% новых нетривиальных компонентов имеют тесты критического поведения; новые тесты стабильны в 20 последовательных CI-запусках.",
+      "usefulResources": null,
+      "indicator": "Тесты к завершённым задачам и отчёт CI.",
+      "levels": [
+        {
+          "level": "Junior",
+          "scores": 1
+        },
+        {
+          "level": "Junior+",
+          "scores": 1
+        },
+        {
+          "level": "Middle",
+          "scores": 1
+        },
+        {
+          "level": "Middle+",
+          "scores": 1
+        },
+        {
+          "level": "Senior",
+          "scores": 1
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8358,
+      "name": "Интеграционные тесты UI/API",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "Тестирование",
+      "clusterKey": "1:Тестирование",
+      "description": "Проверяет взаимодействие компонентов, маршрутизации и сетевого слоя; моделирует ошибки, задержки и пустые ответы через MSW или аналог.",
+      "controlEvaluationTools": "Для изменённой области покрыты success/error/empty/loading; дефекты контрактов воспроизводятся тестом до исправления.",
+      "usefulResources": null,
+      "indicator": "Интеграционные тесты минимум по 2 пользовательским сценариям.",
+      "levels": [
+        {
+          "level": "Junior+",
+          "scores": 2
+        },
+        {
+          "level": "Middle",
+          "scores": 2
+        },
+        {
+          "level": "Middle+",
+          "scores": 2
+        },
+        {
+          "level": "Senior",
+          "scores": 2
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8359,
+      "name": "E2E критических сценариев",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "Тестирование",
+      "clusterKey": "1:Тестирование",
+      "description": "Создаёт устойчивые E2E-тесты в Chrome с business-oriented селекторами, управляет тестовыми данными и диагностическими артефактами.",
+      "controlEvaluationTools": "Критические изменённые сценарии покрыты; flaky rate новых тестов менее 2% за последние 30 запусков.",
+      "usefulResources": null,
+      "indicator": "Playwright/аналог в CI, trace/screenshots.",
+      "levels": [
+        {
+          "level": "Middle",
+          "scores": 2
+        },
+        {
+          "level": "Middle+",
+          "scores": 2
+        },
+        {
+          "level": "Senior",
+          "scores": 2
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8360,
+      "name": "Стратегия качества",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "Тестирование",
+      "clusterKey": "1:Тестирование",
+      "description": "Определяет разумное распределение unit/component/integration/E2E, quality gates, contract/visual tests и правила борьбы с flaky-тестами.",
+      "controlEvaluationTools": "Стратегия применена минимум одним проектом; flaky rate набора менее 2%; escaped defects изменённой области снижаются либо укладываются в утверждённый порог.",
+      "usefulResources": null,
+      "indicator": "Документ стратегии и CI-реализация на проекте.",
+      "levels": [
+        {
+          "level": "Middle+",
+          "scores": 3
+        },
+        {
+          "level": "Senior",
+          "scores": 3
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8361,
+      "name": "Vite и окружения",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "Сборка и поставка",
+      "clusterKey": "1:Сборка и поставка",
+      "description": "Поддерживает Vite-конфигурацию, env variables, aliases, assets, proxy, source maps и production build; не помещает секреты в клиентский bundle.",
+      "controlEvaluationTools": "100% сборок воспроизводимы в CI; секреты отсутствуют; build проходит без необъяснённых warning.",
+      "usefulResources": null,
+      "indicator": "Репозиторий, build и CI.",
+      "levels": [
+        {
+          "level": "Junior",
+          "scores": 1
+        },
+        {
+          "level": "Junior+",
+          "scores": 1
+        },
+        {
+          "level": "Middle",
+          "scores": 1
+        },
+        {
+          "level": "Middle+",
+          "scores": 1
+        },
+        {
+          "level": "Senior",
+          "scores": 1
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8362,
+      "name": "Зависимости и supply chain",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "Сборка и поставка",
+      "clusterKey": "1:Сборка и поставка",
+      "description": "Управляет lockfile, версиями Node/package manager, лицензиями, уязвимостями и обновлениями; не добавляет пакет без оценки необходимости.",
+      "controlEvaluationTools": "0 просроченных critical/high уязвимостей без принятого исключения; lockfile изменяется контролируемо.",
+      "usefulResources": null,
+      "indicator": "PR обновлений, audit/SCA-отчёты и CI.",
+      "levels": [
+        {
+          "level": "Junior+",
+          "scores": 1
+        },
+        {
+          "level": "Middle",
+          "scores": 1
+        },
+        {
+          "level": "Middle+",
+          "scores": 1
+        },
+        {
+          "level": "Senior",
+          "scores": 1
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8363,
+      "name": "Оптимизация bundle",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "Сборка и поставка",
+      "clusterKey": "1:Сборка и поставка",
+      "description": "Анализирует chunks и зависимости, настраивает code splitting, lazy loading и tree shaking; оценивает стоимость сторонних библиотек.",
+      "controlEvaluationTools": "Минимум 2 улучшения за период либо соблюдение бюджета; initial JS/CSS не превышает утверждённый проектный лимит.",
+      "usefulResources": null,
+      "indicator": "Bundle report до/после и PR.",
+      "levels": [
+        {
+          "level": "Middle",
+          "scores": 2
+        },
+        {
+          "level": "Middle+",
+          "scores": 2
+        },
+        {
+          "level": "Senior",
+          "scores": 2
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8364,
+      "name": "Декомпозиция и границы модулей",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "Архитектура",
+      "clusterKey": "1:Архитектура",
+      "description": "Разделяет UI, доменную логику, интеграции и инфраструктуру; управляет зависимостями и публичными API модулей.",
+      "controlEvaluationTools": "Циклические зависимости отсутствуют; не менее 80% изменений подсистемы не требуют нарушения её публичных границ.",
+      "usefulResources": null,
+      "indicator": "Реализация законченной подсистемы и dependency graph.",
+      "levels": [
+        {
+          "level": "Middle",
+          "scores": 2
+        },
+        {
+          "level": "Middle+",
+          "scores": 2
+        },
+        {
+          "level": "Senior",
+          "scores": 2
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8365,
+      "name": "Технические решения и ADR",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "Архитектура",
+      "clusterKey": "1:Архитектура",
+      "description": "Сравнивает варианты по ограничениям, стоимости поддержки, безопасности, производительности и миграции; фиксирует принятое решение.",
+      "controlEvaluationTools": "Для минимум 2 значимых решений за период зафиксированы альтернативы, последствия и результат проверки после внедрения.",
+      "usefulResources": null,
+      "indicator": "ADR плюс соответствующая реализация на проекте.",
+      "levels": [
+        {
+          "level": "Middle+",
+          "scores": 3
+        },
+        {
+          "level": "Senior",
+          "scores": 3
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8366,
+      "name": "Эволюция legacy",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "Архитектура",
+      "clusterKey": "1:Архитектура",
+      "description": "Планирует инкрементальную миграцию JS/jQuery или старых React-решений, вводит anti-corruption boundary, тесты и критерии завершения.",
+      "controlEvaluationTools": "Миграция выполнена без блокирующего простоя; legacy-поверхность уменьшена по измеримой метрике минимум на 20% или достигнут согласованный этап.",
+      "usefulResources": null,
+      "indicator": "Миграционный план и merged PR реального legacy-проекта.",
+      "levels": [
+        {
+          "level": "Middle+",
+          "scores": 3
+        },
+        {
+          "level": "Senior",
+          "scores": 3
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8367,
+      "name": "Безопасный клиентский код",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "Безопасность",
+      "clusterKey": "1:Безопасность",
+      "description": "Предотвращает XSS, unsafe HTML/URL, утечки токенов, prototype pollution и небезопасную обработку внешних данных; учитывает CSP и cookie flags.",
+      "controlEvaluationTools": "0 новых critical/high проблем; все использования dangerouslySetInnerHTML и аналогов имеют sanitization и обоснование.",
+      "usefulResources": null,
+      "indicator": "SAST/SCA, code review и security-тест изменённой области.",
+      "levels": [
+        {
+          "level": "Junior+",
+          "scores": 2
+        },
+        {
+          "level": "Middle",
+          "scores": 2
+        },
+        {
+          "level": "Middle+",
+          "scores": 2
+        },
+        {
+          "level": "Senior",
+          "scores": 2
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8368,
+      "name": "Threat modeling frontend",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "Безопасность",
+      "clusterKey": "1:Безопасность",
+      "description": "Определяет assets, trust boundaries, abuse cases и меры защиты для значимых функций: auth, upload, iframe, realtime, AI output и внешние интеграции.",
+      "controlEvaluationTools": "Не менее 2 моделей за период; 100% high-risk мер реализованы либо формально приняты владельцем риска.",
+      "usefulResources": null,
+      "indicator": "Threat model и реализованные меры по реальной функции.",
+      "levels": [
+        {
+          "level": "Middle+",
+          "scores": 3
+        },
+        {
+          "level": "Senior",
+          "scores": 3
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8369,
+      "name": "Производительность веб-приложения",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "Производительность",
+      "clusterKey": "1:Производительность",
+      "description": "Измеряет Core Web Vitals и прикладные метрики, оптимизирует загрузку, long tasks, layout, крупные списки и runtime-память.",
+      "controlEvaluationTools": "Для изменённых ключевых сценариев достигнут проектный бюджет; если бюджета нет: LCP ≤2,5 с, INP ≤200 мс, CLS ≤0,1 на согласованном стенде.",
+      "usefulResources": null,
+      "indicator": "RUM/Lighthouse/Performance trace до и после.",
+      "levels": [
+        {
+          "level": "Middle",
+          "scores": 2
+        },
+        {
+          "level": "Middle+",
+          "scores": 2
+        },
+        {
+          "level": "Senior",
+          "scores": 2
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8370,
+      "name": "Ошибки и диагностика production",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "Наблюдаемость",
+      "clusterKey": "1:Наблюдаемость",
+      "description": "Добавляет error boundaries, структурированный контекст, source maps, correlation ID и интеграцию с системой мониторинга без утечки персональных данных.",
+      "controlEvaluationTools": "100% необработанных frontend-ошибок в изменённой подсистеме имеют release и stack trace; не менее 2 дефектов диагностированы по телеметрии.",
+      "usefulResources": null,
+      "indicator": "Production/stage dashboard и разобранный инцидент.",
+      "levels": [
+        {
+          "level": "Middle",
+          "scores": 2
+        },
+        {
+          "level": "Middle+",
+          "scores": 2
+        },
+        {
+          "level": "Senior",
+          "scores": 2
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8371,
+      "name": "Линтинг и автоматические проверки",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "Качество кода",
+      "clusterKey": "1:Качество кода",
+      "description": "Использует ESLint, TypeScript, formatter и project-specific rules; не отключает проверки без локального обоснования.",
+      "controlEvaluationTools": "100% PR проходят quality gates; 0 глобальных отключений правил без ADR.",
+      "usefulResources": null,
+      "indicator": "CI и выборка PR.",
+      "levels": [
+        {
+          "level": "Trainee",
+          "scores": 1
+        },
+        {
+          "level": "Junior",
+          "scores": 1
+        },
+        {
+          "level": "Junior+",
+          "scores": 1
+        },
+        {
+          "level": "Middle",
+          "scores": 1
+        },
+        {
+          "level": "Middle+",
+          "scores": 1
+        },
+        {
+          "level": "Senior",
+          "scores": 1
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8372,
+      "name": "Техническое code review",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "Качество кода",
+      "clusterKey": "1:Качество кода",
+      "description": "Проверяет корректность, типы, безопасность, тесты, производительность и архитектурные границы; замечания привязаны к проверяемому риску.",
+      "controlEvaluationTools": "Не менее 80% подтверждённых замечаний принято/исправлено; не более 20% просмотренных PR получают позднее существенное замечание по той же области.",
+      "usefulResources": null,
+      "indicator": "История не менее 15 содержательных review за период.",
+      "levels": [
+        {
+          "level": "Middle",
+          "scores": 2
+        },
+        {
+          "level": "Middle+",
+          "scores": 2
+        },
+        {
+          "level": "Senior",
+          "scores": 2
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8373,
+      "name": "Безопасное использование AI harness",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "AI Engineering",
+      "clusterKey": "1:AI Engineering",
+      "description": "Работает через одобренный IDE/CLI/agent harness; соблюдает правила передачи кода и данных, ограничивает инструменты и область изменений, не передаёт секреты.",
+      "controlEvaluationTools": "100% AI-assisted задач используют одобренный инструмент; 0 секретов/закрытых данных; область изменений соответствует задаче.",
+      "usefulResources": null,
+      "indicator": "Логи harness, PR и security/secret scan реальных задач.",
+      "levels": [
+        {
+          "level": "Junior",
+          "scores": 2
+        },
+        {
+          "level": "Junior+",
+          "scores": 2
+        },
+        {
+          "level": "Middle",
+          "scores": 2
+        },
+        {
+          "level": "Middle+",
+          "scores": 2
+        },
+        {
+          "level": "Senior",
+          "scores": 2
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8374,
+      "name": "Проверка AI-сгенерированного результата",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "AI Engineering",
+      "clusterKey": "1:AI Engineering",
+      "description": "Не принимает код по факту генерации: проверяет diff, типы, тесты, зависимости, безопасность, доступность и соответствие локальным правилам.",
+      "controlEvaluationTools": "100% AI-generated diff проходит те же gates, что ручной код; 0 merge с неработающими/выдуманными API; автор может трассировать код к требованиям.",
+      "usefulResources": null,
+      "indicator": "AI-транскрипт/лог, PR, CI и результаты ручной проверки минимум по 3 задачам.",
+      "levels": [
+        {
+          "level": "Junior",
+          "scores": 2
+        },
+        {
+          "level": "Junior+",
+          "scores": 2
+        },
+        {
+          "level": "Middle",
+          "scores": 2
+        },
+        {
+          "level": "Middle+",
+          "scores": 2
+        },
+        {
+          "level": "Senior",
+          "scores": 2
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8375,
+      "name": "Spec-driven development: исполнение спецификации",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "AI Engineering",
+      "clusterKey": "1:AI Engineering",
+      "description": "До генерации использует структурированную спецификацию: цель, контекст, acceptance criteria, ограничения, non-goals, тесты и definition of done.",
+      "controlEvaluationTools": "Для 100% AI-assisted задач свыше согласованного порога сложности спецификация сохранена; все acceptance criteria имеют проверку.",
+      "usefulResources": null,
+      "indicator": "Спецификация, harness-log, PR и тесты одной завершённой задачи.",
+      "levels": [
+        {
+          "level": "Junior",
+          "scores": 2
+        },
+        {
+          "level": "Junior+",
+          "scores": 2
+        },
+        {
+          "level": "Middle",
+          "scores": 2
+        },
+        {
+          "level": "Middle+",
+          "scores": 2
+        },
+        {
+          "level": "Senior",
+          "scores": 2
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8376,
+      "name": "Контекст и декомпозиция задачи для ИИ",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "AI Engineering",
+      "clusterKey": "1:AI Engineering",
+      "description": "Выбирает релевантные файлы и документацию, разбивает работу на проверяемые шаги, ограничивает diff и явно задаёт запреты и критерии остановки.",
+      "controlEvaluationTools": "Не менее 80% задач завершаются без полного перезапуска контекста; нерелевантные изменения составляют менее 10% diff и удалены до merge.",
+      "usefulResources": null,
+      "indicator": "Логи минимум 3 задач и соответствующие PR.",
+      "levels": [
+        {
+          "level": "Junior+",
+          "scores": 2
+        },
+        {
+          "level": "Middle",
+          "scores": 2
+        },
+        {
+          "level": "Middle+",
+          "scores": 2
+        },
+        {
+          "level": "Senior",
+          "scores": 2
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8377,
+      "name": "Prompt engineering для frontend",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "AI Engineering",
+      "clusterKey": "1:AI Engineering",
+      "description": "Формирует структурированные инструкции с ролью, контекстом, ограничениями React/TS, форматом результата, критериями качества и примерами; устраняет неоднозначность.",
+      "controlEvaluationTools": "Не менее 80% обязательных критериев выполняется первой проверяемой итерацией; не более 2 корректирующих итераций до валидного решения.",
+      "usefulResources": null,
+      "indicator": "Сохранённые промпты и сравнение результата минимум по 3 задачам.",
+      "levels": [
+        {
+          "level": "Junior+",
+          "scores": 2
+        },
+        {
+          "level": "Middle",
+          "scores": 2
+        },
+        {
+          "level": "Middle+",
+          "scores": 2
+        },
+        {
+          "level": "Senior",
+          "scores": 2
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8378,
+      "name": "Spec-driven development: проектирование",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "AI Engineering",
+      "clusterKey": "1:AI Engineering",
+      "description": "Создаёт спецификации для комплексных функций: контракты, state model, edge cases, миграция, security, performance, observability и test plan.",
+      "controlEvaluationTools": "Не менее 2 функций за период; после начала реализации не более 10% acceptance criteria добавлено из-за пропусков автора.",
+      "usefulResources": null,
+      "indicator": "Спецификация и реализация функции, затрагивающей минимум 3 модуля или внешний контракт.",
+      "levels": [
+        {
+          "level": "Middle",
+          "scores": 3
+        },
+        {
+          "level": "Middle+",
+          "scores": 3
+        },
+        {
+          "level": "Senior",
+          "scores": 3
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8379,
+      "name": "Agentic workflow и управление harness",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "AI Engineering",
+      "clusterKey": "1:AI Engineering",
+      "description": "Настраивает repo instructions, tool permissions, checkpoints, plan/implement/test/review-loop; разделяет генерацию и независимую проверку.",
+      "controlEvaluationTools": "100% запусков соблюдают разрешённую область; destructive actions требуют подтверждения; итог проходит CI без ручного сокрытия ошибок.",
+      "usefulResources": null,
+      "indicator": "Конфигурация репозитория и логи минимум 3 агентных запусков.",
+      "levels": [
+        {
+          "level": "Middle",
+          "scores": 3
+        },
+        {
+          "level": "Middle+",
+          "scores": 3
+        },
+        {
+          "level": "Senior",
+          "scores": 3
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8380,
+      "name": "AI evals и воспроизводимость",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "AI Engineering",
+      "clusterKey": "1:AI Engineering",
+      "description": "Создаёт набор эталонных задач и автоматические проверки результата AI: build, typecheck, tests, lint, security, diff constraints; сравнивает модели/промпты.",
+      "controlEvaluationTools": "Не менее 10 репрезентативных кейсов; повторный pass rate ≥90%; регрессии harness/prompts блокируются CI или фиксируются.",
+      "usefulResources": null,
+      "indicator": "Eval-набор в репозитории и отчёт минимум двух запусков/вариантов.",
+      "levels": [
+        {
+          "level": "Middle+",
+          "scores": 4
+        },
+        {
+          "level": "Senior",
+          "scores": 4
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8381,
+      "name": "Архитектура AI-assisted разработки",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "AI Engineering",
+      "clusterKey": "1:AI Engineering",
+      "description": "Определяет, какие действия можно делегировать ИИ, обязательные точки человеческой проверки, provenance, хранение логов, модель угроз и fallback.",
+      "controlEvaluationTools": "100% AI-assisted изменений проекта трассируются к спецификации и проверкам; отсутствуют неаудируемые автономные merge/deploy.",
+      "usefulResources": null,
+      "indicator": "ADR/стандарт и применение минимум на одном проекте.",
+      "levels": [
+        {
+          "level": "Middle+",
+          "scores": 4
+        },
+        {
+          "level": "Senior",
+          "scores": 4
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8382,
+      "name": "Межпроектный frontend-стандарт",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "Senior-экспертиза",
+      "clusterKey": "1:Senior-экспертиза",
+      "description": "Создаёт и внедряет проверяемый стандарт React/TS/AI engineering: шаблоны, правила, quality gates, миграционные механизмы и метрики.",
+      "controlEvaluationTools": "Стандарт применяется минимум в 2 проектах в течение 6 месяцев; отклонения измеряются; подтверждено сокращение дефектов/цикла или стоимости поддержки ≥15%.",
+      "usefulResources": null,
+      "indicator": "Стандарт, код/пакеты/CI и использование минимум двумя командами или проектами.",
+      "levels": [
+        {
+          "level": "Senior",
+          "scores": 4
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8383,
+      "name": "Системное снижение технического риска",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "Senior-экспертиза",
+      "clusterKey": "1:Senior-экспертиза",
+      "description": "Устраняет класс проблем на уровне платформы или нескольких проектов: безопасность, производительность, legacy, supply chain, observability либо AI governance.",
+      "controlEvaluationTools": "Не менее 2 инициатив за период между грейдами; каждая подтверждает снижение выбранной метрики риска ≥25% либо закрытие high-risk аудита.",
+      "usefulResources": null,
+      "indicator": "Baseline, техническое решение, rollout и результаты после внедрения.",
+      "levels": [
+        {
+          "level": "Senior",
+          "scores": 4
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8384,
+      "name": "Эксплуатационная ответственность за frontend-платформу",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "Senior-экспертиза",
+      "clusterKey": "1:Senior-экспертиза",
+      "description": "Проектирует upgrade/migration/rollback, совместимость и диагностируемость критической frontend-платформы или design system.",
+      "controlEvaluationTools": "Успешное внедрение минимум на 2 проектах; нет незапланированного простоя; rollback проверен; critical incidents из-за изменения отсутствуют.",
+      "usefulResources": null,
+      "indicator": "Реальный rollout минимум на двух проектах, runbook и post-implementation review.",
+      "levels": [
+        {
+          "level": "Senior",
+          "scores": 4
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8385,
+      "name": "Поддержка Vue 2",
+      "category": "Дополнительные",
+      "categoryId": 2,
+      "clusterTypeId": 2,
+      "cluster": "Vue",
+      "clusterKey": "2:Vue",
+      "description": "Исправляет и расширяет legacy-приложения Vue 2, понимает Options API, reactivity caveats, Vuex, router и ограничения EOL-зависимостей.",
+      "controlEvaluationTools": "90% задач приняты без возврата по функциональным дефектам; новые зависимости не ухудшают security baseline.",
+      "usefulResources": null,
+      "indicator": "Не менее 3 merged-задач в реальном Vue 2-проекте и regression tests.",
+      "levels": [
+        {
+          "level": "Junior",
+          "scores": 2
+        },
+        {
+          "level": "Junior+",
+          "scores": 2
+        },
+        {
+          "level": "Middle",
+          "scores": 2
+        },
+        {
+          "level": "Middle+",
+          "scores": 2
+        },
+        {
+          "level": "Senior",
+          "scores": 2
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8386,
+      "name": "Разработка на Vue 3",
+      "category": "Дополнительные",
+      "categoryId": 2,
+      "clusterTypeId": 2,
+      "cluster": "Vue",
+      "clusterKey": "2:Vue",
+      "description": "Использует Composition API, <script setup>, TypeScript, Pinia/router, composables и тестирование компонентов.",
+      "controlEvaluationTools": "Не менее 2 функций за период; проходят typecheck, component/integration tests.",
+      "usefulResources": null,
+      "indicator": "Завершённая функция в Vue 3 с типами и тестами.",
+      "levels": [
+        {
+          "level": "Junior+",
+          "scores": 2
+        },
+        {
+          "level": "Middle",
+          "scores": 2
+        },
+        {
+          "level": "Middle+",
+          "scores": 2
+        },
+        {
+          "level": "Senior",
+          "scores": 2
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8387,
+      "name": "Миграция Vue 2 -> Vue 3",
+      "category": "Дополнительные",
+      "categoryId": 2,
+      "clusterTypeId": 2,
+      "cluster": "Vue",
+      "clusterKey": "2:Vue",
+      "description": "Планирует и выполняет инкрементальную миграцию, оценивает несовместимости экосистемы и сохраняет поведение приложения.",
+      "controlEvaluationTools": "Мигрирован согласованный модуль/поток; regression suite проходит; legacy-поверхность уменьшена минимум на 20%.",
+      "usefulResources": null,
+      "indicator": "Migration plan и внедрённый этап реального проекта.",
+      "levels": [
+        {
+          "level": "Middle+",
+          "scores": 3
+        },
+        {
+          "level": "Senior",
+          "scores": 3
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8388,
+      "name": "Поддержка JavaScript/jQuery",
+      "category": "Дополнительные",
+      "categoryId": 2,
+      "clusterTypeId": 2,
+      "cluster": "Legacy",
+      "clusterKey": "2:Legacy",
+      "description": "Безопасно диагностирует и изменяет imperative DOM/event/Ajax-код, предотвращает дублирование обработчиков и утечки, добавляет characterization tests.",
+      "controlEvaluationTools": "90% задач без регрессий; для изменённой области добавлен автоматический тест либо документирован технический барьер.",
+      "usefulResources": null,
+      "indicator": "Не менее 3 merged legacy-задач и тесты до/после.",
+      "levels": [
+        {
+          "level": "Junior",
+          "scores": 1
+        },
+        {
+          "level": "Junior+",
+          "scores": 1
+        },
+        {
+          "level": "Middle",
+          "scores": 1
+        },
+        {
+          "level": "Middle+",
+          "scores": 1
+        },
+        {
+          "level": "Senior",
+          "scores": 1
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8389,
+      "name": "Миграция jQuery/JS в React/TypeScript",
+      "category": "Дополнительные",
+      "categoryId": 2,
+      "clusterTypeId": 2,
+      "cluster": "Legacy",
+      "clusterKey": "2:Legacy",
+      "description": "Изолирует legacy, определяет границы совместной работы и поэтапно переносит функциональность без big-bang rewrite.",
+      "controlEvaluationTools": "Функциональный паритет подтверждён тестами; объём legacy-кода/точек интеграции снижен минимум на 20%.",
+      "usefulResources": null,
+      "indicator": "Миграционный план и реализованный vertical slice.",
+      "levels": [
+        {
+          "level": "Middle",
+          "scores": 3
+        },
+        {
+          "level": "Middle+",
+          "scores": 3
+        },
+        {
+          "level": "Senior",
+          "scores": 3
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8390,
+      "name": "Поддержка Next.js",
+      "category": "Дополнительные",
+      "categoryId": 2,
+      "clusterTypeId": 2,
+      "cluster": "Next.js",
+      "clusterKey": "2:Next.js",
+      "description": "Диагностирует routing, build/runtime, конфигурацию и deployment существующего Next.js-приложения.",
+      "controlEvaluationTools": "90% задач без возврата; приложение успешно собирается и развёртывается принятым pipeline.",
+      "usefulResources": null,
+      "indicator": "Не менее 3 merged-задач или устранённый production/stage-инцидент.",
+      "levels": [
+        {
+          "level": "Junior+",
+          "scores": 2
+        },
+        {
+          "level": "Middle",
+          "scores": 2
+        },
+        {
+          "level": "Middle+",
+          "scores": 2
+        },
+        {
+          "level": "Senior",
+          "scores": 2
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8391,
+      "name": "App Router и rendering model",
+      "category": "Дополнительные",
+      "categoryId": 2,
+      "clusterTypeId": 2,
+      "cluster": "Next.js",
+      "clusterKey": "2:Next.js",
+      "description": "Работает с Server/Client Components, layouts, loading/error boundaries, route handlers, metadata и streaming.",
+      "controlEvaluationTools": "Нет передачи секретов в client bundle; сценарии loading/error работают; hydration errors отсутствуют.",
+      "usefulResources": null,
+      "indicator": "Завершённая функция с тестами и анализом client/server boundary.",
+      "levels": [
+        {
+          "level": "Middle",
+          "scores": 3
+        },
+        {
+          "level": "Middle+",
+          "scores": 3
+        },
+        {
+          "level": "Senior",
+          "scores": 3
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8392,
+      "name": "Кэширование, revalidation и production",
+      "category": "Дополнительные",
+      "categoryId": 2,
+      "clusterTypeId": 2,
+      "cluster": "Next.js",
+      "clusterKey": "2:Next.js",
+      "description": "Управляет static/dynamic rendering, data cache, revalidation, middleware/runtime; диагностирует performance и deployment.",
+      "controlEvaluationTools": "Данные не остаются stale за пределами SLA; cache invalidation проверена; достигнут проектный performance budget.",
+      "usefulResources": null,
+      "indicator": "Реальный проект, cache tests и production trace.",
+      "levels": [
+        {
+          "level": "Middle+",
+          "scores": 3
+        },
+        {
+          "level": "Senior",
+          "scores": 3
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8393,
+      "name": "Node.js для frontend tooling/BFF",
+      "category": "Дополнительные",
+      "categoryId": 2,
+      "clusterTypeId": 2,
+      "cluster": "Node.js",
+      "clusterKey": "2:Node.js",
+      "description": "Создаёт CLI, build-tools, mock/proxy или небольшой BFF на TypeScript; обрабатывает streams, signals, errors и конфигурацию.",
+      "controlEvaluationTools": "Инструмент используется проектом не менее месяца; build/test проходят; critical/high уязвимости отсутствуют.",
+      "usefulResources": null,
+      "indicator": "Рабочий инструмент/сервис с тестами и CI.",
+      "levels": [
+        {
+          "level": "Junior+",
+          "scores": 2
+        },
+        {
+          "level": "Middle",
+          "scores": 2
+        },
+        {
+          "level": "Middle+",
+          "scores": 2
+        },
+        {
+          "level": "Senior",
+          "scores": 2
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8394,
+      "name": "Production Node.js/BFF",
+      "category": "Дополнительные",
+      "categoryId": 2,
+      "clusterTypeId": 2,
+      "cluster": "Node.js",
+      "clusterKey": "2:Node.js",
+      "description": "Проектирует API, auth, validation, observability, graceful shutdown, rate limits и deployment для frontend-oriented BFF.",
+      "controlEvaluationTools": "SLO соблюдается; 100% endpoint имеют validation/error handling; rollback и health checks проверены.",
+      "usefulResources": null,
+      "indicator": "Production/stage сервис и runbook.",
+      "levels": [
+        {
+          "level": "Middle+",
+          "scores": 3
+        },
+        {
+          "level": "Senior",
+          "scores": 3
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8395,
+      "name": "Bun runtime и package manager",
+      "category": "Дополнительные",
+      "categoryId": 2,
+      "clusterTypeId": 2,
+      "cluster": "Bun",
+      "clusterKey": "2:Bun",
+      "description": "Оценивает и применяет Bun для install, scripts, tests, bundling или runtime с учётом совместимости Node и корпоративного CI.",
+      "controlEvaluationTools": "100% обязательных project scripts проходят в CI; lockfile воспроизводим; измеримое ускорение не менее 20% либо иная подтверждённая выгода.",
+      "usefulResources": null,
+      "indicator": "Pilot/production PR и отчёт совместимости.",
+      "levels": [
+        {
+          "level": "Junior+",
+          "scores": 2
+        },
+        {
+          "level": "Middle",
+          "scores": 2
+        },
+        {
+          "level": "Middle+",
+          "scores": 2
+        },
+        {
+          "level": "Senior",
+          "scores": 2
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8396,
+      "name": "Микрофронтенды и Module Federation",
+      "category": "Дополнительные",
+      "categoryId": 2,
+      "clusterTypeId": 2,
+      "cluster": "Microfrontend",
+      "clusterKey": "2:Microfrontend",
+      "description": "Проектирует независимую поставку, shared dependencies, contracts, isolation, fallback и observability.",
+      "controlEvaluationTools": "Независимый deploy подтверждён; singleton/version conflicts отсутствуют; контрактные тесты проходят.",
+      "usefulResources": null,
+      "indicator": "Реализация минимум двух взаимодействующих частей и ADR.",
+      "levels": [
+        {
+          "level": "Middle+",
+          "scores": 4
+        },
+        {
+          "level": "Senior",
+          "scores": 4
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8397,
+      "name": "PWA и offline",
+      "category": "Дополнительные",
+      "categoryId": 2,
+      "clusterTypeId": 2,
+      "cluster": "PWA",
+      "clusterKey": "2:PWA",
+      "description": "Реализует manifest, service worker, update strategy, offline cache и обработку конфликтов данных.",
+      "controlEvaluationTools": "Offline-сценарий и обновление версии проходят; отсутствует бесконтрольное устаревание критичных данных.",
+      "usefulResources": null,
+      "indicator": "Установленная PWA и тесты offline/update.",
+      "levels": [
+        {
+          "level": "Middle",
+          "scores": 3
+        },
+        {
+          "level": "Middle+",
+          "scores": 3
+        },
+        {
+          "level": "Senior",
+          "scores": 3
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8398,
+      "name": "Web Workers и вычисления",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "Web API",
+      "clusterKey": "1:Web API",
+      "description": "Переносит тяжёлые вычисления в Worker, организует протокол сообщений, cancellation и обработку ошибок.",
+      "controlEvaluationTools": "Main-thread blocking снижен не менее чем на 30% либо long tasks укладываются в бюджет.",
+      "usefulResources": null,
+      "indicator": "Performance trace и реализация на проекте.",
+      "levels": [
+        {
+          "level": "Middle",
+          "scores": 3
+        },
+        {
+          "level": "Middle+",
+          "scores": 3
+        },
+        {
+          "level": "Senior",
+          "scores": 3
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8399,
+      "name": "IndexedDB и offline queue",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "Web API",
+      "clusterKey": "1:Web API",
+      "description": "Организует версионированное локальное хранилище, миграции схемы, очереди синхронизации и обработку конфликтов.",
+      "controlEvaluationTools": "Данные сохраняются при reload/offline; миграция схемы и повторная синхронизация проходят без потери данных.",
+      "usefulResources": null,
+      "indicator": "Реальный offline-сценарий и integration tests.",
+      "levels": [
+        {
+          "level": "Middle",
+          "scores": 3
+        },
+        {
+          "level": "Middle+",
+          "scores": 3
+        },
+        {
+          "level": "Senior",
+          "scores": 3
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8400,
+      "name": "Media Devices/WebRTC",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "Web API",
+      "clusterKey": "1:Web API",
+      "description": "Реализует доступ к камере/микрофону, permissions, lifecycle media tracks и согласованные сценарии WebRTC.",
+      "controlEvaluationTools": "100% tracks освобождаются; отказ разрешений и потеря устройства обработаны.",
+      "usefulResources": null,
+      "indicator": "Реальная функция и тесты permission denied/device lost.",
+      "levels": [
+        {
+          "level": "Middle",
+          "scores": 3
+        },
+        {
+          "level": "Middle+",
+          "scores": 3
+        },
+        {
+          "level": "Senior",
+          "scores": 3
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8401,
+      "name": "Push и Notifications",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "Web API",
+      "clusterKey": "1:Web API",
+      "description": "Реализует service worker, Push API, подписки и системные уведомления с корректной permission-моделью.",
+      "controlEvaluationTools": "Доставка и отписка работают; недействительные subscriptions очищаются; запрос permission выполняется только из пользовательского действия.",
+      "usefulResources": null,
+      "indicator": "Интеграция с backend и тест revoke/refresh subscription.",
+      "levels": [
+        {
+          "level": "Middle",
+          "scores": 3
+        },
+        {
+          "level": "Middle+",
+          "scores": 3
+        },
+        {
+          "level": "Senior",
+          "scores": 3
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8402,
+      "name": "WebAssembly",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "Web API",
+      "clusterKey": "1:Web API",
+      "description": "Интегрирует Wasm-модуль, оценивает стоимость передачи данных, загрузки и fallback.",
+      "controlEvaluationTools": "Подтверждено улучшение целевой метрики минимум на 25% либо иной измеримый выигрыш.",
+      "usefulResources": null,
+      "indicator": "Реальная интеграция и benchmark.",
+      "levels": [
+        {
+          "level": "Middle+",
+          "scores": 3
+        },
+        {
+          "level": "Senior",
+          "scores": 3
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8403,
+      "name": "Design system и Storybook",
+      "category": "Дополнительные",
+      "categoryId": 2,
+      "clusterTypeId": 2,
+      "cluster": "UI Platform",
+      "clusterKey": "2:UI Platform",
+      "description": "Создаёт и сопровождает доступные, типизированные компоненты, tokens, документацию, visual regression и версионирование.",
+      "controlEvaluationTools": "Не менее 5 компонентов используются минимум в 2 проектах; visual regression выполняется в CI.",
+      "usefulResources": null,
+      "indicator": "Компоненты, stories, visual tests и использование проектами.",
+      "levels": [
+        {
+          "level": "Junior+",
+          "scores": 2
+        },
+        {
+          "level": "Middle",
+          "scores": 2
+        },
+        {
+          "level": "Middle+",
+          "scores": 2
+        },
+        {
+          "level": "Senior",
+          "scores": 2
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8404,
+      "name": "GraphQL",
+      "category": "Дополнительные",
+      "categoryId": 2,
+      "clusterTypeId": 2,
+      "cluster": "Data/API",
+      "clusterKey": "2:Data/API",
+      "description": "Использует schema/codegen, fragments, cache и error handling; учитывает overfetching, auth и breaking changes.",
+      "controlEvaluationTools": "100% операций типизированы из схемы; cache/update и error-path проверены.",
+      "usefulResources": null,
+      "indicator": "Реальная функция и generated types/tests.",
+      "levels": [
+        {
+          "level": "Middle",
+          "scores": 2
+        },
+        {
+          "level": "Middle+",
+          "scores": 2
+        },
+        {
+          "level": "Senior",
+          "scores": 2
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8405,
+      "name": "OpenAPI-контракты и code generation",
+      "category": "Дополнительные",
+      "categoryId": 2,
+      "clusterTypeId": 2,
+      "cluster": "Data/API",
+      "clusterKey": "2:Data/API",
+      "description": "Генерирует типы/клиент из OpenAPI, проверяет совместимость контрактов и минимизирует ручное дублирование DTO.",
+      "controlEvaluationTools": "100% новых endpoint используют generated contract, если схема доступна; breaking changes обнаруживаются до merge/deploy.",
+      "usefulResources": null,
+      "indicator": "CI codegen и contract tests.",
+      "levels": [
+        {
+          "level": "Junior+",
+          "scores": 2
+        },
+        {
+          "level": "Middle",
+          "scores": 2
+        },
+        {
+          "level": "Middle+",
+          "scores": 2
+        },
+        {
+          "level": "Senior",
+          "scores": 2
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8406,
+      "name": "Content Security Policy и Trusted Types",
+      "category": "Дополнительные",
+      "categoryId": 2,
+      "clusterTypeId": 2,
+      "cluster": "Frontend Security",
+      "clusterKey": "2:Frontend Security",
+      "description": "Внедряет CSP, nonce/hash и Trusted Types, устраняет unsafe inline/eval и контролирует сторонние скрипты.",
+      "controlEvaluationTools": "CSP без unsafe-eval; нарушения отслеживаются; critical flows работают после enforcement.",
+      "usefulResources": null,
+      "indicator": "Security headers/report-only telemetry и rollout.",
+      "levels": [
+        {
+          "level": "Middle+",
+          "scores": 3
+        },
+        {
+          "level": "Senior",
+          "scores": 3
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8407,
+      "name": "Локальные модели и приватный AI-контур",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "AI Engineering",
+      "clusterKey": "1:AI Engineering",
+      "description": "Разворачивает/интегрирует одобренные модели и gateway с контролем данных, логированием, лимитами и fallback.",
+      "controlEvaluationTools": "Закрытые данные не покидают разрешённый контур; запросы аудируются; availability/cost укладываются в установленный бюджет.",
+      "usefulResources": null,
+      "indicator": "Рабочий pilot/production integration и threat model.",
+      "levels": [
+        {
+          "level": "Middle+",
+          "scores": 4
+        },
+        {
+          "level": "Senior",
+          "scores": 4
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    },
+    {
+      "id": 8408,
+      "name": "Создание инструментов для AI harness",
+      "category": "Основные",
+      "categoryId": 1,
+      "clusterTypeId": 1,
+      "cluster": "AI Engineering",
+      "clusterKey": "1:AI Engineering",
+      "description": "Реализует безопасные repo tools/MCP-серверы/скрипты для поиска контекста, запуска проверок и стандартизованного изменения проекта.",
+      "controlEvaluationTools": "Tool имеет allowlist операций, тесты и audit log; используется не менее месяца без high-severity инцидентов.",
+      "usefulResources": null,
+      "indicator": "Код инструмента, permission model и использование минимум одним проектом.",
+      "levels": [
+        {
+          "level": "Middle+",
+          "scores": 4
+        },
+        {
+          "level": "Senior",
+          "scores": 4
+        }
+      ],
+      "isActual": true,
+      "isDraft": false,
+      "expiredAt": null
+    }
+  ],
+  "thresholds": {
+    "1": {
+      "Trainee": 7,
+      "Junior": 25,
+      "Junior+": 47,
+      "Middle": 91,
+      "Middle+": 128,
+      "Senior": 140
+    },
+    "2": {
+      "Trainee": 0,
+      "Junior": 3,
+      "Junior+": 15,
+      "Middle": 26,
+      "Middle+": 42,
+      "Senior": 42
+    },
+    "3": {
+      "Trainee": 15,
+      "Junior": 15,
+      "Junior+": 15,
+      "Middle": 15,
+      "Middle+": 15,
+      "Senior": 15
+    },
+    "4": {
+      "Trainee": 20,
+      "Junior": 20,
+      "Junior+": 20,
+      "Middle": 20,
+      "Middle+": 20,
+      "Senior": 20
+    }
+  }
+}

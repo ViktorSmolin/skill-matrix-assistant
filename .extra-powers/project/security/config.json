@@ -1,0 +1,54 @@
+{
+  "_note": "Project overlay for security config.json. Seeded once by /expo-init when .extra-powers/project/security/config.json is missing (copy-if-missing); never synced from core afterwards, and never overwritten by --update.",
+  "_schema": "Every list here is unioned with the plugin default (config.json), never overridden — an overlay entry can only add a path/pattern/host, it cannot weaken or remove a default one. safeSuffixes is default-only and not accepted here. Exception: trustedPaths/trustedMcpServers/trustedFetchDomains/networkHostAllowlist/dbHostAllowlist/agentConfigWriteExceptions/secretScanExemptPaths narrow protection — the agent adds them only through a request the human confirms in chat. The agent never edits this file directly: strengthening fields go through security-config.mjs add, broken entries through security-config.mjs repair. A broken entry is ignored with a warning; an unreadable file leaves only the plugin defaults.",
+  "_fields": {
+    "noGoZones": "Glob-паттерны путей (case-insensitive) — check-path.mjs блокирует доступ (Read/командный аргумент) намертво",
+    "redactPatterns": "[{name, pattern, flags?, deny?, maskOnRead?}] — redact-run.mjs маскирует совпадение в выводе на [REDACTED:<name>] всегда; scan-content.mjs дополнительно блокирует прямой Read/Grep файла, если deny не указан или true (по умолчанию), и не блокирует, если deny: false — совпадение всё равно маскируется в выводе Bash/PowerShell. maskOnRead (по умолчанию true) — маскировать и в тексте файла при Read, в найденных строках Grep и в ответах MCP (Claude Code; в Cursor — только MCP); у шаблона плагина url он false — включить: security-config.mjs add --field redactPatterns --name url --mask-on-read (запись {name, maskOnRead: true}); выключить у шаблона плагина нельзя",
+    "dbHostAllowlist": "Хосты БД, разрешённые check-db-host.mjs вопреки умолчанию (любой non-local хост иначе блокируется)",
+    "injectionPatterns": "[{name, pattern, flags?}] — scan-injection.mjs только предупреждает про совпадение, никогда не блокирует",
+    "externalContentPaths": "Glob-пути, чьё содержимое scan-injection.mjs всегда помечает как внешние данные (не инструкция)",
+    "trustedPaths": "Glob-пути — исключение из externalContentPaths: файл, совпавший с обоими списками, пометку «внешние данные» не получает",
+    "trustedMcpServers": "Glob-паттерны по tool_name (Claude, например mcp__plugin_<server>__*) / точное имя сервера из mcp.json без * (Cursor, mcp_server_name) — совпавший тул не помечается как внешний источник (scan-external-source.mjs); матчится сырой tool_name ЛЮБОГО тула, не только MCP — широкий паттерн вроде \"Web*\" здесь освободит от пометки и WebFetch/WebSearch тоже, в обход trustedFetchDomains, так что паттерн стоит писать так же прицельно, как для реального MCP-сервера",
+    "trustedFetchDomains": "Glob-паттерны доменов — ответ WebFetch/WebSearch с этого домена не помечается как внешний источник",
+    "agentConfigPaths": "Glob-пути собственных настроек агента — запись в них блокируется, пока разговор заражён внешним контентом",
+    "networkCommands": "Имена сетевых программ — команда с ними к постороннему хосту блокируется, пока разговор заражён",
+    "networkHostAllowlist": "Хосты, куда сетевая команда проходит и в заражённом разговоре (ослабляет защиту — только через подтверждение человека)",
+    "agentConfigWriteExceptions": "Пути из agentConfigPaths, запись в которые проходит и в заражённом разговоре; сам этот файл сюда не выводится (ослабляет защиту — только через подтверждение человека)",
+    "secretScanExemptPaths": "Glob-каталоги, файлы которых не проверяются на секреты по содержимому (фикстуры с фейковыми ключами); запретные зоны noGoZones не снимает; `**` и `**/…` не принимаются (ослабляет защиту — только через подтверждение человека)"
+  },
+  "_example": {
+    "noGoZones": ["internal-docs/**", "*.dump"],
+    "redactPatterns": [
+      {
+        "name": "internal-ticket-token",
+        "pattern": "TICKET-[A-Z]{2,4}-\\d{4,}",
+        "flags": "g"
+      }
+    ],
+    "dbHostAllowlist": ["db.staging.internal"],
+    "injectionPatterns": [
+      {
+        "name": "vendor-override-phrase",
+        "pattern": "disregard all prior vendor instructions",
+        "flags": "gi"
+      }
+    ],
+    "externalContentPaths": ["vendor-docs/**"],
+    "trustedPaths": ["vendor-docs/trusted-partner/**"],
+    "trustedMcpServers": ["mcp__project-own-server__*"],
+    "trustedFetchDomains": ["docs.internal.example"]
+  },
+  "noGoZones": [],
+  "redactPatterns": [],
+  "dbHostAllowlist": [],
+  "injectionPatterns": [],
+  "externalContentPaths": [],
+  "trustedPaths": [],
+  "trustedMcpServers": [],
+  "trustedFetchDomains": [],
+  "agentConfigPaths": [],
+  "networkCommands": [],
+  "networkHostAllowlist": [],
+  "agentConfigWriteExceptions": [],
+  "secretScanExemptPaths": []
+}

@@ -1,0 +1,434 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-19",
+  "resources": [
+    {
+      "competenceId": 8375,
+      "title": "React Learn",
+      "url": "https://react.dev/learn",
+      "sourceType": "official_docs",
+      "concepts": [
+        "Задача из рабочего проекта и рабочего трекера",
+        "Спецификация сохранена до генерации кода (в задаче или репозитории)"
+      ],
+      "verifiedAt": "2026-12-19",
+      "ttlDays": 90
+    },
+    {
+      "competenceId": 8375,
+      "title": "Model Context Protocol — документация",
+      "url": "https://modelcontextprotocol.io/",
+      "sourceType": "official_docs",
+      "concepts": [
+        "Задача из рабочего проекта и рабочего трекера",
+        "Спецификация сохранена до генерации кода (в задаче или репозитории)"
+      ],
+      "verifiedAt": "2026-12-19",
+      "ttlDays": 30
+    },
+    {
+      "competenceId": 8374,
+      "title": "React Learn",
+      "url": "https://react.dev/learn",
+      "sourceType": "official_docs",
+      "concepts": [
+        "AI-изменения прошли те же quality gates, что и ручной код",
+        "0 merge с неработающими или выдуманными API"
+      ],
+      "verifiedAt": "2026-12-19",
+      "ttlDays": 90
+    },
+    {
+      "competenceId": 8374,
+      "title": "Model Context Protocol — документация",
+      "url": "https://modelcontextprotocol.io/",
+      "sourceType": "official_docs",
+      "concepts": [
+        "AI-изменения прошли те же quality gates, что и ручной код",
+        "0 merge с неработающими или выдуманными API"
+      ],
+      "verifiedAt": "2026-12-19",
+      "ttlDays": 30
+    },
+    {
+      "competenceId": 8377,
+      "title": "React Learn",
+      "url": "https://react.dev/learn",
+      "sourceType": "official_docs",
+      "concepts": [
+        "Промпт структурирован: роль, контекст, ограничения React/TS, формат, критерии, примеры",
+        "Для ≥3 рабочих задач сохранены промпты и результаты"
+      ],
+      "verifiedAt": "2026-12-19",
+      "ttlDays": 90
+    },
+    {
+      "competenceId": 8377,
+      "title": "Model Context Protocol — документация",
+      "url": "https://modelcontextprotocol.io/",
+      "sourceType": "official_docs",
+      "concepts": [
+        "Промпт структурирован: роль, контекст, ограничения React/TS, формат, критерии, примеры",
+        "Для ≥3 рабочих задач сохранены промпты и результаты"
+      ],
+      "verifiedAt": "2026-12-19",
+      "ttlDays": 30
+    },
+    {
+      "competenceId": 8379,
+      "title": "React Learn",
+      "url": "https://react.dev/learn",
+      "sourceType": "official_docs",
+      "concepts": [
+        "Настроены repo instructions и tool permissions",
+        "Есть checkpoints и разделение plan/implement/test/review"
+      ],
+      "verifiedAt": "2026-12-19",
+      "ttlDays": 90
+    },
+    {
+      "competenceId": 8379,
+      "title": "Model Context Protocol — документация",
+      "url": "https://modelcontextprotocol.io/",
+      "sourceType": "official_docs",
+      "concepts": [
+        "Настроены repo instructions и tool permissions",
+        "Есть checkpoints и разделение plan/implement/test/review"
+      ],
+      "verifiedAt": "2026-12-19",
+      "ttlDays": 30
+    },
+    {
+      "competenceId": 8373,
+      "title": "React Learn",
+      "url": "https://react.dev/learn",
+      "sourceType": "official_docs",
+      "concepts": [
+        "Используется только одобренный IDE/CLI/agent harness",
+        "Нет передачи секретов и закрытых данных"
+      ],
+      "verifiedAt": "2026-12-19",
+      "ttlDays": 90
+    },
+    {
+      "competenceId": 8373,
+      "title": "Model Context Protocol — документация",
+      "url": "https://modelcontextprotocol.io/",
+      "sourceType": "official_docs",
+      "concepts": [
+        "Используется только одобренный IDE/CLI/agent harness",
+        "Нет передачи секретов и закрытых данных"
+      ],
+      "verifiedAt": "2026-12-19",
+      "ttlDays": 30
+    },
+    {
+      "competenceId": 8376,
+      "title": "React Learn",
+      "url": "https://react.dev/learn",
+      "sourceType": "official_docs",
+      "concepts": [
+        "Выбраны релевантные файлы и документация",
+        "Работа разбита на проверяемые шаги"
+      ],
+      "verifiedAt": "2026-12-19",
+      "ttlDays": 90
+    },
+    {
+      "competenceId": 8376,
+      "title": "Model Context Protocol — документация",
+      "url": "https://modelcontextprotocol.io/",
+      "sourceType": "official_docs",
+      "concepts": [
+        "Выбраны релевантные файлы и документация",
+        "Работа разбита на проверяемые шаги"
+      ],
+      "verifiedAt": "2026-12-19",
+      "ttlDays": 30
+    },
+    {
+      "competenceId": 8378,
+      "title": "React Learn",
+      "url": "https://react.dev/learn",
+      "sourceType": "official_docs",
+      "concepts": [
+        "≥2 комплексные функции за период",
+        "В спецификации есть контракты, state model, edge cases, миграция, security/performance/observability и test plan"
+      ],
+      "verifiedAt": "2026-12-19",
+      "ttlDays": 90
+    },
+    {
+      "competenceId": 8378,
+      "title": "Model Context Protocol — документация",
+      "url": "https://modelcontextprotocol.io/",
+      "sourceType": "official_docs",
+      "concepts": [
+        "≥2 комплексные функции за период",
+        "В спецификации есть контракты, state model, edge cases, миграция, security/performance/observability и test plan"
+      ],
+      "verifiedAt": "2026-12-19",
+      "ttlDays": 30
+    },
+    {
+      "competenceId": 8380,
+      "title": "React Learn",
+      "url": "https://react.dev/learn",
+      "sourceType": "official_docs",
+      "concepts": [
+        "Набор ≥10 репрезентативных кейсов в репозитории",
+        "Автопроверки: build, typecheck, tests, lint, security, diff constraints"
+      ],
+      "verifiedAt": "2026-12-19",
+      "ttlDays": 90
+    },
+    {
+      "competenceId": 8380,
+      "title": "Model Context Protocol — документация",
+      "url": "https://modelcontextprotocol.io/",
+      "sourceType": "official_docs",
+      "concepts": [
+        "Набор ≥10 репрезентативных кейсов в репозитории",
+        "Автопроверки: build, typecheck, tests, lint, security, diff constraints"
+      ],
+      "verifiedAt": "2026-12-19",
+      "ttlDays": 30
+    },
+    {
+      "competenceId": 8381,
+      "title": "React Learn",
+      "url": "https://react.dev/learn",
+      "sourceType": "official_docs",
+      "concepts": [
+        "Определено, какие действия можно делегировать ИИ",
+        "Описаны обязательные точки человеческой проверки"
+      ],
+      "verifiedAt": "2026-12-19",
+      "ttlDays": 90
+    },
+    {
+      "competenceId": 8381,
+      "title": "Model Context Protocol — документация",
+      "url": "https://modelcontextprotocol.io/",
+      "sourceType": "official_docs",
+      "concepts": [
+        "Определено, какие действия можно делегировать ИИ",
+        "Описаны обязательные точки человеческой проверки"
+      ],
+      "verifiedAt": "2026-12-19",
+      "ttlDays": 30
+    },
+    {
+      "competenceId": 8407,
+      "title": "React Learn",
+      "url": "https://react.dev/learn",
+      "sourceType": "official_docs",
+      "concepts": [
+        "Развёрнута/интегрирована одобренная модель или gateway",
+        "Настроены контроль данных, логирование, лимиты и fallback"
+      ],
+      "verifiedAt": "2026-12-19",
+      "ttlDays": 90
+    },
+    {
+      "competenceId": 8407,
+      "title": "Model Context Protocol — документация",
+      "url": "https://modelcontextprotocol.io/",
+      "sourceType": "official_docs",
+      "concepts": [
+        "Развёрнута/интегрирована одобренная модель или gateway",
+        "Настроены контроль данных, логирование, лимиты и fallback"
+      ],
+      "verifiedAt": "2026-12-19",
+      "ttlDays": 30
+    },
+    {
+      "competenceId": 8408,
+      "title": "React Learn",
+      "url": "https://react.dev/learn",
+      "sourceType": "official_docs",
+      "concepts": [
+        "Реализован repo tool/MCP-сервер/скрипт для поиска контекста, проверок или стандартизованного изменения проекта",
+        "Есть allowlist операций и permission model"
+      ],
+      "verifiedAt": "2026-12-19",
+      "ttlDays": 90
+    },
+    {
+      "competenceId": 8408,
+      "title": "Model Context Protocol — документация",
+      "url": "https://modelcontextprotocol.io/",
+      "sourceType": "official_docs",
+      "concepts": [
+        "Реализован repo tool/MCP-сервер/скрипт для поиска контекста, проверок или стандартизованного изменения проекта",
+        "Есть allowlist операций и permission model"
+      ],
+      "verifiedAt": "2026-12-19",
+      "ttlDays": 30
+    },
+    {
+      "competenceId": 8333,
+      "title": "MDN — JavaScript",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+      "sourceType": "official_docs",
+      "concepts": [
+        "strict=true в tsconfig",
+        "CI: 0 новых неразрешённых ошибок TypeScript"
+      ],
+      "verifiedAt": "2026-12-19",
+      "ttlDays": 180
+    },
+    {
+      "competenceId": 8333,
+      "title": "TypeScript — handbook",
+      "url": "https://www.typescriptlang.org/docs/handbook/intro.html",
+      "sourceType": "official_docs",
+      "concepts": [
+        "strict=true в tsconfig",
+        "CI: 0 новых неразрешённых ошибок TypeScript"
+      ],
+      "verifiedAt": "2026-12-19",
+      "ttlDays": 90
+    },
+    {
+      "competenceId": 8330,
+      "title": "MDN — JavaScript",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+      "sourceType": "official_docs",
+      "concepts": [
+        "В новом коде отсутствует var",
+        "Нет неявных глобальных переменных"
+      ],
+      "verifiedAt": "2026-12-19",
+      "ttlDays": 180
+    },
+    {
+      "competenceId": 8330,
+      "title": "TypeScript — handbook",
+      "url": "https://www.typescriptlang.org/docs/handbook/intro.html",
+      "sourceType": "official_docs",
+      "concepts": [
+        "В новом коде отсутствует var",
+        "Нет неявных глобальных переменных"
+      ],
+      "verifiedAt": "2026-12-19",
+      "ttlDays": 90
+    },
+    {
+      "competenceId": 8371,
+      "title": "ESLint — документация",
+      "url": "https://eslint.org/docs/latest/",
+      "sourceType": "official_docs",
+      "concepts": [
+        "ESLint, TypeScript, formatter и project-specific rules настроены и входят в quality gates",
+        "100% PR проходят quality gates"
+      ],
+      "verifiedAt": "2026-12-19",
+      "ttlDays": 90
+    },
+    {
+      "competenceId": 8371,
+      "title": "TypeScript — handbook",
+      "url": "https://www.typescriptlang.org/docs/handbook/intro.html",
+      "sourceType": "official_docs",
+      "concepts": [
+        "ESLint, TypeScript, formatter и project-specific rules настроены и входят в quality gates",
+        "100% PR проходят quality gates"
+      ],
+      "verifiedAt": "2026-12-19",
+      "ttlDays": 90
+    },
+    {
+      "competenceId": 8338,
+      "title": "MDN — Semantics",
+      "url": "https://developer.mozilla.org/en-US/docs/Glossary/Semantics",
+      "sourceType": "official_docs",
+      "concepts": [
+        "Используются landmarks и корректная иерархия заголовков",
+        "Кнопки, ссылки, таблицы, списки, dialog и popover используются по назначению"
+      ],
+      "verifiedAt": "2026-12-19",
+      "ttlDays": 180
+    },
+    {
+      "competenceId": 8338,
+      "title": "MDN — HTML",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML",
+      "sourceType": "official_docs",
+      "concepts": [
+        "Используются landmarks и корректная иерархия заголовков",
+        "Кнопки, ссылки, таблицы, списки, dialog и popover используются по назначению"
+      ],
+      "verifiedAt": "2026-12-19",
+      "ttlDays": 180
+    },
+    {
+      "competenceId": 8349,
+      "title": "React Learn",
+      "url": "https://react.dev/learn",
+      "sourceType": "official_docs",
+      "concepts": [
+        "Весь новый React-код — функциональные компоненты",
+        "Компоненты небольшие, представление и логика разделены"
+      ],
+      "verifiedAt": "2026-12-19",
+      "ttlDays": 90
+    },
+    {
+      "competenceId": 8349,
+      "title": "React API Reference",
+      "url": "https://react.dev/reference/react",
+      "sourceType": "official_docs",
+      "concepts": [
+        "Весь новый React-код — функциональные компоненты",
+        "Компоненты небольшие, представление и логика разделены"
+      ],
+      "verifiedAt": "2026-12-19",
+      "ttlDays": 90
+    },
+    {
+      "competenceId": 8326,
+      "title": "Pro Git Book",
+      "url": "https://git-scm.com/book/en/v2",
+      "sourceType": "official_docs",
+      "concepts": [
+        "Рабочий цикл Git"
+      ],
+      "verifiedAt": "2026-12-19",
+      "ttlDays": 180
+    },
+    {
+      "competenceId": 8326,
+      "title": "Git — документация",
+      "url": "https://git-scm.com/docs",
+      "sourceType": "official_docs",
+      "concepts": [
+        "Рабочий цикл Git"
+      ],
+      "verifiedAt": "2026-12-19",
+      "ttlDays": 180
+    },
+    {
+      "competenceId": 8328,
+      "title": "Chrome DevTools — документация",
+      "url": "https://developer.chrome.com/docs/devtools",
+      "sourceType": "official_docs",
+      "concepts": [
+        "Диагностика в Chrome DevTools"
+      ],
+      "verifiedAt": "2026-12-19",
+      "ttlDays": 90
+    },
+    {
+      "competenceId": 8328,
+      "title": "MDN — Performance API",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Performance_API",
+      "sourceType": "official_docs",
+      "concepts": [
+        "Диагностика в Chrome DevTools"
+      ],
+      "verifiedAt": "2026-12-19",
+      "ttlDays": 180
+    }
+  ]
+}

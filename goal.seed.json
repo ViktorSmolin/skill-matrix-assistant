@@ -1,0 +1,9 @@
+{
+  "schemaVersion": "1.0.0",
+  "targetLevel": "Middle+",
+  "status": "active",
+  "horizonWeeks": 26,
+  "priorities": ["AI_ENGINEERING_FIRST", "TRAINEE_GATE"],
+  "milestones": ["Trainee", "Junior", "Junior+", "Middle", "Middle+"],
+  "createdAt": "2026-12-16"
+}

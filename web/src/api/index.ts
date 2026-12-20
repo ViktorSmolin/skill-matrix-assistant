@@ -1,0 +1,31 @@
+export {
+  ApiError,
+  getEvidencePack,
+  getEvidencePackMarkdown,
+  getEvidencePlan,
+  getProgress,
+  getTask,
+  getTaskMatches,
+  getTasks,
+  importTasks,
+  parseApiErrorPayload,
+  resolveApiBaseUrl,
+} from './client';
+export type { ApiErrorPayload } from './client';
+export type {
+  Artifact,
+  CategoryProgress,
+  ClusterGap,
+  EvidenceAction,
+  EvidenceFile,
+  EvidenceItem,
+  EvidenceLink,
+  EvidencePack,
+  EvidencePlan,
+  ImportSummary,
+  MatchSuggestion,
+  MatchVerdict,
+  NextAction,
+  ProgressSnapshot,
+  TaskCard,
+} from './types';

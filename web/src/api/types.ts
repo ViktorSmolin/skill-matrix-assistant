@@ -1,0 +1,154 @@
+/** Прогресс по одной категории матрицы. */
+export interface CategoryProgress {
+  id: number;
+  name: string;
+  score: number;
+  nextThreshold: number | null;
+  targetThreshold: number;
+  missing: number;
+  affectsLevel: boolean;
+}
+
+/** Сводка пробелов по кластеру компетенций. */
+export interface ClusterGap {
+  cluster: string;
+  total: number;
+  studying: number;
+  notStarted: number;
+}
+
+/** Очередное действие из очереди к цели. */
+export interface NextAction {
+  competenceId: number;
+  priority: string;
+  status: 'studying' | 'not_started';
+  points: number;
+  cluster: string;
+  name: string;
+}
+
+/** Снимок прогресса, который отдаёт API. */
+export interface ProgressSnapshot {
+  approvedLevel: string | null;
+  earnedLevel: string;
+  nextLevel: string | null;
+  targetLevel: string;
+  categories: CategoryProgress[];
+  missing: {
+    total: number;
+    byCategory: Record<string, number>;
+    byCluster: ClusterGap[];
+    byStatus: { studying: number; not_started: number };
+  };
+  nextActions: NextAction[];
+  alerts: string[];
+}
+
+/** Артефакт задачи (PR, CI, отчёт, ссылка). */
+export interface Artifact {
+  type: string;
+  url?: string;
+  label?: string;
+  summary?: string;
+}
+
+/** Карточка рабочей задачи из API. */
+export interface TaskCard {
+  taskId: string;
+  source: string;
+  project: string;
+  projectType: 'work' | 'pet' | 'unknown';
+  title: string;
+  description: string;
+  acceptanceCriteria: string[];
+  url?: string;
+  artifacts: Artifact[];
+  rawText: string;
+  qualityFlags: { hasAC: boolean; hasArtifacts: boolean; secretsDetected: boolean };
+  revision: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+/** Вердикт детерминированного матчера. */
+export type MatchVerdict = 'needs_evidence' | 'ready_for_review' | 'not_match';
+
+/** Предложение сопоставления задачи с компетенцией. */
+export interface MatchSuggestion {
+  taskId: string;
+  competenceId: number;
+  competenceName: string;
+  verdict: MatchVerdict;
+  confidence: number;
+  matchedCriteria: string[];
+  missingEvidence: string[];
+  evidenceQuotes: string[];
+  recommendedArtifacts: string[];
+  criteriaVersion: string;
+  matrixVersion: string;
+}
+
+/** Пункт плана доказательств по критерию. */
+export interface EvidenceItem {
+  checklistItem: string;
+  status: 'done' | 'missing';
+  evidence?: string;
+}
+
+/** Действие по устранению пробела доказательств. */
+export interface EvidenceAction {
+  action: string;
+  expectedArtifact: string;
+}
+
+/** План доказательств по паре «задача + компетенция». */
+export interface EvidencePlan {
+  taskId: string;
+  competenceId: number;
+  competenceName: string;
+  verdict: MatchVerdict;
+  confidence: number;
+  items: EvidenceItem[];
+  actions: EvidenceAction[];
+}
+
+/** Ссылка из пакета доказательств. */
+export interface EvidenceLink {
+  title: string;
+  url: string;
+}
+
+/** Файл из пакета доказательств. */
+export interface EvidenceFile {
+  name: string;
+  type: string;
+}
+
+/** Пакет доказательств в формате официальной карточки. */
+export interface EvidencePack {
+  taskId: string;
+  competenceId: number;
+  competenceName: string;
+  level: string;
+  matrixVersion: string;
+  criteriaVersion: string;
+  files: EvidenceFile[];
+  links: EvidenceLink[];
+  defenseComment: string;
+  criteriaChecklist: Array<{ item: string; status: 'done' | 'missing'; evidence: string }>;
+  source: {
+    description: string;
+    controlEvaluationTools: string;
+    indicator: string;
+  };
+  questionsForApprover: string[];
+  history: string[];
+}
+
+/** Итог импорта задач из JSON. */
+export interface ImportSummary {
+  imported: number;
+  updated: number;
+  rejected: number;
+  rejectedTasks: Array<{ taskId?: string; reason: string }>;
+}

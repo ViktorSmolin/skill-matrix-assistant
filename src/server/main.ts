@@ -1,8 +1,24 @@
 #!/usr/bin/env node
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { startServer } from './app.js';
 import { loadServerConfig } from './config.js';
 
+const PROJECT_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+
+function loadDotEnv(): void {
+  const envFile = path.join(PROJECT_ROOT, '.env');
+  if (!fs.existsSync(envFile)) return;
+  try {
+    process.loadEnvFile(envFile);
+  } catch (error) {
+    console.error(`Не удалось прочитать .env: ${error instanceof Error ? error.message : String(error)}`);
+  }
+}
+
 async function main(): Promise<void> {
+  loadDotEnv();
   try {
     const config = loadServerConfig();
     const app = await startServer(config);

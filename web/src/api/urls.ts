@@ -5,6 +5,16 @@ function assertCompetenceId(competenceId: number): number {
   return competenceId;
 }
 
+/** Путь карточки компетенции по id. */
+export function competencePath(competenceId: number): string {
+  return `/api/competences/${assertCompetenceId(competenceId)}`;
+}
+
+/** Путь поиска материалов компетенции через DeepSeek Harness. */
+export function materialsSearchPath(competenceId: number): string {
+  return `/api/competences/${assertCompetenceId(competenceId)}/materials/search`;
+}
+
 /** Путь карточки задачи; taskId всегда кодируется для URL. */
 export function taskPath(taskId: string): string {
   return `/api/tasks/${encodeURIComponent(taskId)}`;

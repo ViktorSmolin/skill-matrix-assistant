@@ -6,6 +6,8 @@ import {
   type LevelName,
   type MatrixCompetence,
   type MatrixSeed,
+  type OfficialPlanSnapshot,
+  type ProfileCompetenceView,
   type ProfileSeed,
 } from '../shared/index.js';
 import {
@@ -58,6 +60,9 @@ export interface ProgressSnapshot {
   missing: MissingBreakdown;
   nextActions: NextAction[];
   alerts: string[];
+  official: OfficialPlanSnapshot | null;
+  studying: ProfileCompetenceView[];
+  confirmed: ProfileCompetenceView[];
 }
 
 export function calculateProgress(
@@ -68,6 +73,23 @@ export function calculateProgress(
   const targetLevel: LevelName = goal.targetLevel;
   const confirmedIds = new Set(profile.confirmed.map((c) => c.competenceId));
   const studyingIds = new Set(profile.studying.map((c) => c.competenceId));
+  const matrixById = new Map(matrix.competencies.map((competence) => [competence.id, competence]));
+  const toProfileView = (
+    ref: ProfileSeed['studying'][number],
+    date?: string,
+  ): ProfileCompetenceView => {
+    const competence = matrixById.get(ref.competenceId);
+    return {
+      competenceId: ref.competenceId,
+      name: competence?.name ?? `Компетенция ${ref.competenceId}`,
+      category: competence?.category ?? '—',
+      cluster: competence?.cluster ?? '—',
+      ...(ref.knowledge ? { knowledge: ref.knowledge } : {}),
+      ...(date ? { date } : {}),
+    };
+  };
+  const studying = profile.studying.map((ref) => toProfileView(ref, ref.addedAt));
+  const confirmed = profile.confirmed.map((ref) => toProfileView(ref, ref.confirmedAt));
 
   const scoreAtLevel = (categoryId: number, level: LevelName): number =>
     getCompetencesByCategory(matrix, categoryId)
@@ -221,5 +243,8 @@ export function calculateProgress(
     },
     nextActions,
     alerts,
+    official: profile.official ?? null,
+    studying,
+    confirmed,
   };
 }

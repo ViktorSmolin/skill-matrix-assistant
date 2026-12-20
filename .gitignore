@@ -23,6 +23,7 @@ submissions.json
 packs/
 runs/
 llm-runs/
+harness-runs/
 evidence/
 output/
 reports/

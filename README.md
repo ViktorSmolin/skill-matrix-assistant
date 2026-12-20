@@ -33,7 +33,7 @@
 
 ## Стек
 
-**TypeScript 5.x (strict, ESM) + Node.js 22.12+**, CLI-first, JSON-файлы, Vitest; Fastify-сервер, Docker и веб-интерфейс на React 19 + Vite уже в проекте. Kubernetes не задача проекта (манифесты — от платформенной команды при деплое в OpenShift). Подробно — `SYSTEM_DESIGN.md`.
+**TypeScript 5.x (strict, ESM) + Node.js 22.12+**, CLI-first, JSON-файлы, Vitest; Fastify-сервер, Docker и веб-интерфейс на React 19 + Vite + Material UI 7 уже в проекте. Kubernetes не задача проекта (манифесты — от платформенной команды при деплое в OpenShift). Подробно — `SYSTEM_DESIGN.md`.
 
 ## Как запускается CLI
 
@@ -53,7 +53,7 @@ npm run dev -- study 8375
 
 ## Веб-интерфейс
 
-SPA на React 19 + Vite в `web/` работает поверх Fastify API. Запустите API и UI в двух терминалах:
+SPA на React 19 + Vite + Material UI 7 в `web/` работает поверх Fastify API. Темы MUI — `web/src/theme.ts` (светлая/тёмная, переключатель в шапке, выбор хранится в `localStorage`), глобальные стили — `web/src/styles.css`. Запустите API и UI в двух терминалах:
 
 ```powershell
 npm run dev:server
@@ -62,7 +62,13 @@ npm run dev:web
 
 UI откроется на `http://localhost:5173`; запросы `/api` проксируются на `http://127.0.0.1:3000` (переопределяется через `VITE_API_PROXY_TARGET` в `.env`). Для ручной проверки подготовьте `APP_DATA_DIR` с копиями `tests/fixtures/profile.seed.json`, `goal.seed.json`, `tasks.seed.json`.
 
-Экраны: «Прогресс», «Задачи» (список и импорт JSON), «Задача и матчи», «Пакет доказательств» (скачивание Markdown и копирование комментария). Переходы на задачу и пакет используют hash-маршруты и кодируют `taskId` с `#`: `#/tasks/AB%231001`.
+Экраны: «Прогресс», «Задачи» (список, форма добавления/редактирования задачи, импорт JSON и удаление с подтверждением), «Защищённые» (`#/confirmed`), «Компетенция» (`#/competences/:id` — требования к защите, поля матрицы, проверяющий и материалы для изучения в двух колонках), «Задача и матчи», «Пакет доказательств» (скачивание Markdown и копирование комментария). Карточки «Компетенции на изучении» на «Прогрессе» ведут на экран компетенции. Переходы на задачу и пакет используют hash-маршруты и кодируют `taskId` с `#`: `#/tasks/AB%231001`. Вход/выход через Keycloak и кнопки обновления/загрузки матрицы находятся в шапке приложения.
+
+На экране компетенции материалы для изучения ищет **DeepSeek Harness** по кнопке «Найти материалы»: сервер вызывает установленный `dsh --profile headless --json` в read-only режиме и возвращает 1–3 проверенных кандидата. Для работы поиска нужен `DEEPSEEK_API_KEY`; без него API честно отвечает 503. Единая точка хранения ключа для приложения, Kilo и DeepSeek Harness — пользовательская переменная окружения Windows `DEEPSEEK_API_KEY` (`setx DEEPSEEK_API_KEY "..."`, затем перезапустить API, Kilo и DSH). Проектный `.env` (в `.gitignore`, образец — `.env.example`) сервер читает только как локальный fallback и не перекрывает системную переменную; Kilo и DSH проектный `.env` не читают, поэтому ключ туда дублировать не нужно. Статический `resources.seed.json` больше не используется на этом экране; он пока остаётся для legacy-команды `study` и будет удалён следующим этапом.
+
+Скил приложения «Материалы для изучения» хранится в `skills/learning-materials/SKILL.md`: сервер подставляет его в запрос к DeepSeek Harness вместе с карточкой компетенции. Скил задаёт правила веб-поиска, проверку ссылок и строгий JSON-формат ответа (1–3 материала).
+
+Матрицу компетенций можно обновить из Excel прямо в приложении: на экране «Прогресс» кнопка **«Загрузить матрицу (.xlsx)»** разбирает файл, валидирует его и атомарно обновляет `matrix.seed.json` (пороги и остальные метаданные сохраняются). Поддерживается формат `Competency_matrix_report.xlsx`.
 
 Сборка и предпросмотр:
 
@@ -72,6 +78,21 @@ npm run preview:web
 ```
 
 `dist/web` — статическая сборка; `preview` также проксирует `/api`. `VITE_API_BASE_URL` — только пустое значение или относительный путь (same-origin); cross-origin-запросы без reverse proxy не поддерживаются.
+
+### Синхронизация с матрицей компетенций
+
+На экране «Прогресс» есть вход через Keycloak и кнопка **«Обновить из матрицы»**. После входа приложение через сервер запрашивает у матрицы компетенций:
+
+- `person/get_competences?person_id=...` — подтверждённые и изучаемые компетенции (с фильтром по актуальному справочнику `competence/find_by_specialization?spec_id=...`);
+- `person/get_levels?person_id=...&matrix_kind=employee` — официальный плановый уровень, баллы, остаток и пробелы.
+
+Сервер обновляет локальные `profile.seed.json` и цель `goal.seed.json` (официальный плановый уровень матрицы), а также сохраняет официальный снимок уровней для отображения на экране прогресса. Экран «Прогресс» показывает только официальные данные матрицы: уровни, баллы, остатки, пробелы (`missing_competences` / `missing_clusters`), изучаемые и подтверждённые компетенции; локальные расчёты категорий и пробелов в UI не используются. Bearer-токен передаётся только в памяти браузера и в заголовке запроса к локальному API; в файлы не сохраняется.
+
+Переменные окружения:
+
+- `VITE_KEYCLOAK_URL`, `VITE_KEYCLOAK_REALM`, `VITE_KEYCLOAK_CLIENT_ID` — параметры Keycloak (по умолчанию prod-клиент матрицы);
+- `VITE_KEYCLOAK_REDIRECT_URI` — необязательный redirect URI (по умолчанию текущий origin);
+- `SKILL_MATRIX_API_URL` — API матрицы (по умолчанию `https://skill-matrix.apps.ocpp.sib.evraz.com/api`).
 
 ## Сервер и Docker
 
@@ -91,11 +112,14 @@ docker compose up --build -d
 - `GET /health`, `GET /ready`
 - `GET /api/progress`
 - `GET /api/criteria`, `GET /api/criteria/:id`
-- `GET /api/tasks`, `GET /api/tasks/:taskId`, `POST /api/tasks/import`
+- `GET /api/tasks`, `GET /api/tasks/:taskId`, `DELETE /api/tasks/:taskId`, `POST /api/tasks/import`
 - `GET /api/tasks/:taskId/matches`, `GET /api/competences/:id/matches`
 - `GET /api/tasks/:taskId/competences/:competenceId/plan`
 - `GET /api/tasks/:taskId/competences/:competenceId/pack` (`?format=markdown`)
+- `GET /api/competences/:id` — агрегированная карточка компетенции (матрица, критерии, проверяющий, `studyPlan` без статических материалов; 404 для неизвестного id)
+- `POST /api/competences/:id/materials/search` — поиск учебных материалов через DeepSeek Harness (1–3 кандидата; 503 если DSH/ключ недоступны)
 - `GET /api/competences/:id/study`
+- `POST /api/skill-matrix/matrix/import?fileName=...` — загрузка Excel-матрицы (тело запроса — бинарный `.xlsx`)
 
 `taskId` с `#` в пути кодируется: `/api/tasks/AB%231001`. Ошибки приходят в JSON `{ "error": { "code": "...", "message": "..." } }`.
 

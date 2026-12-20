@@ -1,11 +1,33 @@
+import ChevronRightIcon from '@mui/icons-material/ChevronRight';
+import { Box, Card, CardActionArea, CardContent, Chip, Paper, Stack, Typography } from '@mui/material';
 import { getProgress } from '../api';
 import { EmptyState, ErrorState, LoadingState } from '../components/AsyncState';
 import { useAsyncResource } from '../hooks/useAsyncResource';
-import { formatPriority, progressPercent } from '../utils/format';
+import { competenceHash } from '../routing';
+import { formatDate } from '../utils/format';
 
-/** Экран прогресса: уровни, категории, пробелы и очередь действий. */
-export function ProgressPage() {
-  const resource = useAsyncResource((signal) => getProgress(signal), []);
+const statGridSx = {
+  display: 'grid',
+  gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))', md: 'repeat(4, minmax(0, 1fr))' },
+  gap: 1.5,
+} as const;
+
+function StatBox({ label, value }: { label: string; value: string }) {
+  return (
+    <Paper variant="outlined" sx={{ p: 1.5, display: 'flex', flexDirection: 'column', gap: 0.5 }}>
+      <Typography variant="caption" color="text.secondary" sx={{ textTransform: 'uppercase', letterSpacing: 0.5 }}>
+        {label}
+      </Typography>
+      <Typography sx={{ fontWeight: 700, fontSize: '1.05rem', overflowWrap: 'anywhere' }}>
+        {value}
+      </Typography>
+    </Paper>
+  );
+}
+
+/** Экран прогресса: только официальные данные матрицы компетенций. */
+export function ProgressPage({ refreshKey }: { refreshKey: number }) {
+  const resource = useAsyncResource((signal) => getProgress(signal), [refreshKey]);
 
   if (resource.status === 'loading') return <LoadingState label="Загружаем прогресс…" />;
   if (resource.status === 'error') {
@@ -13,157 +35,140 @@ export function ProgressPage() {
   }
 
   const progress = resource.data;
-  if (progress.categories.length === 0 && progress.nextActions.length === 0) {
+  const official = progress.official;
+  if (!official && progress.studying.length === 0 && progress.confirmed.length === 0) {
     return (
       <EmptyState
-        title="Пока нет данных о прогрессе"
-        text="Проверьте профиль и цель: категории и очередь действий появятся после загрузки данных."
-        action={
-          <button type="button" className="btn primary" onClick={resource.reload}>
-            Повторить
-          </button>
-        }
+        title="Пока нет официальных данных о прогрессе"
+        text="Войдите через Keycloak в шапке и нажмите «Обновить из матрицы», чтобы получить официальный план и компетенции."
       />
     );
   }
 
-  const shownActions = progress.nextActions.slice(0, 10);
-
   return (
-    <div className="page">
-      <header className="page-header">
-        <div>
-          <p className="eyebrow">Цель: {progress.targetLevel}</p>
-          <h1>Прогресс к цели</h1>
-        </div>
-        <a className="btn primary" href="#/tasks">
-          Открыть задачи
-        </a>
-      </header>
+    <Stack spacing={3}>
+      <Box>
+        <Typography variant="caption" color="text.secondary" sx={{ textTransform: 'uppercase', letterSpacing: 1 }}>
+          Цель: {official?.plannedLevel || progress.targetLevel}
+        </Typography>
+        <Typography variant="h1">Прогресс к цели</Typography>
+      </Box>
 
-      {progress.alerts.length > 0 && (
-        <div className="stack" role="status">
-          {progress.alerts.map((alert) => (
-            <div key={alert} className="alert alert-warning">
-              {alert}
-            </div>
-          ))}
-        </div>
+      {official && (
+        <Paper variant="outlined" sx={{ p: 2.5 }}>
+          <Stack spacing={2}>
+            <Stack direction="row" spacing={2} sx={{ justifyContent: 'space-between', flexWrap: 'wrap' }}>
+              <Typography variant="h2">Официальный план матрицы</Typography>
+              <Typography variant="body2" color="text.secondary">
+                обновлён {formatDate(official.fetchedAt)}
+              </Typography>
+            </Stack>
+            <Box sx={statGridSx}>
+              <StatBox label="Текущий уровень" value={official.currentLevel ?? 'Не определён'} />
+              <StatBox label="Плановый уровень" value={official.plannedLevel || '—'} />
+              <StatBox
+                label="Баллы: осн. / доп. / лид."
+                value={`${official.currentScoresMain} / ${official.currentScoresAdditional} / ${official.currentScoresLeadership}`}
+              />
+              <StatBox
+                label="Осталось до плана"
+                value={`${official.remainsMain} осн. / ${official.remainsAdditional} доп.`}
+              />
+            </Box>
+          </Stack>
+        </Paper>
       )}
 
-      <section aria-label="Уровни">
-        <div className="stat-grid">
-          <div className="stat-card">
-            <span className="stat-label">Утверждён</span>
-            <strong>{progress.approvedLevel ?? 'Не определён'}</strong>
-          </div>
-          <div className="stat-card">
-            <span className="stat-label">Заработан</span>
-            <strong>{progress.earnedLevel}</strong>
-          </div>
-          <div className="stat-card">
-            <span className="stat-label">Следующий</span>
-            <strong>{progress.nextLevel ?? '—'}</strong>
-          </div>
-          <div className="stat-card">
-            <span className="stat-label">Цель</span>
-            <strong>{progress.targetLevel}</strong>
-          </div>
-        </div>
-      </section>
+      {official && (
+        <Box component="section" aria-label="Пробелы официального плана">
+          <Stack spacing={1.5}>
+            <Typography variant="h2">Пробелы</Typography>
+            <Paper variant="outlined" sx={{ p: 2 }}>
+              <Stack spacing={1.5}>
+                <Typography variant="body2">
+                  Не хватает компетенций: <strong>{official.missingCompetences}</strong>
+                </Typography>
+                {official.missingClusters.length === 0 ? (
+                  <Typography color="text.secondary">Пробелов по кластерам нет.</Typography>
+                ) : (
+                  <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
+                    {official.missingClusters.map((cluster) => (
+                      <Chip key={cluster} size="small" label={cluster} />
+                    ))}
+                  </Stack>
+                )}
+              </Stack>
+            </Paper>
+          </Stack>
+        </Box>
+      )}
 
-      <section className="section">
-        <h2>Категории</h2>
-        <div className="card-grid">
-          {progress.categories.map((category) => {
-            const percent = progressPercent(category.score, category.targetThreshold);
-            return (
-              <article key={category.id} className="card">
-                <header className="card-header">
-                  <h3>{category.name}</h3>
-                  {!category.affectsLevel && <span className="badge">не влияет на уровень</span>}
-                </header>
-                <p className="metric">
-                  <strong>{category.score}</strong> / {category.targetThreshold} баллов
-                </p>
-                <div
-                  className="progress"
-                  role="progressbar"
-                  aria-label={`${category.name}: ${percent}%`}
-                  aria-valuemin={0}
-                  aria-valuemax={100}
-                  aria-valuenow={percent}
-                >
-                  <span style={{ width: `${percent}%` }} />
-                </div>
-                <p className="muted">
-                  Не хватает компетенций: {category.missing}
-                  {category.nextThreshold !== null
-                    ? ` · порог следующего уровня: ${category.nextThreshold}`
-                    : ''}
-                </p>
-              </article>
-            );
-          })}
-        </div>
-      </section>
-
-      <div className="two-columns">
-        <section className="section">
-          <h2>Пробелы</h2>
-          <p className="metric">
-            Всего: <strong>{progress.missing.total}</strong> · изучается:{' '}
-            {progress.missing.byStatus.studying} · не начато:{' '}
-            {progress.missing.byStatus.not_started}
-          </p>
-          {progress.missing.byCluster.length === 0 ? (
-            <p className="muted">Пробелов по кластерам нет.</p>
+      <Box component="section" aria-label="Компетенции на изучении">
+        <Stack spacing={1.5}>
+          <Stack direction="row" spacing={2} sx={{ justifyContent: 'space-between', alignItems: 'baseline' }}>
+            <Typography variant="h2">Компетенции на изучении</Typography>
+            <Typography variant="body2" color="text.secondary">
+              Всего: {progress.studying.length}
+            </Typography>
+          </Stack>
+          {progress.studying.length === 0 ? (
+            <Typography color="text.secondary">
+              Компетенций на изучении нет. Добавь их в матрице и нажми «Обновить из матрицы».
+            </Typography>
           ) : (
-            <ul className="list">
-              {progress.missing.byCluster.map((cluster) => (
-                <li key={cluster.cluster}>
-                  <span>{cluster.cluster}</span>
-                  <span className="muted">
-                    {cluster.total} всего · {cluster.studying} изучается · {cluster.notStarted} не
-                    начато
-                  </span>
-                </li>
-              ))}
-            </ul>
+            <Box
+              sx={{
+                display: 'grid',
+                gridTemplateColumns: { xs: '1fr', md: 'repeat(2, minmax(0, 1fr))' },
+                gap: 1.5,
+              }}
+            >
+              {progress.studying.map((item) => {
+                const content = (
+                  <CardContent sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
+                    <Stack
+                      direction="row"
+                      spacing={1}
+                      sx={{ justifyContent: 'space-between', alignItems: 'flex-start' }}
+                    >
+                      <Typography variant="h3" sx={{ overflowWrap: 'anywhere' }}>
+                        {item.competenceId} · {item.name}
+                      </Typography>
+                      <ChevronRightIcon color="action" aria-hidden="true" />
+                    </Stack>
+                    {item.knowledge && (
+                      <Box>
+                        <Chip size="small" label={item.knowledge} color="warning" variant="outlined" />
+                      </Box>
+                    )}
+                    <Typography variant="body2" color="text.secondary">
+                      {item.category} · {item.cluster}
+                      {item.date ? ` · добавлена ${formatDate(item.date)}` : ''}
+                    </Typography>
+                  </CardContent>
+                );
+                const canOpen = Number.isSafeInteger(item.competenceId) && item.competenceId > 0;
+                return (
+                  <Card key={item.competenceId} variant="outlined" sx={{ height: '100%' }}>
+                    {canOpen ? (
+                      <CardActionArea
+                        component="a"
+                        href={competenceHash(item.competenceId)}
+                        aria-label={`Открыть компетенцию ${item.competenceId}: ${item.name}`}
+                        sx={{ height: '100%', alignItems: 'stretch' }}
+                      >
+                        {content}
+                      </CardActionArea>
+                    ) : (
+                      content
+                    )}
+                  </Card>
+                );
+              })}
+            </Box>
           )}
-        </section>
-
-        <section className="section">
-          <h2>Следующие действия</h2>
-          {shownActions.length === 0 ? (
-            <p className="muted">Очередь действий пуста.</p>
-          ) : (
-            <>
-              <ol className="action-list">
-                {shownActions.map((action) => (
-                  <li key={action.competenceId}>
-                    <div>
-                      <strong>
-                        {action.competenceId} · {action.name}
-                      </strong>
-                      <span className="muted">
-                        {action.cluster} · {action.points} баллов ·{' '}
-                        {action.status === 'studying' ? 'изучается' : 'не начато'}
-                      </span>
-                    </div>
-                    <span className="badge">{formatPriority(action.priority)}</span>
-                  </li>
-                ))}
-              </ol>
-              {progress.nextActions.length > shownActions.length && (
-                <p className="muted">
-                  Показаны первые {shownActions.length} из {progress.nextActions.length}.
-                </p>
-              )}
-            </>
-          )}
-        </section>
-      </div>
-    </div>
+        </Stack>
+      </Box>
+    </Stack>
   );
 }

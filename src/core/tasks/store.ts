@@ -58,3 +58,13 @@ export function saveTasks(tasks: TaskCard[], dataDir?: string): void {
   fs.mkdirSync(path.dirname(filePath), { recursive: true });
   fs.writeFileSync(filePath, JSON.stringify({ schemaVersion: '1.0.0', tasks }, null, 2) + '\n', 'utf8');
 }
+
+/** Удаляет задачу по id из хранилища; возвращает true, если задача была найдена. */
+export function deleteTask(taskId: string, dataDir?: string): boolean {
+  const store = loadTasks(dataDir);
+  const index = store.tasks.findIndex((task) => task.taskId === taskId);
+  if (index === -1) return false;
+  store.tasks.splice(index, 1);
+  saveTasks(store.tasks, dataDir);
+  return true;
+}

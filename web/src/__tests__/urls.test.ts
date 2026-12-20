@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
+  competencePath,
+  materialsSearchPath,
   packMarkdownPath,
   packPath,
   planPath,
@@ -31,6 +33,15 @@ describe('api urls', () => {
     expect(packMarkdownPath('AB#1001', 8375)).toBe(
       `${expectedTask}/competences/8375/pack?format=markdown`,
     );
+  });
+
+  it('строит путь карточки компетенции и отклоняет некорректный id', () => {
+    expect(competencePath(8375)).toBe('/api/competences/8375');
+    expect(materialsSearchPath(8375)).toBe('/api/competences/8375/materials/search');
+    expect(() => materialsSearchPath(0)).toThrow();
+    expect(() => competencePath(0)).toThrow();
+    expect(() => competencePath(-5)).toThrow();
+    expect(() => competencePath(1.5)).toThrow();
   });
 
   it('отклоняет некорректный id компетенции', () => {

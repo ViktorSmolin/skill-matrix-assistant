@@ -24,6 +24,7 @@ COPY --from=build --chown=app:app /app/package.json /app/package-lock.json ./
 COPY --from=build --chown=app:app /app/node_modules ./node_modules
 COPY --from=build --chown=app:app /app/dist ./dist
 COPY --chown=app:app matrix.seed.json criteria.seed.json resources.seed.json ./
+COPY --chown=app:app skills ./skills
 
 USER app
 EXPOSE 3000

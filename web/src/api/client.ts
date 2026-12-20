@@ -1,12 +1,19 @@
 import type {
+  CompetenceDetail,
+  DeleteTaskResult,
   EvidencePack,
   EvidencePlan,
   ImportSummary,
   MatchSuggestion,
+  MaterialSearchResult,
+  MatrixImportResult,
   ProgressSnapshot,
+  SkillMatrixSyncResult,
   TaskCard,
 } from './types';
 import {
+  competencePath,
+  materialsSearchPath,
   packMarkdownPath,
   packPath,
   planPath,
@@ -79,10 +86,14 @@ function mapRequestError(error: unknown, timedOut: boolean): never {
 }
 
 interface RequestOptions {
-  method?: 'GET' | 'POST';
+  method?: 'GET' | 'POST' | 'DELETE';
   body?: unknown;
+  rawBody?: BodyInit;
+  contentType?: string;
+  headers?: Record<string, string>;
   signal?: AbortSignal;
   parse?: 'json' | 'text';
+  timeoutMs?: number;
 }
 
 async function request<T>(path: string, options: RequestOptions = {}): Promise<T> {
@@ -91,7 +102,7 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
   const timer = setTimeout(() => {
     timedOut = true;
     controller.abort();
-  }, REQUEST_TIMEOUT_MS);
+  }, options.timeoutMs ?? REQUEST_TIMEOUT_MS);
 
   const onAbort = (): void => controller.abort();
   if (options.signal) {
@@ -101,9 +112,12 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
 
   try {
     const baseUrl = resolveApiBaseUrl(import.meta.env.VITE_API_BASE_URL);
-    const headers: Record<string, string> = {};
-    let body: string | undefined;
-    if (options.body !== undefined) {
+    const headers: Record<string, string> = { ...options.headers };
+    let body: BodyInit | undefined;
+    if (options.rawBody !== undefined) {
+      if (options.contentType) headers['content-type'] = options.contentType;
+      body = options.rawBody;
+    } else if (options.body !== undefined) {
       headers['content-type'] = 'application/json';
       body = JSON.stringify(options.body);
     }
@@ -154,6 +168,26 @@ export function getProgress(signal?: AbortSignal): Promise<ProgressSnapshot> {
   return request<ProgressSnapshot>('/api/progress', { signal });
 }
 
+/** Загружает агрегированную карточку компетенции. */
+export function getCompetenceDetail(
+  competenceId: number,
+  signal?: AbortSignal,
+): Promise<CompetenceDetail> {
+  return request<CompetenceDetail>(competencePath(competenceId), { signal });
+}
+
+/** Ищет учебные материалы компетенции через DeepSeek Harness. */
+export function searchCompetenceMaterials(
+  competenceId: number,
+  signal?: AbortSignal,
+): Promise<MaterialSearchResult> {
+  return request<MaterialSearchResult>(materialsSearchPath(competenceId), {
+    method: 'POST',
+    signal,
+    timeoutMs: 180_000,
+  });
+}
+
 /** Загружает список рабочих задач. */
 export function getTasks(signal?: AbortSignal): Promise<{ items: TaskCard[] }> {
   return request<{ items: TaskCard[] }>('/api/tasks', { signal });
@@ -162,6 +196,11 @@ export function getTasks(signal?: AbortSignal): Promise<{ items: TaskCard[] }> {
 /** Загружает карточку рабочей задачи; taskId кодируется в URL. */
 export function getTask(taskId: string, signal?: AbortSignal): Promise<TaskCard> {
   return request<TaskCard>(taskPath(taskId), { signal });
+}
+
+/** Удаляет рабочую задачу по id; taskId кодируется в URL. */
+export function deleteTask(taskId: string, signal?: AbortSignal): Promise<DeleteTaskResult> {
+  return request<DeleteTaskResult>(taskPath(taskId), { method: 'DELETE', signal });
 }
 
 /** Импортирует задачи из JSON-массива или объекта с полем tasks. */
@@ -203,4 +242,29 @@ export function getEvidencePackMarkdown(
   signal?: AbortSignal,
 ): Promise<string> {
   return request<string>(packMarkdownPath(taskId, competenceId), { signal, parse: 'text' });
+}
+
+/** Загружает Excel-файл матрицы компетенций на сервер. */
+export function importMatrix(file: File, signal?: AbortSignal): Promise<MatrixImportResult> {
+  return request<MatrixImportResult>(
+    `/api/skill-matrix/matrix/import?fileName=${encodeURIComponent(file.name)}`,
+    {
+      method: 'POST',
+      rawBody: file,
+      contentType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+      signal,
+    },
+  );
+}
+
+/** Синхронизирует профиль и официальный план с матрицей компетенций по токену Keycloak. */
+export function syncSkillMatrix(
+  token: string,
+  signal?: AbortSignal,
+): Promise<SkillMatrixSyncResult> {
+  return request<SkillMatrixSyncResult>('/api/skill-matrix/sync', {
+    method: 'POST',
+    headers: { authorization: `Bearer ${token}` },
+    signal,
+  });
 }

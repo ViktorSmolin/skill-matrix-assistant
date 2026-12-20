@@ -1,26 +1,63 @@
-import { getTask, getTaskMatches, type Artifact } from '../api';
+import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import DeleteIcon from '@mui/icons-material/Delete';
+import OpenInNewIcon from '@mui/icons-material/OpenInNew';
+import {
+  Alert,
+  Box,
+  Breadcrumbs,
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  Link,
+  List,
+  ListItem,
+  ListItemText,
+  Paper,
+  Stack,
+  Typography,
+} from '@mui/material';
+import { useState } from 'react';
+import { deleteTask, getTask, getTaskMatches, type Artifact } from '../api';
 import { EmptyState, ErrorState, LoadingState } from '../components/AsyncState';
+import { ConfirmDialog } from '../components/ConfirmDialog';
 import { VerdictBadge } from '../components/StatusBadge';
 import { useAsyncResource } from '../hooks/useAsyncResource';
-import { evidenceHash, taskHash } from '../routing';
+import { evidenceHash } from '../routing';
 import { formatConfidence, formatDate, safeHttpUrl } from '../utils/format';
 
 function ArtifactItem({ artifact }: { artifact: Artifact }) {
   const safeUrl = safeHttpUrl(artifact.url);
-  const title = artifact.label || artifact.type;
   return (
-    <li>
-      <strong>{title}</strong> <span className="muted">({artifact.type})</span>
-      {artifact.summary && <p className="muted">{artifact.summary}</p>}
+    <Paper variant="outlined" sx={{ p: 1.5 }}>
+      <Typography sx={{ fontWeight: 600 }}>
+        {artifact.label || artifact.type}{' '}
+        <Typography component="span" variant="body2" color="text.secondary">
+          ({artifact.type})
+        </Typography>
+      </Typography>
+      {artifact.summary && (
+        <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
+          {artifact.summary}
+        </Typography>
+      )}
       {artifact.url &&
         (safeUrl ? (
-          <a href={safeUrl} target="_blank" rel="noopener noreferrer">
-            {artifact.url}
-          </a>
+          <Link
+            href={safeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            variant="body2"
+            sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5, mt: 0.5, overflowWrap: 'anywhere' }}
+          >
+            {artifact.url} <OpenInNewIcon fontSize="inherit" />
+          </Link>
         ) : (
-          <span className="muted">{artifact.url} (ссылка недоступна)</span>
+          <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
+            {artifact.url} (ссылка недоступна)
+          </Typography>
         ))}
-    </li>
+    </Paper>
   );
 }
 
@@ -33,14 +70,17 @@ export function TaskDetailPage({ taskId }: { taskId: string }) {
     ]);
     return { task, matches };
   }, [taskId]);
+  const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
 
   if (resource.status === 'loading') return <LoadingState label="Загружаем задачу и матчи…" />;
   if (resource.status === 'error') {
     return (
       <ErrorState message={resource.error.message} onRetry={resource.reload}>
-        <a className="btn secondary" href="#/tasks">
-          ← К задачам
-        </a>
+        <Button color="inherit" size="small" variant="outlined" startIcon={<ArrowBackIcon />} href="#/tasks">
+          К задачам
+        </Button>
       </ErrorState>
     );
   }
@@ -48,174 +88,270 @@ export function TaskDetailPage({ taskId }: { taskId: string }) {
   const { task, matches } = resource.data;
   const safeTaskUrl = safeHttpUrl(task.url);
 
+  async function handleDelete(): Promise<void> {
+    if (deleting) return;
+    setDeleteError(null);
+    setDeleting(true);
+    try {
+      await deleteTask(task.taskId);
+      setConfirmDeleteOpen(false);
+      window.location.hash = '#/tasks';
+    } catch (error) {
+      setConfirmDeleteOpen(false);
+      setDeleteError(
+        error instanceof Error ? error.message : 'Не удалось удалить задачу. Попробуйте ещё раз.',
+      );
+      setDeleting(false);
+    }
+  }
+
   return (
-    <div className="page">
-      <nav className="breadcrumb" aria-label="Хлебные крошки">
-        <a href="#/tasks">Задачи</a>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page">{task.taskId}</span>
-      </nav>
+    <Stack spacing={3}>
+      <Breadcrumbs aria-label="Хлебные крошки">
+        <Link href="#/tasks" color="inherit" underline="hover">
+          Задачи
+        </Link>
+        <Typography color="text.primary">{task.taskId}</Typography>
+      </Breadcrumbs>
 
-      <header className="page-header">
-        <div>
-          <p className="eyebrow">{task.taskId}</p>
-          <h1>{task.title}</h1>
-          <p className="muted">
+      <Stack
+        direction={{ xs: 'column', sm: 'row' }}
+        spacing={2}
+        sx={{ justifyContent: 'space-between', alignItems: { xs: 'stretch', sm: 'flex-start' } }}
+      >
+        <Box>
+          <Typography variant="caption" color="text.secondary" sx={{ letterSpacing: 1 }}>
+            {task.taskId}
+          </Typography>
+          <Typography variant="h1">{task.title}</Typography>
+          <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
             {task.project} · source: {task.source} · обновлена {formatDate(task.updatedAt)}
-          </p>
-        </div>
-        <a className="btn secondary" href="#/tasks">
-          ← К задачам
-        </a>
-      </header>
+          </Typography>
+        </Box>
+        <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
+          <Button variant="outlined" color="inherit" startIcon={<ArrowBackIcon />} href="#/tasks">
+            К задачам
+          </Button>
+          <Button
+            variant="outlined"
+            color="error"
+            startIcon={<DeleteIcon />}
+            onClick={() => setConfirmDeleteOpen(true)}
+            disabled={deleting}
+          >
+            Удалить задачу
+          </Button>
+        </Stack>
+      </Stack>
 
-      <div className="badge-row">
-        <span className="badge">{task.projectType}</span>
+      {deleteError && <Alert severity="error">{deleteError}</Alert>}
+
+      <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
+        <Chip size="small" label={task.projectType} />
         {task.qualityFlags.hasAC ? (
-          <span className="badge">Критерии приёмки ✓</span>
+          <Chip size="small" label="Критерии приёмки ✓" />
         ) : (
-          <span className="badge badge-warning">Критерии приёмки не указаны</span>
+          <Chip size="small" color="warning" variant="outlined" label="Критерии приёмки не указаны" />
         )}
         {task.qualityFlags.hasArtifacts ? (
-          <span className="badge">Артефакты ✓</span>
+          <Chip size="small" label="Артефакты ✓" />
         ) : (
-          <span className="badge badge-warning">Артефакты не указаны</span>
+          <Chip size="small" color="warning" variant="outlined" label="Артефакты не указаны" />
         )}
         {task.qualityFlags.secretsDetected && (
-          <span className="badge badge-warning">Секреты замаскированы</span>
+          <Chip size="small" color="warning" label="Секреты замаскированы" />
         )}
-      </div>
+      </Stack>
 
       {task.qualityFlags.secretsDetected && (
-        <div className="alert alert-warning" role="status">
-          В тексте задачи обнаружены и замаскированы секреты.
-        </div>
+        <Alert severity="warning">В тексте задачи обнаружены и замаскированы секреты.</Alert>
       )}
 
-      <section className="section" aria-labelledby="matches-heading">
-        <div className="section-header">
-          <h2 id="matches-heading">Подходящие компетенции</h2>
-          <span className="muted">Найдено: {matches.length}</span>
-        </div>
+      <ConfirmDialog
+        open={confirmDeleteOpen}
+        title="Удалить задачу?"
+        message={`Задача ${task.taskId} «${task.title}» будет удалена. Действие нельзя отменить.`}
+        busy={deleting}
+        onConfirm={() => void handleDelete()}
+        onCancel={() => {
+          if (!deleting) setConfirmDeleteOpen(false);
+        }}
+      />
 
-        {matches.length === 0 ? (
-          <EmptyState
-            title="Подходящих компетенций не найдено"
-            text="Проверьте описание задачи и артефакты. Можно вернуться к списку задач."
-            action={
-              <a className="btn secondary" href="#/tasks">
-                ← К задачам
-              </a>
-            }
-          />
-        ) : (
-          <div className="match-list">
-            {matches.map((match, index) => {
-              const isPrimary = index === 0;
-              return (
-                <article key={match.competenceId} className="card match-card">
-                  <header className="card-header">
-                    <div>
-                      <h3>
-                        {match.competenceId} · {match.competenceName}
-                      </h3>
-                      <p className="muted">
-                        Уверенность: {formatConfidence(match.confidence)} · матрица:{' '}
-                        {match.matrixVersion}
-                      </p>
-                    </div>
-                    <VerdictBadge verdict={match.verdict} />
-                  </header>
+      <Box component="section" aria-labelledby="matches-heading">
+        <Stack spacing={1.5}>
+          <Stack direction="row" spacing={2} sx={{ justifyContent: 'space-between', alignItems: 'baseline' }}>
+            <Typography id="matches-heading" variant="h2">
+              Подходящие компетенции
+            </Typography>
+            <Typography variant="body2" color="text.secondary">
+              Найдено: {matches.length}
+            </Typography>
+          </Stack>
 
-                  <div className="two-columns">
-                    <div>
-                      <h4>Уже есть</h4>
-                      {match.matchedCriteria.length > 0 ? (
-                        <ul className="compact-list">
-                          {match.matchedCriteria.map((item) => (
-                            <li key={item}>{item}</li>
-                          ))}
-                        </ul>
-                      ) : (
-                        <p className="muted">Подтверждённых критериев пока нет.</p>
+          {matches.length === 0 ? (
+            <EmptyState
+              title="Подходящих компетенций не найдено"
+              text="Проверьте описание задачи и артефакты. Можно вернуться к списку задач."
+              action={
+                <Button variant="outlined" startIcon={<ArrowBackIcon />} href="#/tasks">
+                  К задачам
+                </Button>
+              }
+            />
+          ) : (
+            <Stack spacing={1.5}>
+              {matches.map((match, index) => {
+                const isPrimary = index === 0;
+                return (
+                  <Card
+                    key={match.competenceId}
+                    variant="outlined"
+                    sx={isPrimary ? { borderColor: 'primary.main', boxShadow: 2 } : undefined}
+                  >
+                    <CardContent sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+                      <Stack
+                        direction={{ xs: 'column', sm: 'row' }}
+                        spacing={1}
+                        sx={{ justifyContent: 'space-between', alignItems: { xs: 'flex-start', sm: 'flex-start' } }}
+                      >
+                        <Box>
+                          <Typography variant="h3">
+                            {match.competenceId} · {match.competenceName}
+                          </Typography>
+                          <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
+                            Уверенность: {formatConfidence(match.confidence)} · матрица:{' '}
+                            {match.matrixVersion}
+                          </Typography>
+                        </Box>
+                        <VerdictBadge verdict={match.verdict} />
+                      </Stack>
+
+                      <Box
+                        sx={{
+                          display: 'grid',
+                          gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))' },
+                          gap: 2,
+                        }}
+                      >
+                        <Box>
+                          <Typography variant="subtitle2" color="text.secondary" sx={{ mb: 0.5 }}>
+                            Уже есть
+                          </Typography>
+                          {match.matchedCriteria.length > 0 ? (
+                            <List dense disablePadding>
+                              {match.matchedCriteria.map((item) => (
+                                <ListItem key={item} disableGutters sx={{ py: 0.15 }}>
+                                  <ListItemText primary={item} />
+                                </ListItem>
+                              ))}
+                            </List>
+                          ) : (
+                            <Typography variant="body2" color="text.secondary">
+                              Подтверждённых критериев пока нет.
+                            </Typography>
+                          )}
+                        </Box>
+                        <Box>
+                          <Typography variant="subtitle2" color="text.secondary" sx={{ mb: 0.5 }}>
+                            Не хватает
+                          </Typography>
+                          {match.missingEvidence.length > 0 ? (
+                            <List dense disablePadding>
+                              {match.missingEvidence.map((item) => (
+                                <ListItem key={item} disableGutters sx={{ py: 0.15 }}>
+                                  <ListItemText primary={item} />
+                                </ListItem>
+                              ))}
+                            </List>
+                          ) : (
+                            <Typography variant="body2" color="text.secondary">
+                              Пробелов не найдено.
+                            </Typography>
+                          )}
+                        </Box>
+                      </Box>
+
+                      {match.evidenceQuotes.length > 0 && (
+                        <Box sx={{ borderLeft: 3, borderColor: 'divider', pl: 1.5 }}>
+                          <Typography variant="subtitle2" color="text.secondary" sx={{ mb: 0.5 }}>
+                            Цитаты из задачи
+                          </Typography>
+                          <List dense disablePadding>
+                            {match.evidenceQuotes.map((quote) => (
+                              <ListItem key={quote} disableGutters sx={{ py: 0.15 }}>
+                                <ListItemText primary={quote} />
+                              </ListItem>
+                            ))}
+                          </List>
+                        </Box>
                       )}
-                    </div>
-                    <div>
-                      <h4>Не хватает</h4>
-                      {match.missingEvidence.length > 0 ? (
-                        <ul className="compact-list">
-                          {match.missingEvidence.map((item) => (
-                            <li key={item}>{item}</li>
-                          ))}
-                        </ul>
-                      ) : (
-                        <p className="muted">Пробелов не найдено.</p>
-                      )}
-                    </div>
-                  </div>
 
-                  {match.evidenceQuotes.length > 0 && (
-                    <div className="quotes">
-                      <h4>Цитаты из задачи</h4>
-                      <ul className="compact-list">
-                        {match.evidenceQuotes.map((quote) => (
-                          <li key={quote}>{quote}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
+                      <Box sx={{ pt: 1.5, borderTop: 1, borderColor: 'divider' }}>
+                        <Button
+                          variant={isPrimary ? 'contained' : 'outlined'}
+                          href={evidenceHash(task.taskId, match.competenceId)}
+                        >
+                          {isPrimary ? 'Открыть пакет доказательств' : 'Открыть пакет'}
+                        </Button>
+                      </Box>
+                    </CardContent>
+                  </Card>
+                );
+              })}
+            </Stack>
+          )}
+        </Stack>
+      </Box>
 
-                  <footer className="card-footer">
-                    <a
-                      className={isPrimary ? 'btn primary' : 'btn secondary'}
-                      href={evidenceHash(task.taskId, match.competenceId)}
-                    >
-                      {isPrimary ? 'Открыть пакет доказательств' : 'Открыть пакет'}
-                    </a>
-                  </footer>
-                </article>
-              );
-            })}
-          </div>
-        )}
-      </section>
-
-      <div className="two-columns">
-        <section className="section">
-          <h2>Описание задачи</h2>
-          <p className="pre-wrap">{task.description || 'Описание не заполнено.'}</p>
-          {safeTaskUrl && (
-            <p>
-              <a href={safeTaskUrl} target="_blank" rel="noopener noreferrer">
+      <Box
+        sx={{
+          display: 'grid',
+          gridTemplateColumns: { xs: '1fr', md: 'repeat(2, minmax(0, 1fr))' },
+          gap: 2,
+        }}
+      >
+        <Paper variant="outlined" sx={{ p: 2.5 }}>
+          <Stack spacing={1.5}>
+            <Typography variant="h2">Описание задачи</Typography>
+            <Typography sx={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>
+              {task.description || 'Описание не заполнено.'}
+            </Typography>
+            {safeTaskUrl && (
+              <Link href={safeTaskUrl} target="_blank" rel="noopener noreferrer">
                 Ссылка на задачу
-              </a>
-            </p>
-          )}
-          <h3>Критерии приёмки</h3>
-          {task.acceptanceCriteria.length > 0 ? (
-            <ul className="compact-list">
-              {task.acceptanceCriteria.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          ) : (
-            <p className="muted">Критерии приёмки не указаны.</p>
-          )}
-        </section>
+              </Link>
+            )}
+            <Typography variant="h3">Критерии приёмки</Typography>
+            {task.acceptanceCriteria.length > 0 ? (
+              <List dense disablePadding>
+                {task.acceptanceCriteria.map((item) => (
+                  <ListItem key={item} disableGutters sx={{ py: 0.15 }}>
+                    <ListItemText primary={item} />
+                  </ListItem>
+                ))}
+              </List>
+            ) : (
+              <Typography color="text.secondary">Критерии приёмки не указаны.</Typography>
+            )}
+          </Stack>
+        </Paper>
 
-        <section className="section">
-          <h2>Артефакты</h2>
-          {task.artifacts.length > 0 ? (
-            <ul className="artifact-list">
-              {task.artifacts.map((artifact, index) => (
-                <ArtifactItem key={`${artifact.type}-${artifact.label ?? index}`} artifact={artifact} />
-              ))}
-            </ul>
-          ) : (
-            <p className="muted">Артефакты не указаны.</p>
-          )}
-        </section>
-      </div>
-    </div>
+        <Paper variant="outlined" sx={{ p: 2.5 }}>
+          <Stack spacing={1.5}>
+            <Typography variant="h2">Артефакты</Typography>
+            {task.artifacts.length > 0 ? (
+              <Stack spacing={1}>
+                {task.artifacts.map((artifact, index) => (
+                  <ArtifactItem key={`${artifact.type}-${artifact.label ?? index}`} artifact={artifact} />
+                ))}
+              </Stack>
+            ) : (
+              <Typography color="text.secondary">Артефакты не указаны.</Typography>
+            )}
+          </Stack>
+        </Paper>
+      </Box>
+    </Stack>
   );
 }

@@ -1,5 +1,5 @@
 import type { FastifyInstance } from 'fastify';
-import { importTasks, loadTasks, type TaskCard } from '../../core/tasks/index.js';
+import { deleteTask, importTasks, loadTasks, type TaskCard } from '../../core/tasks/index.js';
 import type { ServerConfig } from '../config.js';
 import { HttpError } from '../errors.js';
 
@@ -17,7 +17,7 @@ function isImportPayload(input: unknown): boolean {
   );
 }
 
-/** Регистрирует маршруты списка, детали и импорта рабочих задач. */
+/** Регистрирует маршруты списка, детали, импорта и удаления рабочих задач. */
 export function registerTaskRoutes(app: FastifyInstance, config: ServerConfig): void {
   app.get('/api/tasks', async () => {
     const { tasks } = loadTasks(config.dataDir);
@@ -39,5 +39,14 @@ export function registerTaskRoutes(app: FastifyInstance, config: ServerConfig): 
     const task = findWorkTask(tasks, taskId);
     if (!task) throw new HttpError(404, 'NOT_FOUND', `Рабочая задача ${taskId} не найдена`);
     return task;
+  });
+
+  app.delete('/api/tasks/:taskId', async (request) => {
+    const { taskId } = request.params as { taskId: string };
+    const { tasks } = loadTasks(config.dataDir);
+    const task = findWorkTask(tasks, taskId);
+    if (!task) throw new HttpError(404, 'NOT_FOUND', `Рабочая задача ${taskId} не найдена`);
+    deleteTask(taskId, config.dataDir);
+    return { taskId, deleted: true };
   });
 }

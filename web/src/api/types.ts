@@ -27,6 +27,30 @@ export interface NextAction {
   name: string;
 }
 
+/** Официальный снимок уровней и пробелов из матрицы компетенций. */
+export interface OfficialPlanSnapshot {
+  fetchedAt: string;
+  currentLevel: string | null;
+  plannedLevel: string;
+  currentScoresMain: number;
+  currentScoresAdditional: number;
+  currentScoresLeadership: number;
+  remainsMain: number;
+  remainsAdditional: number;
+  missingCompetences: number;
+  missingClusters: string[];
+}
+
+/** Компетенция из профиля сотрудника с названием из матрицы. */
+export interface ProfileCompetenceView {
+  competenceId: number;
+  name: string;
+  category: string;
+  cluster: string;
+  knowledge?: string;
+  date?: string;
+}
+
 /** Снимок прогресса, который отдаёт API. */
 export interface ProgressSnapshot {
   approvedLevel: string | null;
@@ -42,6 +66,95 @@ export interface ProgressSnapshot {
   };
   nextActions: NextAction[];
   alerts: string[];
+  official: OfficialPlanSnapshot | null;
+  studying: ProfileCompetenceView[];
+  confirmed: ProfileCompetenceView[];
+}
+
+/** Свежий материал из плана изучения. */
+export interface StudyPlanResource {
+  title: string;
+  url: string;
+  sourceType: string;
+  expiresAt: string;
+  fresh: boolean;
+}
+
+/** План изучения компетенции из Learning Coach. */
+export interface StudyPlan {
+  competenceId: number;
+  competenceName: string;
+  reason: 'knowledge_gap';
+  concepts: string[];
+  resources: StudyPlanResource[];
+  practice: { action: string; expectedArtifact: string };
+  selfCheck: string[];
+  status: 'planned';
+}
+
+/** Требования к защите из карточки критериев. */
+export interface CompetenceRequirements {
+  threshold: string;
+  evidencePackage: string[];
+  taskChecklist: string[];
+}
+
+/** Агрегированная карточка компетенции для экрана #/competences/:id. */
+export interface CompetenceDetail {
+  id: number;
+  name: string;
+  category: string;
+  cluster: string;
+  description: string | null;
+  controlEvaluationTools: string | null;
+  usefulResources: string | null;
+  indicator: string | null;
+  requirements: CompetenceRequirements | null;
+  approver: string | null;
+  studyPlan: StudyPlan | null;
+}
+
+/** Материал, найденный DeepSeek Harness. */
+export interface CompetenceMaterial {
+  title: string;
+  url: string;
+  source: string;
+  snippet: string;
+  reason: string;
+}
+
+/** Ответ поиска учебных материалов через DeepSeek Harness. */
+export interface MaterialSearchResult {
+  materials: CompetenceMaterial[];
+  sessionId: string | null;
+}
+
+/** Итог импорта Excel-матрицы компетенций. */
+export interface MatrixImportResult {
+  fileName: string;
+  sheetName: string;
+  version: string;
+  importedAt: string;
+  counts: {
+    total: number;
+    actual: number;
+    byCategory: Record<string, number>;
+    clusters: number;
+  };
+  warnings: string[];
+}
+
+/** Итог синхронизации с матрицей компетенций. */
+export interface SkillMatrixSyncResult {
+  syncedAt: string;
+  personId: number;
+  specId: number;
+  approvedLevel: string | null;
+  previousTargetLevel: string;
+  targetLevel: string;
+  confirmedCount: number;
+  studyingCount: number;
+  official: OfficialPlanSnapshot;
 }
 
 /** Артефакт задачи (PR, CI, отчёт, ссылка). */
@@ -143,6 +256,12 @@ export interface EvidencePack {
   };
   questionsForApprover: string[];
   history: string[];
+}
+
+/** Результат удаления задачи. */
+export interface DeleteTaskResult {
+  taskId: string;
+  deleted: boolean;
 }
 
 /** Итог импорта задач из JSON. */

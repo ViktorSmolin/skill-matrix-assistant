@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { FastifyInstance } from 'fastify';
 import { afterEach, describe, expect, it } from 'vitest';
+import { DeepSeekHarnessError, type DeepSeekHarnessService } from '../src/core/deepseekHarness/index.js';
 import { createApp, type ServerConfig } from '../src/server/index.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -36,6 +37,7 @@ function makeConfig(dataDir: string, overrides: Partial<ServerConfig> = {}): Ser
     matrixPath: baseMatrixPath,
     criteriaPath: baseCriteriaPath,
     resourcesPath: baseResourcesPath,
+    skillMatrixApiUrl: 'http://127.0.0.1:1/api',
     now: '2026-12-19T00:00:00.000Z',
     ...overrides,
   };
@@ -175,6 +177,154 @@ describe('server progress and criteria', () => {
   });
 });
 
+describe('server competence detail', () => {
+  it('отдаёт агрегированную карточку компетенции, 404 и 400 для id', async () => {
+    const dir = makeTempDir();
+    copyFixtures(dir);
+    const app = makeApp(makeConfig(dir));
+
+    const detail = await app.inject({ method: 'GET', url: '/api/competences/8375' });
+    expect(detail.statusCode).toBe(200);
+    expect(detail.json()).toMatchObject({
+      id: 8375,
+      name: 'Spec-driven development: исполнение спецификации',
+      usefulResources: null,
+      approver: 'ТОКАРЕНКО ПАВЕЛ ВЛАДИМИРОВИЧ',
+      requirements: {
+        threshold: expect.stringContaining('100%'),
+        evidencePackage: expect.any(Array),
+        taskChecklist: expect.any(Array),
+      },
+      studyPlan: {
+        competenceId: 8375,
+        resources: [],
+        selfCheck: expect.any(Array),
+      },
+    });
+    expect((detail.json() as { studyPlan: { resources: unknown[] } }).studyPlan.resources).toEqual([]);
+    expect((detail.json() as { requirements: unknown }).requirements).not.toHaveProperty('questionsForApprover');
+
+    const missing = await app.inject({ method: 'GET', url: '/api/competences/999999' });
+    expect(missing.statusCode).toBe(404);
+    expect(errorCode(missing.body)).toBe('NOT_FOUND');
+
+    const badId = await app.inject({ method: 'GET', url: '/api/competences/abc' });
+    expect(badId.statusCode).toBe(400);
+    expect(errorCode(badId.body)).toBe('BAD_REQUEST');
+
+    const study = await app.inject({ method: 'GET', url: '/api/competences/8375/study' });
+    expect(study.statusCode).toBe(200);
+
+    const appWithoutResources = makeApp(
+      makeConfig(dir, { resourcesPath: path.join(dir, 'missing-resources.json') }),
+    );
+    const matrixOnly = await appWithoutResources.inject({ method: 'GET', url: '/api/competences/538' });
+    expect(matrixOnly.statusCode).toBe(200);
+    expect(matrixOnly.json()).toMatchObject({
+      id: 538,
+      requirements: null,
+      approver: null,
+      studyPlan: null,
+    });
+
+    const appExpired = makeApp(makeConfig(dir, { now: '2030-01-01T00:00:00.000Z' }));
+    const expired = await appExpired.inject({ method: 'GET', url: '/api/competences/8375' });
+    expect(expired.statusCode).toBe(200);
+    expect((expired.json() as { studyPlan: { resources: unknown[] } }).studyPlan.resources).toEqual([]);
+  });
+});
+
+describe('server competence materials search', () => {
+  it('передаёт контекст компетенции в сервис и возвращает материалы или 503', async () => {
+    const dir = makeTempDir();
+    copyFixtures(dir);
+    const seen: Array<{ competenceId: number; name: string; hasRequirements: boolean }> = [];
+    const fakeService: DeepSeekHarnessService = {
+      async searchMaterials(input) {
+        seen.push({
+          competenceId: input.competenceId,
+          name: input.name,
+          hasRequirements: input.requirements !== null,
+        });
+        return {
+          sessionId: 'session-1',
+          materials: [
+            {
+              title: 'React Learn',
+              url: 'https://react.dev/learn',
+              source: 'react.dev',
+              snippet: 'Учебник',
+              reason: 'Официальный материал',
+            },
+          ],
+        };
+      },
+    };
+    const app = createApp(makeConfig(dir), { logger: false, materialSearchService: fakeService });
+    apps.push(app);
+
+    const response = await app.inject({
+      method: 'POST',
+      url: '/api/competences/8375/materials/search',
+    });
+    expect(response.statusCode).toBe(200);
+    expect(response.json()).toEqual({
+      sessionId: 'session-1',
+      materials: [
+        {
+          title: 'React Learn',
+          url: 'https://react.dev/learn',
+          source: 'react.dev',
+          snippet: 'Учебник',
+          reason: 'Официальный материал',
+        },
+      ],
+    });
+    expect(seen).toEqual([{ competenceId: 8375, name: expect.stringContaining('Spec-driven'), hasRequirements: true }]);
+
+    const fallback = await app.inject({
+      method: 'POST',
+      url: '/api/competences/538/materials/search',
+    });
+    expect(fallback.statusCode).toBe(200);
+    expect(seen[1]).toEqual({ competenceId: 538, name: expect.any(String), hasRequirements: false });
+
+    const missing = await app.inject({
+      method: 'POST',
+      url: '/api/competences/999999/materials/search',
+    });
+    expect(missing.statusCode).toBe(404);
+    expect(errorCode(missing.body)).toBe('NOT_FOUND');
+
+    const badId = await app.inject({
+      method: 'POST',
+      url: '/api/competences/abc/materials/search',
+    });
+    expect(badId.statusCode).toBe(400);
+    expect(errorCode(badId.body)).toBe('BAD_REQUEST');
+
+    const failingApp = createApp(makeConfig(dir), {
+      logger: false,
+      materialSearchService: {
+        async searchMaterials() {
+          throw new DeepSeekHarnessError(
+            'DeepSeek Harness недоступна: нет DEEPSEEK_API_KEY.',
+            'HARNESS_UNAVAILABLE',
+            503,
+          );
+        },
+      },
+    });
+    apps.push(failingApp);
+    const failed = await failingApp.inject({
+      method: 'POST',
+      url: '/api/competences/8375/materials/search',
+    });
+    expect(failed.statusCode).toBe(503);
+    expect(errorCode(failed.body)).toBe('HARNESS_UNAVAILABLE');
+  });
+});
+
 describe('server tasks', () => {
   it('импортирует и отдаёт только рабочие задачи, маскирует секреты', async () => {
     const dir = makeTempDir();
@@ -298,6 +448,34 @@ describe('server tasks', () => {
     for (const secret of ['projsecret', 'srcsecret', 'petsecret', 'petsrc']) {
       expect(store).not.toContain(secret);
     }
+  });
+
+  it('удаляет рабочую задачу и не трогает pet/неизвестные', async () => {
+    const dir = makeTempDir();
+    copyFixtures(dir, ['tasks.seed.json']);
+    const app = makeApp(makeConfig(dir));
+
+    const deleted = await app.inject({ method: 'DELETE', url: '/api/tasks/AB%231001' });
+    expect(deleted.statusCode).toBe(200);
+    expect(deleted.json()).toEqual({ taskId: 'AB#1001', deleted: true });
+
+    const list = await app.inject({ method: 'GET', url: '/api/tasks' });
+    expect(list.statusCode).toBe(200);
+    const ids = (list.json() as { items: Array<{ taskId: string }> }).items.map((item) => item.taskId);
+    expect(ids).not.toContain('AB#1001');
+    expect(ids).toContain('AB#1002');
+
+    const stored = JSON.parse(
+      fs.readFileSync(path.join(dir, 'tasks.seed.json'), 'utf8'),
+    ) as { tasks: Array<{ taskId: string }> };
+    expect(stored.tasks.map((task) => task.taskId)).not.toContain('AB#1001');
+
+    const again = await app.inject({ method: 'DELETE', url: '/api/tasks/AB%231001' });
+    expect(again.statusCode).toBe(404);
+    expect(errorCode(again.body)).toBe('NOT_FOUND');
+
+    const pet = await app.inject({ method: 'DELETE', url: '/api/tasks/PET%231' });
+    expect(pet.statusCode).toBe(404);
   });
 
   it('нормализует ошибки запроса: 400, 413, 404', async () => {

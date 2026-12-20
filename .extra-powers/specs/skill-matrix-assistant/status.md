@@ -15,6 +15,7 @@
 | `05-learning-coach` | готово | [spec.md](phases/05-learning-coach/spec.md) |
 | `06-server-docker` | готово | [spec.md](phases/06-server-docker/spec.md) |
 | `07-web-ui` | на тестировании | [spec.md](phases/07-web-ui/spec.md) |
+| `08-competence-detail` | на тестировании | [spec.md](phases/08-competence-detail/spec.md) |
 
 ### Кратко
 
@@ -22,7 +23,7 @@
 
 ### Следующий шаг
 
-/expo-run-tests @.extra-powers/specs/skill-matrix-assistant/phases/07-web-ui/
+/expo-run-tests @.extra-powers/specs/skill-matrix-assistant/phases/07-web-ui/ — параллельно `08-competence-detail` (на тестировании), не блокирует
 
 ### Сделано
 
@@ -30,12 +31,14 @@
 - Исходные документы импортированы в `_raw/`.
 - Открытые вопросы зафиксированы в `questions.md` (не блокируют роадмап).
 - Roadmap утверждён proxy (не человеком), 2026-12-17 — Роадмап задаёт результат по фазам без задач/техники и покрывает все пункты «Результат целиком» из `context.md`; в `questions.md` все 5 вопросов `Блокер? = нет`, объёмы всех фаз `M`.
+- Roadmap утверждён человеком, 2026-12-20 — добавлена фаза `08-competence-detail` (карточка компетенции) с объёмом `M`; открытые вопросы 6–7 не блокируют.
 
 ### Осталось
 
 - Утвердить роадмап.
 - Спланировать и реализовать фазу `01-profile-progress`.
 - Последующие фазы — по роадмапу.
+- Спланировать и реализовать фазу `08-competence-detail` (карточка компетенции).
 
 ### Расхождения
 

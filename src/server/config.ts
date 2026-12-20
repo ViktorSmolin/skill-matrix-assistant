@@ -4,6 +4,7 @@ import { resolveCriteriaPath } from '../core/criteria/index.js';
 import { resolveResourcesPath } from '../core/learning/index.js';
 import { resolveMatrixPath } from '../core/matrix/index.js';
 import { resolveDataDir } from '../core/profile/index.js';
+import { DEFAULT_SKILL_MATRIX_API_URL } from '../core/skillMatrix/index.js';
 
 const PROJECT_ROOT = path.resolve(fileURLToPath(new URL('../../', import.meta.url)));
 const DEFAULT_HOST = '0.0.0.0';
@@ -23,6 +24,7 @@ export interface ServerConfig {
   matrixPath: string;
   criteriaPath: string;
   resourcesPath: string;
+  skillMatrixApiUrl: string;
   now?: string;
 }
 
@@ -78,6 +80,7 @@ export function loadServerConfig(env: NodeJS.ProcessEnv = process.env): ServerCo
     resourcesPath: resolveResourcesPath(
       readEnv(env, 'APP_RESOURCES_PATH') ?? path.join(PROJECT_ROOT, 'resources.seed.json'),
     ),
+    skillMatrixApiUrl: readEnv(env, 'SKILL_MATRIX_API_URL') ?? DEFAULT_SKILL_MATRIX_API_URL,
     now,
   };
 }

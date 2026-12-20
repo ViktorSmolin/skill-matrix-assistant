@@ -11,6 +11,7 @@ export {
   importTasks,
   parseApiErrorPayload,
   resolveApiBaseUrl,
+  syncSkillMatrix,
 } from './client';
 export type { ApiErrorPayload } from './client';
 export type {
@@ -28,6 +29,8 @@ export type {
   MatchSuggestion,
   MatchVerdict,
   NextAction,
+  OfficialPlanSnapshot,
   ProgressSnapshot,
+  SkillMatrixSyncResult,
   TaskCard,
 } from './types';

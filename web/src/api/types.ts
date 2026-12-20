@@ -27,6 +27,20 @@ export interface NextAction {
   name: string;
 }
 
+/** Официальный снимок уровней и пробелов из матрицы компетенций. */
+export interface OfficialPlanSnapshot {
+  fetchedAt: string;
+  currentLevel: string | null;
+  plannedLevel: string;
+  currentScoresMain: number;
+  currentScoresAdditional: number;
+  currentScoresLeadership: number;
+  remainsMain: number;
+  remainsAdditional: number;
+  missingCompetences: number;
+  missingClusters: string[];
+}
+
 /** Снимок прогресса, который отдаёт API. */
 export interface ProgressSnapshot {
   approvedLevel: string | null;
@@ -42,6 +56,20 @@ export interface ProgressSnapshot {
   };
   nextActions: NextAction[];
   alerts: string[];
+  official: OfficialPlanSnapshot | null;
+}
+
+/** Итог синхронизации с матрицей компетенций. */
+export interface SkillMatrixSyncResult {
+  syncedAt: string;
+  personId: number;
+  specId: number;
+  approvedLevel: string | null;
+  previousTargetLevel: string;
+  targetLevel: string;
+  confirmedCount: number;
+  studyingCount: number;
+  official: OfficialPlanSnapshot;
 }
 
 /** Артефакт задачи (PR, CI, отчёт, ссылка). */

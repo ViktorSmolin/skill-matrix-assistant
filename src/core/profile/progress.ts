@@ -6,6 +6,7 @@ import {
   type LevelName,
   type MatrixCompetence,
   type MatrixSeed,
+  type OfficialPlanSnapshot,
   type ProfileSeed,
 } from '../shared/index.js';
 import {
@@ -58,6 +59,7 @@ export interface ProgressSnapshot {
   missing: MissingBreakdown;
   nextActions: NextAction[];
   alerts: string[];
+  official: OfficialPlanSnapshot | null;
 }
 
 export function calculateProgress(
@@ -221,5 +223,6 @@ export function calculateProgress(
     },
     nextActions,
     alerts,
+    official: profile.official ?? null,
   };
 }

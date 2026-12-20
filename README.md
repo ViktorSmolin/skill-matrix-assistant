@@ -73,6 +73,21 @@ npm run preview:web
 
 `dist/web` — статическая сборка; `preview` также проксирует `/api`. `VITE_API_BASE_URL` — только пустое значение или относительный путь (same-origin); cross-origin-запросы без reverse proxy не поддерживаются.
 
+### Синхронизация с матрицей компетенций
+
+На экране «Прогресс» есть вход через Keycloak и кнопка **«Обновить из матрицы»**. После входа приложение через сервер запрашивает у матрицы компетенций:
+
+- `person/get_competences?person_id=...` — подтверждённые и изучаемые компетенции (с фильтром по актуальному справочнику `competence/find_by_specialization?spec_id=...`);
+- `person/get_levels?person_id=...&matrix_kind=employee` — официальный плановый уровень, баллы, остаток и пробелы.
+
+Сервер обновляет локальные `profile.seed.json` и цель `goal.seed.json` (официальный плановый уровень матрицы), а также сохраняет официальный снимок уровней для отображения на экране прогресса. Bearer-токен передаётся только в памяти браузера и в заголовке запроса к локальному API; в файлы не сохраняется.
+
+Переменные окружения:
+
+- `VITE_KEYCLOAK_URL`, `VITE_KEYCLOAK_REALM`, `VITE_KEYCLOAK_CLIENT_ID` — параметры Keycloak (по умолчанию prod-клиент матрицы);
+- `VITE_KEYCLOAK_REDIRECT_URI` — необязательный redirect URI (по умолчанию текущий origin);
+- `SKILL_MATRIX_API_URL` — API матрицы (по умолчанию `https://skill-matrix.apps.ocpp.sib.evraz.com/api`).
+
 ## Сервер и Docker
 
 HTTP API на Fastify поверх той же логики:

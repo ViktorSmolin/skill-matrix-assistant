@@ -5,6 +5,7 @@ import type {
   ImportSummary,
   MatchSuggestion,
   ProgressSnapshot,
+  SkillMatrixSyncResult,
   TaskCard,
 } from './types';
 import {
@@ -82,6 +83,7 @@ function mapRequestError(error: unknown, timedOut: boolean): never {
 interface RequestOptions {
   method?: 'GET' | 'POST' | 'DELETE';
   body?: unknown;
+  headers?: Record<string, string>;
   signal?: AbortSignal;
   parse?: 'json' | 'text';
 }
@@ -102,7 +104,7 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
 
   try {
     const baseUrl = resolveApiBaseUrl(import.meta.env.VITE_API_BASE_URL);
-    const headers: Record<string, string> = {};
+    const headers: Record<string, string> = { ...options.headers };
     let body: string | undefined;
     if (options.body !== undefined) {
       headers['content-type'] = 'application/json';
@@ -209,4 +211,16 @@ export function getEvidencePackMarkdown(
   signal?: AbortSignal,
 ): Promise<string> {
   return request<string>(packMarkdownPath(taskId, competenceId), { signal, parse: 'text' });
+}
+
+/** Синхронизирует профиль и официальный план с матрицей компетенций по токену Keycloak. */
+export function syncSkillMatrix(
+  token: string,
+  signal?: AbortSignal,
+): Promise<SkillMatrixSyncResult> {
+  return request<SkillMatrixSyncResult>('/api/skill-matrix/sync', {
+    method: 'POST',
+    headers: { authorization: `Bearer ${token}` },
+    signal,
+  });
 }

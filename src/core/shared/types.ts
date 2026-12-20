@@ -57,6 +57,19 @@ export interface ProfileCompetenceRef {
   addedAt?: string;
 }
 
+export interface OfficialPlanSnapshot {
+  fetchedAt: string;
+  currentLevel: string | null;
+  plannedLevel: string;
+  currentScoresMain: number;
+  currentScoresAdditional: number;
+  currentScoresLeadership: number;
+  remainsMain: number;
+  remainsAdditional: number;
+  missingCompetences: number;
+  missingClusters: string[];
+}
+
 export interface ProfileSeed {
   schemaVersion?: string;
   person?: {
@@ -70,6 +83,7 @@ export interface ProfileSeed {
   studying: ProfileCompetenceRef[];
   matrixVersion?: string;
   updatedAt?: string;
+  official?: OfficialPlanSnapshot | null;
 }
 
 export interface GoalSeed {

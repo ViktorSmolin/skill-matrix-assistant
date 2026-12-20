@@ -1,11 +1,42 @@
-import { getProgress } from '../api';
+import { useState } from 'react';
+import { ApiError, getProgress, syncSkillMatrix } from '../api';
 import { EmptyState, ErrorState, LoadingState } from '../components/AsyncState';
 import { useAsyncResource } from '../hooks/useAsyncResource';
-import { formatPriority, progressPercent } from '../utils/format';
+import { useKeycloakAuth } from '../hooks/useKeycloakAuth';
+import { formatDate, formatPriority, progressPercent } from '../utils/format';
 
-/** Экран прогресса: уровни, категории, пробелы и очередь действий. */
+/** Экран прогресса: уровни, категории, пробелы, официальный план и синхронизация. */
 export function ProgressPage() {
   const resource = useAsyncResource((signal) => getProgress(signal), []);
+  const auth = useKeycloakAuth();
+  const [syncing, setSyncing] = useState(false);
+  const [syncNotice, setSyncNotice] = useState<string | null>(null);
+  const [syncError, setSyncError] = useState<string | null>(null);
+
+  async function handleSync(): Promise<void> {
+    if (syncing) return;
+    setSyncNotice(null);
+    setSyncError(null);
+    setSyncing(true);
+    try {
+      const token = await auth.getToken();
+      const result = await syncSkillMatrix(token);
+      setSyncNotice(
+        `Синхронизировано: изучение ${result.studyingCount}, подтверждено ${result.confirmedCount}, цель ${result.targetLevel}.`,
+      );
+      resource.reload();
+    } catch (error) {
+      if (error instanceof ApiError && error.status === 401) {
+        auth.login();
+        return;
+      }
+      setSyncError(
+        error instanceof Error ? error.message : 'Не удалось синхронизировать данные с матрицей.',
+      );
+    } finally {
+      setSyncing(false);
+    }
+  }
 
   if (resource.status === 'loading') return <LoadingState label="Загружаем прогресс…" />;
   if (resource.status === 'error') {
@@ -29,6 +60,8 @@ export function ProgressPage() {
 
   const shownActions = progress.nextActions.slice(0, 10);
 
+  const official = progress.official;
+
   return (
     <div className="page">
       <header className="page-header">
@@ -36,10 +69,89 @@ export function ProgressPage() {
           <p className="eyebrow">Цель: {progress.targetLevel}</p>
           <h1>Прогресс к цели</h1>
         </div>
-        <a className="btn primary" href="#/tasks">
-          Открыть задачи
-        </a>
+        <div className="actions">
+          {auth.status === 'authenticated' ? (
+            <>
+              <button
+                type="button"
+                className="btn secondary"
+                onClick={() => void handleSync()}
+                disabled={syncing}
+              >
+                {syncing ? 'Синхронизируем…' : 'Обновить из матрицы'}
+              </button>
+              <button type="button" className="btn ghost" onClick={auth.logout}>
+                Выйти{auth.username ? ` (${auth.username})` : ''}
+              </button>
+            </>
+          ) : auth.status === 'loading' ? (
+            <button type="button" className="btn secondary" disabled>
+              Проверяем вход…
+            </button>
+          ) : (
+            <button type="button" className="btn secondary" onClick={auth.login}>
+              Войти через Keycloak
+            </button>
+          )}
+          <a className="btn primary" href="#/tasks">
+            Открыть задачи
+          </a>
+        </div>
       </header>
+
+      {auth.error && (
+        <div className="alert alert-warning" role="status">
+          Не удалось подключиться к Keycloak: {auth.error}
+        </div>
+      )}
+      {syncNotice && (
+        <div className="alert alert-success" role="status">
+          {syncNotice}
+        </div>
+      )}
+      {syncError && (
+        <div className="alert alert-error" role="alert">
+          {syncError}
+        </div>
+      )}
+
+      {official && (
+        <section className="section panel" aria-label="Официальный план матрицы">
+          <div className="section-header">
+            <h2>Официальный план матрицы</h2>
+            <span className="muted">обновлён {formatDate(official.fetchedAt)}</span>
+          </div>
+          <div className="stat-grid">
+            <div className="stat-card">
+              <span className="stat-label">Текущий уровень</span>
+              <strong>{official.currentLevel ?? 'Не определён'}</strong>
+            </div>
+            <div className="stat-card">
+              <span className="stat-label">Плановый уровень</span>
+              <strong>{official.plannedLevel || '—'}</strong>
+            </div>
+            <div className="stat-card">
+              <span className="stat-label">Баллы: осн. / доп. / лид.</span>
+              <strong>
+                {official.currentScoresMain} / {official.currentScoresAdditional} /{' '}
+                {official.currentScoresLeadership}
+              </strong>
+            </div>
+            <div className="stat-card">
+              <span className="stat-label">Осталось до плана</span>
+              <strong>
+                {official.remainsMain} осн. / {official.remainsAdditional} доп.
+              </strong>
+            </div>
+          </div>
+          <p className="muted">
+            Не хватает компетенций: {official.missingCompetences}
+            {official.missingClusters.length > 0
+              ? ` · кластеры: ${official.missingClusters.join(', ')}`
+              : ''}
+          </p>
+        </section>
+      )}
 
       {progress.alerts.length > 0 && (
         <div className="stack" role="status">

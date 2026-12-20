@@ -56,6 +56,8 @@ npm test
 
 UI: `web/src/api/urls.ts` — единственное место построения путей с `taskId` (всегда `encodeURIComponent`); `web/src/routing.ts` — hash-маршруты `#/progress`, `#/tasks`, `#/tasks/:encodedTaskId`, `#/tasks/:encodedTaskId/competences/:competenceId`. `npm run typecheck` проверяет и сервер (`tsconfig.json`), и web (`tsconfig.web.json`). Тесты веб-логики — `web/src/__tests__/*.test.ts`. UI-паттерны и microcopy — в `frontend.md` фазы `07-web-ui`.
 
+Синхронизация с матрицей компетенций: `src/core/skillMatrix` вызывает `person/get_competences`, `competence/find_by_specialization` и `person/get_levels` с Bearer-токеном Keycloak; `POST /api/skill-matrix/sync` (заголовок `Authorization: Bearer <token>`) обновляет `profile.seed.json`, цель `goal.seed.json` по официальному `planned_name` и сохраняет `profile.official`. UI-вход — `keycloak-js` (`web/src/auth/keycloak.ts`, `useKeycloakAuth`), кнопка «Войти через Keycloak» / «Обновить из матрицы» на экране прогресса. Env: `VITE_KEYCLOAK_URL`, `VITE_KEYCLOAK_REALM`, `VITE_KEYCLOAK_CLIENT_ID`, `VITE_KEYCLOAK_REDIRECT_URI`, `SKILL_MATRIX_API_URL`.
+
 Утилиты:
 
 - `node tools/import-matrix.js <file.xlsx|file.json> --out matrix.seed.json --version <label>`

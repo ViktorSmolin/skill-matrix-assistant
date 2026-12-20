@@ -36,6 +36,7 @@ function makeConfig(dataDir: string, overrides: Partial<ServerConfig> = {}): Ser
     matrixPath: baseMatrixPath,
     criteriaPath: baseCriteriaPath,
     resourcesPath: baseResourcesPath,
+    skillMatrixApiUrl: 'http://127.0.0.1:1/api',
     now: '2026-12-19T00:00:00.000Z',
     ...overrides,
   };

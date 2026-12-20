@@ -42,6 +42,7 @@ SPA на React 19 + Vite поверх Fastify API: прогресс, задач�
 - Дополнительно к §5: добавлены `web/src/__tests__/client.test.ts`, JSDoc к публичным экспортам, WIG-правки (`skip-link`, `prefers-reduced-motion`, атрибуты полей, `theme-color`); контракты API и сервера не менялись.
 - По отдельному запросу пользователя после реализации добавлено удаление рабочей задачи: `DELETE /api/tasks/:taskId`, кнопка «Удалить» с модальным подтверждением в списке и карточке задачи; вне §2 исходного scope, покрыто `tests/server-api.test.ts`.
 - По запросу пользователя добавлена форма «Добавить задачу» / «Редактировать» с понятными полями вместо ручного JSON (payload собирает `web/src/utils/taskForm.ts`, JSON-импорт оставлен как дополнительный способ), покрыто `web/src/__tests__/taskForm.test.ts`.
+- По запросу пользователя добавлена интеграция с матрицей компетенций: Keycloak-вход в UI и `POST /api/skill-matrix/sync` на сервере; подтягиваются подтверждённые/изучаемые компетенции и официальный плановый уровень (`get_competences`, `find_by_specialization`, `get_levels`), обновляются `profile.seed.json` и `goal.seed.json`, покрыто `tests/skill-matrix-sync.test.ts`.
 
 ### Follow-up
 

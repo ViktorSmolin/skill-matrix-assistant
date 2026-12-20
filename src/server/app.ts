@@ -7,6 +7,7 @@ import { registerHealthRoutes } from './routes/health.js';
 import { registerLearningRoutes } from './routes/learning.js';
 import { registerMatchingRoutes } from './routes/matching.js';
 import { registerProgressRoutes } from './routes/progress.js';
+import { registerSkillMatrixRoutes } from './routes/skillMatrix.js';
 import { registerTaskRoutes } from './routes/tasks.js';
 
 /** Максимальный размер JSON-тела запроса — 1 МиБ. */
@@ -33,6 +34,7 @@ export function createApp(config: ServerConfig, options: CreateAppOptions = {}):
   registerMatchingRoutes(app, config);
   registerEvidenceRoutes(app, config);
   registerLearningRoutes(app, config);
+  registerSkillMatrixRoutes(app, config);
 
   return app;
 }

@@ -19,6 +19,7 @@ describe('hash routing', () => {
   it('разбирает default, список задач и неизвестные/битые маршруты', () => {
     expect(parseHashRoute('')).toEqual({ name: 'progress' });
     expect(parseHashRoute(DEFAULT_HASH)).toEqual({ name: 'progress' });
+    expect(parseHashRoute('#/confirmed')).toEqual({ name: 'confirmed' });
     expect(parseHashRoute('#/tasks')).toEqual({ name: 'tasks' });
     expect(parseHashRoute('#/unknown')).toEqual({ name: 'not_found' });
     expect(parseHashRoute('#/tasks/%E0%A4%A')).toEqual({ name: 'not_found' });

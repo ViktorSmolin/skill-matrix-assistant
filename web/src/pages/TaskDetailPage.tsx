@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { deleteTask, getTask, getTaskMatches, type Artifact } from '../api';
 import { EmptyState, ErrorState, LoadingState } from '../components/AsyncState';
+import { ConfirmDialog } from '../components/ConfirmDialog';
 import { VerdictBadge } from '../components/StatusBadge';
 import { useAsyncResource } from '../hooks/useAsyncResource';
 import { evidenceHash, taskHash } from '../routing';
@@ -34,6 +35,7 @@ export function TaskDetailPage({ taskId }: { taskId: string }) {
     ]);
     return { task, matches };
   }, [taskId]);
+  const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
 
@@ -53,13 +55,14 @@ export function TaskDetailPage({ taskId }: { taskId: string }) {
 
   async function handleDelete(): Promise<void> {
     if (deleting) return;
-    if (!window.confirm(`Удалить задачу ${task.taskId}? Действие нельзя отменить.`)) return;
     setDeleteError(null);
     setDeleting(true);
     try {
       await deleteTask(task.taskId);
+      setConfirmDeleteOpen(false);
       window.location.hash = '#/tasks';
     } catch (error) {
+      setConfirmDeleteOpen(false);
       setDeleteError(
         error instanceof Error ? error.message : 'Не удалось удалить задачу. Попробуйте ещё раз.',
       );
@@ -90,10 +93,10 @@ export function TaskDetailPage({ taskId }: { taskId: string }) {
           <button
             type="button"
             className="btn danger"
-            onClick={() => void handleDelete()}
+            onClick={() => setConfirmDeleteOpen(true)}
             disabled={deleting}
           >
-            {deleting ? 'Удаляем…' : 'Удалить задачу'}
+            Удалить задачу
           </button>
         </div>
       </header>
@@ -126,6 +129,17 @@ export function TaskDetailPage({ taskId }: { taskId: string }) {
           В тексте задачи обнаружены и замаскированы секреты.
         </div>
       )}
+
+      <ConfirmDialog
+        open={confirmDeleteOpen}
+        title="Удалить задачу?"
+        message={`Задача ${task.taskId} «${task.title}» будет удалена. Действие нельзя отменить.`}
+        busy={deleting}
+        onConfirm={() => void handleDelete()}
+        onCancel={() => {
+          if (!deleting) setConfirmDeleteOpen(false);
+        }}
+      />
 
       <section className="section" aria-labelledby="matches-heading">
         <div className="section-header">

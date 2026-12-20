@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { deleteTask, getTasks, importTasks, type ImportSummary, type TaskCard } from '../api';
 import { EmptyState, ErrorState, LoadingState } from '../components/AsyncState';
+import { ConfirmDialog } from '../components/ConfirmDialog';
 import { useAsyncResource } from '../hooks/useAsyncResource';
 import { taskHash } from '../routing';
 import { formatDate } from '../utils/format';
@@ -71,18 +72,21 @@ export function TasksPage() {
   const [fileError, setFileError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [summary, setSummary] = useState<ImportSummary | null>(null);
+  const [pendingDelete, setPendingDelete] = useState<TaskCard | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [deleteError, setDeleteError] = useState<string | null>(null);
 
-  async function handleDelete(task: TaskCard): Promise<void> {
-    if (deletingId) return;
-    if (!window.confirm(`Удалить задачу ${task.taskId}? Действие нельзя отменить.`)) return;
+  async function confirmDelete(): Promise<void> {
+    if (!pendingDelete || deletingId) return;
+    const task = pendingDelete;
     setDeleteError(null);
     setDeletingId(task.taskId);
     try {
       await deleteTask(task.taskId);
+      setPendingDelete(null);
       resource.reload();
     } catch (error) {
+      setPendingDelete(null);
       setDeleteError(
         error instanceof Error ? error.message : 'Не удалось удалить задачу. Попробуйте ещё раз.',
       );
@@ -319,12 +323,27 @@ export function TasksPage() {
                 key={task.taskId}
                 task={task}
                 deleting={deletingId === task.taskId}
-                onDelete={(item) => void handleDelete(item)}
+                onDelete={setPendingDelete}
               />
             ))}
           </div>
         </section>
       )}
+
+      <ConfirmDialog
+        open={pendingDelete !== null}
+        title="Удалить задачу?"
+        message={
+          pendingDelete
+            ? `Задача ${pendingDelete.taskId} «${pendingDelete.title}» будет удалена. Действие нельзя отменить.`
+            : ''
+        }
+        busy={deletingId !== null}
+        onConfirm={() => void confirmDelete()}
+        onCancel={() => {
+          if (!deletingId) setPendingDelete(null);
+        }}
+      />
     </div>
   );
 }

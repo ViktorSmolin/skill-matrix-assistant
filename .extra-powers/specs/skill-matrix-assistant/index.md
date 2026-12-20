@@ -28,6 +28,7 @@
 | 05-learning-coach | [spec.md](phases/05-learning-coach/spec.md) |
 | 06-server-docker | [spec.md](phases/06-server-docker/spec.md) |
 | 07-web-ui | [spec.md](phases/07-web-ui/spec.md) |
+| 08-competence-detail | — |
 
 Список фаз и статусы — в [roadmap.md](roadmap.md) и [status.md](status.md).
 

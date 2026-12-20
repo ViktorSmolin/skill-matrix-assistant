@@ -53,7 +53,7 @@ npm run dev -- study 8375
 
 ## Веб-интерфейс
 
-SPA на React 19 + Vite + Material UI 7 в `web/` работает поверх Fastify API. Тема MUI — `web/src/theme.ts`, глобальные стили — `web/src/styles.css`. Запустите API и UI в двух терминалах:
+SPA на React 19 + Vite + Material UI 7 в `web/` работает поверх Fastify API. Темы MUI — `web/src/theme.ts` (светлая/тёмная, переключатель в шапке, выбор хранится в `localStorage`), глобальные стили — `web/src/styles.css`. Запустите API и UI в двух терминалах:
 
 ```powershell
 npm run dev:server

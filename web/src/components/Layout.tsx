@@ -1,16 +1,21 @@
 import AssignmentIcon from '@mui/icons-material/Assignment';
 import DashboardIcon from '@mui/icons-material/Dashboard';
-import { AppBar, Box, Button, Container, Toolbar, Typography } from '@mui/material';
+import DarkModeOutlinedIcon from '@mui/icons-material/DarkModeOutlined';
+import LightModeOutlinedIcon from '@mui/icons-material/LightModeOutlined';
+import { AppBar, Box, Button, Container, IconButton, Toolbar, Tooltip, Typography } from '@mui/material';
 import type { ReactNode } from 'react';
 import type { Route } from '../routing';
+import type { ThemeMode } from '../theme';
 
 interface LayoutProps {
   route: Route;
+  mode: ThemeMode;
+  onToggleMode: () => void;
   children: ReactNode;
 }
 
 /** Оболочка приложения: шапка, навигация и основная область. */
-export function Layout({ route, children }: LayoutProps) {
+export function Layout({ route, mode, onToggleMode, children }: LayoutProps) {
   const progressActive = route.name === 'progress';
   const tasksActive =
     route.name === 'tasks' || route.name === 'task' || route.name === 'evidence';
@@ -88,6 +93,15 @@ export function Layout({ route, children }: LayoutProps) {
               Задачи
             </Button>
           </Box>
+          <Tooltip title={mode === 'dark' ? 'Светлая тема' : 'Тёмная тема'}>
+            <IconButton
+              color="inherit"
+              onClick={onToggleMode}
+              aria-label={mode === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему'}
+            >
+              {mode === 'dark' ? <LightModeOutlinedIcon /> : <DarkModeOutlinedIcon />}
+            </IconButton>
+          </Tooltip>
         </Toolbar>
       </AppBar>
 

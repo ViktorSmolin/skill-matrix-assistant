@@ -5,9 +5,15 @@ import { NotFoundPage } from './pages/NotFoundPage';
 import { ProgressPage } from './pages/ProgressPage';
 import { TaskDetailPage } from './pages/TaskDetailPage';
 import { TasksPage } from './pages/TasksPage';
+import type { ThemeMode } from './theme';
+
+interface AppProps {
+  mode: ThemeMode;
+  onToggleMode: () => void;
+}
 
 /** Корневой компонент: выбирает экран по hash-маршруту. */
-export function App() {
+export function App({ mode, onToggleMode }: AppProps) {
   const route = useHashRoute();
 
   let content;
@@ -34,5 +40,9 @@ export function App() {
       content = <NotFoundPage />;
   }
 
-  return <Layout route={route}>{content}</Layout>;
+  return (
+    <Layout route={route} mode={mode} onToggleMode={onToggleMode}>
+      {content}
+    </Layout>
+  );
 }

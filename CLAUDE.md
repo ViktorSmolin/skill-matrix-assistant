@@ -18,7 +18,7 @@ Project entry point for the Extra Powers harness.
 - `src/core/` — логика 8 блоков (matrix, profile, tasks, matching, evidence, progress, review, llm), без привязки к CLI/HTTP/UI.
 - `src/cli/` — тонкий CLI-адаптер.
 - `src/server/` — тонкий HTTP-адаптер на Fastify (health/ready, API, ошибки, запуск).
-- `web/` — SPA на React 19 + Vite + Material UI 7: hash-маршруты, API-клиент, экраны прогресса/задач/матчей/пакета; тема в `web/src/theme.ts`, `web/README` нет, правила — здесь и в `README.md`.
+- `web/` — SPA на React 19 + Vite + Material UI 7: hash-маршруты, API-клиент, экраны прогресса/задач/матчей/пакета; светлая/тёмная темы в `web/src/theme.ts` (переключатель в шапке, выбор в `localStorage`), `web/README` нет, правила — здесь и в `README.md`.
 - `Dockerfile`, `docker-compose.yml`, `.dockerignore`, `.env.example` — контейнер и compose с named volume.
 - `matrix.seed.json`, `criteria.seed.json` — канон матрицы и критериев.
 - `APP_SCHEME.md` — схема и логика блоков; `SYSTEM_DESIGN.md` — системный дизайн MVP; `README.md` — краткое описание и глоссарий.

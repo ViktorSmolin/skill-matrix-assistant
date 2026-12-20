@@ -38,12 +38,15 @@ NEW web/src/hooks/useHashRoute.ts
 NEW web/src/components/Layout.tsx
 NEW web/src/components/AsyncState.tsx
 NEW web/src/components/StatusBadge.tsx
+NEW web/src/components/ConfirmDialog.tsx
 NEW web/src/pages/ProgressPage.tsx
 NEW web/src/pages/TasksPage.tsx
 NEW web/src/pages/TaskDetailPage.tsx
 NEW web/src/pages/EvidencePackPage.tsx
 NEW web/src/pages/NotFoundPage.tsx
 NEW web/src/utils/format.ts
+NEW web/src/utils/taskForm.ts
+NEW web/src/__tests__/taskForm.test.ts
 NEW web/src/__tests__/routing.test.ts
 NEW web/src/__tests__/urls.test.ts
 NEW web/src/__tests__/format.test.ts

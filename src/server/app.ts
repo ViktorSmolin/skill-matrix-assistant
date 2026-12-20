@@ -1,6 +1,7 @@
 import Fastify, { type FastifyInstance } from 'fastify';
 import type { ServerConfig } from './config.js';
 import { registerErrorHandlers } from './errors.js';
+import { registerCompetenceDetailRoutes } from './routes/competenceDetail.js';
 import { registerCriteriaRoutes } from './routes/criteria.js';
 import { registerEvidenceRoutes } from './routes/evidence.js';
 import { registerHealthRoutes } from './routes/health.js';
@@ -30,6 +31,7 @@ export function createApp(config: ServerConfig, options: CreateAppOptions = {}):
   registerHealthRoutes(app, config);
   registerProgressRoutes(app, config);
   registerCriteriaRoutes(app, config);
+  registerCompetenceDetailRoutes(app, config);
   registerTaskRoutes(app, config);
   registerMatchingRoutes(app, config);
   registerEvidenceRoutes(app, config);

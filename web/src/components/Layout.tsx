@@ -39,7 +39,7 @@ export function Layout({
   notices,
   children,
 }: LayoutProps) {
-  const progressActive = route.name === 'progress';
+  const progressActive = route.name === 'progress' || route.name === 'competence';
   const confirmedActive = route.name === 'confirmed';
   const tasksActive =
     route.name === 'tasks' || route.name === 'task' || route.name === 'evidence';

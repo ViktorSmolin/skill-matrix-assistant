@@ -38,6 +38,7 @@ MODIFIED web/src/pages/ProgressPage.tsx
 NEW web/src/pages/CompetenceDetailPage.tsx
 MODIFIED web/src/App.tsx
 MODIFIED web/src/components/Layout.tsx
+MODIFIED web/src/components/AsyncState.tsx
 MODIFIED web/src/__tests__/routing.test.ts
 MODIFIED web/src/__tests__/urls.test.ts
 MODIFIED README.md

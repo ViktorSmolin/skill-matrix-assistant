@@ -1,6 +1,7 @@
 export {
   ApiError,
   deleteTask,
+  getCompetenceDetail,
   getEvidencePack,
   getEvidencePackMarkdown,
   getEvidencePlan,
@@ -19,6 +20,8 @@ export type {
   Artifact,
   CategoryProgress,
   ClusterGap,
+  CompetenceDetail,
+  CompetenceRequirements,
   DeleteTaskResult,
   EvidenceAction,
   EvidenceFile,
@@ -35,5 +38,7 @@ export type {
   ProfileCompetenceView,
   ProgressSnapshot,
   SkillMatrixSyncResult,
+  StudyPlan,
+  StudyPlanResource,
   TaskCard,
 } from './types';

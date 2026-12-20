@@ -71,6 +71,49 @@ export interface ProgressSnapshot {
   confirmed: ProfileCompetenceView[];
 }
 
+/** Свежий материал из плана изучения. */
+export interface StudyPlanResource {
+  title: string;
+  url: string;
+  sourceType: string;
+  expiresAt: string;
+  fresh: boolean;
+}
+
+/** План изучения компетенции из Learning Coach. */
+export interface StudyPlan {
+  competenceId: number;
+  competenceName: string;
+  reason: 'knowledge_gap';
+  concepts: string[];
+  resources: StudyPlanResource[];
+  practice: { action: string; expectedArtifact: string };
+  selfCheck: string[];
+  status: 'planned';
+}
+
+/** Требования к защите из карточки критериев. */
+export interface CompetenceRequirements {
+  threshold: string;
+  evidencePackage: string[];
+  taskChecklist: string[];
+}
+
+/** Агрегированная карточка компетенции для экрана #/competences/:id. */
+export interface CompetenceDetail {
+  id: number;
+  name: string;
+  category: string;
+  cluster: string;
+  description: string | null;
+  controlEvaluationTools: string | null;
+  usefulResources: string | null;
+  indicator: string | null;
+  requirements: CompetenceRequirements | null;
+  approver: string | null;
+  studyPlan: StudyPlan | null;
+}
+
 /** Итог импорта Excel-матрицы компетенций. */
 export interface MatrixImportResult {
   fileName: string;

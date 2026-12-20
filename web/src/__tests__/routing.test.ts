@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_HASH, evidenceHash, parseHashRoute, taskHash } from '../routing';
+import {
+  competenceHash,
+  DEFAULT_HASH,
+  evidenceHash,
+  parseHashRoute,
+  taskHash,
+} from '../routing';
 
 describe('hash routing', () => {
   it('кодирует taskId в ссылке и восстанавливает его при разборе', () => {
@@ -25,5 +31,16 @@ describe('hash routing', () => {
     expect(parseHashRoute('#/tasks/%E0%A4%A')).toEqual({ name: 'not_found' });
     expect(parseHashRoute('#/tasks/AB%231/competences/abc')).toEqual({ name: 'not_found' });
     expect(parseHashRoute('#/tasks/AB%231/competences/0')).toEqual({ name: 'not_found' });
+  });
+
+  it('строит и разбирает маршрут карточки компетенции', () => {
+    const hash = competenceHash(8375);
+    expect(hash).toBe('#/competences/8375');
+    expect(parseHashRoute(hash)).toEqual({ name: 'competence', competenceId: 8375 });
+    expect(parseHashRoute('#/competences/0')).toEqual({ name: 'not_found' });
+    expect(parseHashRoute('#/competences/abc')).toEqual({ name: 'not_found' });
+    expect(parseHashRoute('#/competences/1.5')).toEqual({ name: 'not_found' });
+    expect(() => competenceHash(0)).toThrow();
+    expect(() => competenceHash(1.5)).toThrow();
   });
 });

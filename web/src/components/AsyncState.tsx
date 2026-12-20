@@ -32,13 +32,19 @@ export function LoadingState({ label }: { label: string }) {
 }
 
 interface ErrorStateProps {
+  title?: string;
   message: string;
   onRetry?: () => void;
   children?: ReactNode;
 }
 
 /** Алерт ошибки с кнопкой повтора и дополнительными действиями. */
-export function ErrorState({ message, onRetry, children }: ErrorStateProps) {
+export function ErrorState({
+  title = 'Не удалось загрузить данные',
+  message,
+  onRetry,
+  children,
+}: ErrorStateProps) {
   return (
     <Alert
       severity="error"
@@ -53,7 +59,7 @@ export function ErrorState({ message, onRetry, children }: ErrorStateProps) {
         </Stack>
       }
     >
-      <AlertTitle>Не удалось загрузить данные</AlertTitle>
+      <AlertTitle>{title}</AlertTitle>
       {message}
     </Alert>
   );

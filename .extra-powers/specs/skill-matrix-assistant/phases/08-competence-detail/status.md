@@ -1,7 +1,7 @@
 ## Статус фазы
 
 **Фаза:** `08-competence-detail`  
-**Статус:** к реализации
+**Статус:** на тестировании
 
 > Статус инициативы — [../../status.md](../../status.md). Обновление через `/expd-status` (seals — user; auto — procedure из plan/init/execute: после Approved → `к реализации`).
 
@@ -9,14 +9,14 @@
 
 | Артефакт | Статус |
 |----------|--------|
-| `spec.md` | Approved |
-| `architecture.md` | создан |
-| `frontend.md` | создан |
+| `spec.md` |  Approved  |
+| `architecture.md` |  есть  |
+| `frontend.md` |  есть  |
 | `preview/screen-competence.html` | создан |
-| `review.md` | — |
-| `tests.md` | — |
-| `test-session.md` | — |
-| Реализация | не начата |
+| `review.md` |  есть  |
+| `tests.md` |  есть  |
+| `test-session.md` |  —  |
+| Реализация |   на тестировании   |
 
 ### Кратко
 
@@ -30,12 +30,11 @@
 
 ### Осталось
 
-- Реализовать (`/expd-execute`)
 - Verify и review
 
 ### Расхождения с spec
 
-Пока нет.
+- В `web/src/components/AsyncState.tsx` добавлен опциональный `title` для `ErrorState`, чтобы экран компетенции показывал «Не удалось загрузить компетенцию» без дублирования разметки ошибки. Существующие вызовы не затронуты.
 
 ### Follow-up
 
@@ -56,10 +55,12 @@
      Chat-время не подставлять.
      cost-summary: частичная строка при finished_at; полная при «готово». -->
 
-- **started_at:** —
-- **finished_at:** —
+- **started_at:** 2026-12-20T22:43:42+07:00
+- **finished_at:** 2026-12-20T22:54:38+07:00
+- **manual_after_basis:** Фаза 08: ядро детали + API + экран на 300 строк + маршруты/клиент + тесты и документация
+- **blocked_seconds_at_finished:** 0
 - **review_started_at:** —
 - **ready_at:** —
-- **agent_active_seconds:** —
-- **agent_time_basis:** —
-- **agent_time_quality:** —
+- **agent_active_seconds:** 1080
+- **agent_time_basis:** lease_elapsed
+- **agent_time_quality:** approximate

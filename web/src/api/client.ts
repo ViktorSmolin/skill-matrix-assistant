@@ -1,4 +1,5 @@
 import type {
+  CompetenceDetail,
   DeleteTaskResult,
   EvidencePack,
   EvidencePlan,
@@ -10,6 +11,7 @@ import type {
   TaskCard,
 } from './types';
 import {
+  competencePath,
   packMarkdownPath,
   packPath,
   planPath,
@@ -161,6 +163,14 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
 /** Загружает снимок прогресса к цели. */
 export function getProgress(signal?: AbortSignal): Promise<ProgressSnapshot> {
   return request<ProgressSnapshot>('/api/progress', { signal });
+}
+
+/** Загружает агрегированную карточку компетенции. */
+export function getCompetenceDetail(
+  competenceId: number,
+  signal?: AbortSignal,
+): Promise<CompetenceDetail> {
+  return request<CompetenceDetail>(competencePath(competenceId), { signal });
 }
 
 /** Загружает список рабочих задач. */

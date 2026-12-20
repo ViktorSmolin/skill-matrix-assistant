@@ -1,7 +1,9 @@
-import { Box, Card, CardContent, Chip, Paper, Stack, Typography } from '@mui/material';
+import ChevronRightIcon from '@mui/icons-material/ChevronRight';
+import { Box, Card, CardActionArea, CardContent, Chip, Paper, Stack, Typography } from '@mui/material';
 import { getProgress } from '../api';
 import { EmptyState, ErrorState, LoadingState } from '../components/AsyncState';
 import { useAsyncResource } from '../hooks/useAsyncResource';
+import { competenceHash } from '../routing';
 import { formatDate } from '../utils/format';
 
 const statGridSx = {
@@ -121,12 +123,19 @@ export function ProgressPage({ refreshKey }: { refreshKey: number }) {
                 gap: 1.5,
               }}
             >
-              {progress.studying.map((item) => (
-                <Card key={item.competenceId} variant="outlined">
+              {progress.studying.map((item) => {
+                const content = (
                   <CardContent sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
-                    <Typography variant="h3">
-                      {item.competenceId} · {item.name}
-                    </Typography>
+                    <Stack
+                      direction="row"
+                      spacing={1}
+                      sx={{ justifyContent: 'space-between', alignItems: 'flex-start' }}
+                    >
+                      <Typography variant="h3" sx={{ overflowWrap: 'anywhere' }}>
+                        {item.competenceId} · {item.name}
+                      </Typography>
+                      <ChevronRightIcon color="action" aria-hidden="true" />
+                    </Stack>
                     {item.knowledge && (
                       <Box>
                         <Chip size="small" label={item.knowledge} color="warning" variant="outlined" />
@@ -137,8 +146,25 @@ export function ProgressPage({ refreshKey }: { refreshKey: number }) {
                       {item.date ? ` · добавлена ${formatDate(item.date)}` : ''}
                     </Typography>
                   </CardContent>
-                </Card>
-              ))}
+                );
+                const canOpen = Number.isSafeInteger(item.competenceId) && item.competenceId > 0;
+                return (
+                  <Card key={item.competenceId} variant="outlined" sx={{ height: '100%' }}>
+                    {canOpen ? (
+                      <CardActionArea
+                        component="a"
+                        href={competenceHash(item.competenceId)}
+                        aria-label={`Открыть компетенцию ${item.competenceId}: ${item.name}`}
+                        sx={{ height: '100%', alignItems: 'stretch' }}
+                      >
+                        {content}
+                      </CardActionArea>
+                    ) : (
+                      content
+                    )}
+                  </Card>
+                );
+              })}
             </Box>
           )}
         </Stack>

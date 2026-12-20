@@ -176,6 +176,63 @@ describe('server progress and criteria', () => {
   });
 });
 
+describe('server competence detail', () => {
+  it('отдаёт агрегированную карточку компетенции, 404 и 400 для id', async () => {
+    const dir = makeTempDir();
+    copyFixtures(dir);
+    const app = makeApp(makeConfig(dir));
+
+    const detail = await app.inject({ method: 'GET', url: '/api/competences/8375' });
+    expect(detail.statusCode).toBe(200);
+    expect(detail.json()).toMatchObject({
+      id: 8375,
+      name: 'Spec-driven development: исполнение спецификации',
+      usefulResources: null,
+      approver: 'ТОКАРЕНКО ПАВЕЛ ВЛАДИМИРОВИЧ',
+      requirements: {
+        threshold: expect.stringContaining('100%'),
+        evidencePackage: expect.any(Array),
+        taskChecklist: expect.any(Array),
+      },
+      studyPlan: {
+        competenceId: 8375,
+        resources: expect.any(Array),
+        selfCheck: expect.any(Array),
+      },
+    });
+    expect((detail.json() as { studyPlan: { resources: unknown[] } }).studyPlan.resources.length).toBeGreaterThanOrEqual(2);
+    expect((detail.json() as { requirements: unknown }).requirements).not.toHaveProperty('questionsForApprover');
+
+    const missing = await app.inject({ method: 'GET', url: '/api/competences/999999' });
+    expect(missing.statusCode).toBe(404);
+    expect(errorCode(missing.body)).toBe('NOT_FOUND');
+
+    const badId = await app.inject({ method: 'GET', url: '/api/competences/abc' });
+    expect(badId.statusCode).toBe(400);
+    expect(errorCode(badId.body)).toBe('BAD_REQUEST');
+
+    const study = await app.inject({ method: 'GET', url: '/api/competences/8375/study' });
+    expect(study.statusCode).toBe(200);
+
+    const appWithoutResources = makeApp(
+      makeConfig(dir, { resourcesPath: path.join(dir, 'missing-resources.json') }),
+    );
+    const matrixOnly = await appWithoutResources.inject({ method: 'GET', url: '/api/competences/538' });
+    expect(matrixOnly.statusCode).toBe(200);
+    expect(matrixOnly.json()).toMatchObject({
+      id: 538,
+      requirements: null,
+      approver: null,
+      studyPlan: null,
+    });
+
+    const appExpired = makeApp(makeConfig(dir, { now: '2030-01-01T00:00:00.000Z' }));
+    const expired = await appExpired.inject({ method: 'GET', url: '/api/competences/8375' });
+    expect(expired.statusCode).toBe(200);
+    expect((expired.json() as { studyPlan: { resources: unknown[] } }).studyPlan.resources).toEqual([]);
+  });
+});
+
 describe('server tasks', () => {
   it('импортирует и отдаёт только рабочие задачи, маскирует секреты', async () => {
     const dir = makeTempDir();

@@ -9,6 +9,7 @@ import {
 import { Layout } from './components/Layout';
 import { useHashRoute } from './hooks/useHashRoute';
 import { useKeycloakAuth } from './hooks/useKeycloakAuth';
+import { CompetenceDetailPage } from './pages/CompetenceDetailPage';
 import { ConfirmedPage } from './pages/ConfirmedPage';
 import { EvidencePackPage } from './pages/EvidencePackPage';
 import { NotFoundPage } from './pages/NotFoundPage';
@@ -117,6 +118,15 @@ export function App({ mode, onToggleMode }: AppProps) {
       break;
     case 'confirmed':
       content = <ConfirmedPage refreshKey={refreshKey} />;
+      break;
+    case 'competence':
+      content = (
+        <CompetenceDetailPage
+          key={route.competenceId}
+          competenceId={route.competenceId}
+          refreshKey={refreshKey}
+        />
+      );
       break;
     case 'tasks':
       content = <TasksPage />;

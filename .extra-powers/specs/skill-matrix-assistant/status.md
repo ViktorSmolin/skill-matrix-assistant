@@ -15,7 +15,7 @@
 | `05-learning-coach` | готово | [spec.md](phases/05-learning-coach/spec.md) |
 | `06-server-docker` | готово | [spec.md](phases/06-server-docker/spec.md) |
 | `07-web-ui` | на тестировании | [spec.md](phases/07-web-ui/spec.md) |
-| `08-competence-detail` | к реализации | [spec.md](phases/08-competence-detail/spec.md) |
+| `08-competence-detail` | на тестировании | [spec.md](phases/08-competence-detail/spec.md) |
 
 ### Кратко
 
@@ -23,7 +23,7 @@
 
 ### Следующий шаг
 
-/expo-run-tests @.extra-powers/specs/skill-matrix-assistant/phases/07-web-ui/
+/expo-run-tests @.extra-powers/specs/skill-matrix-assistant/phases/07-web-ui/ — параллельно `08-competence-detail` (на тестировании), не блокирует
 
 ### Сделано
 

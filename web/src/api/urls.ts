@@ -5,6 +5,11 @@ function assertCompetenceId(competenceId: number): number {
   return competenceId;
 }
 
+/** Путь карточки компетенции по id. */
+export function competencePath(competenceId: number): string {
+  return `/api/competences/${assertCompetenceId(competenceId)}`;
+}
+
 /** Путь карточки задачи; taskId всегда кодируется для URL. */
 export function taskPath(taskId: string): string {
   return `/api/tasks/${encodeURIComponent(taskId)}`;

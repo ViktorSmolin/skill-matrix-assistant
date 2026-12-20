@@ -11,6 +11,14 @@ export interface CriteriaCard {
   category?: string;
   minLevel?: string;
   minLevelScores?: number;
+  approver?: string;
+  status?: {
+    code?: string;
+    label?: string;
+    knowledge?: string;
+    addedAt?: string;
+    approver?: string;
+  };
   source?: {
     description?: string | null;
     controlEvaluationTools?: string | null;

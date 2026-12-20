@@ -3,7 +3,7 @@ import { ApiError, getProgress, syncSkillMatrix } from '../api';
 import { EmptyState, ErrorState, LoadingState } from '../components/AsyncState';
 import { useAsyncResource } from '../hooks/useAsyncResource';
 import { useKeycloakAuth } from '../hooks/useKeycloakAuth';
-import { formatDate, formatPriority, progressPercent } from '../utils/format';
+import { formatDate, progressPercent } from '../utils/format';
 
 /** Экран прогресса: уровни, категории, пробелы, официальный план и синхронизация. */
 export function ProgressPage() {
@@ -44,7 +44,11 @@ export function ProgressPage() {
   }
 
   const progress = resource.data;
-  if (progress.categories.length === 0 && progress.nextActions.length === 0) {
+  if (
+    progress.categories.length === 0 &&
+    progress.studying.length === 0 &&
+    progress.confirmed.length === 0
+  ) {
     return (
       <EmptyState
         title="Пока нет данных о прогрессе"
@@ -57,8 +61,6 @@ export function ProgressPage() {
       />
     );
   }
-
-  const shownActions = progress.nextActions.slice(0, 10);
 
   const official = progress.official;
 
@@ -276,62 +278,29 @@ export function ProgressPage() {
         </div>
       </section>
 
-      <div className="two-columns">
-        <section className="section">
-          <h2>Пробелы</h2>
-          <p className="metric">
-            Всего: <strong>{progress.missing.total}</strong> · изучается:{' '}
-            {progress.missing.byStatus.studying} · не начато:{' '}
-            {progress.missing.byStatus.not_started}
-          </p>
-          {progress.missing.byCluster.length === 0 ? (
-            <p className="muted">Пробелов по кластерам нет.</p>
-          ) : (
-            <ul className="list">
-              {progress.missing.byCluster.map((cluster) => (
-                <li key={cluster.cluster}>
-                  <span>{cluster.cluster}</span>
-                  <span className="muted">
-                    {cluster.total} всего · {cluster.studying} изучается · {cluster.notStarted} не
-                    начато
-                  </span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
-
-        <section className="section">
-          <h2>Следующие действия</h2>
-          {shownActions.length === 0 ? (
-            <p className="muted">Очередь действий пуста.</p>
-          ) : (
-            <>
-              <ol className="action-list">
-                {shownActions.map((action) => (
-                  <li key={action.competenceId}>
-                    <div>
-                      <strong>
-                        {action.competenceId} · {action.name}
-                      </strong>
-                      <span className="muted">
-                        {action.cluster} · {action.points} баллов ·{' '}
-                        {action.status === 'studying' ? 'изучается' : 'не начато'}
-                      </span>
-                    </div>
-                    <span className="badge">{formatPriority(action.priority)}</span>
-                  </li>
-                ))}
-              </ol>
-              {progress.nextActions.length > shownActions.length && (
-                <p className="muted">
-                  Показаны первые {shownActions.length} из {progress.nextActions.length}.
-                </p>
-              )}
-            </>
-          )}
-        </section>
-      </div>
+      <section className="section">
+        <h2>Пробелы</h2>
+        <p className="metric">
+          Всего: <strong>{progress.missing.total}</strong> · изучается:{' '}
+          {progress.missing.byStatus.studying} · не начато:{' '}
+          {progress.missing.byStatus.not_started}
+        </p>
+        {progress.missing.byCluster.length === 0 ? (
+          <p className="muted">Пробелов по кластерам нет.</p>
+        ) : (
+          <ul className="list">
+            {progress.missing.byCluster.map((cluster) => (
+              <li key={cluster.cluster}>
+                <span>{cluster.cluster}</span>
+                <span className="muted">
+                  {cluster.total} всего · {cluster.studying} изучается · {cluster.notStarted} не
+                  начато
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
     </div>
   );
 }

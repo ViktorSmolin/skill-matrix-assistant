@@ -1,4 +1,5 @@
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import ErrorOutlineIcon from '@mui/icons-material/ErrorOutline';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import {
   Alert,
@@ -8,12 +9,14 @@ import {
   Button,
   Card,
   CardContent,
+  IconButton,
   Link,
   Paper,
+  Popover,
   Stack,
   Typography,
 } from '@mui/material';
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import {
   ApiError,
   getCompetenceDetail,
@@ -41,14 +44,88 @@ function BackToProgressButton() {
   );
 }
 
-function DetailSection({ title, children }: { title: string; children: ReactNode }) {
+function DetailSection({
+  title,
+  action,
+  children,
+}: {
+  title: string;
+  action?: ReactNode;
+  children: ReactNode;
+}) {
   return (
     <Paper variant="outlined" sx={{ p: 2 }}>
       <Stack spacing={1.25}>
-        <Typography variant="h2">{title}</Typography>
+        <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center' }}>
+          <Typography variant="h2">{title}</Typography>
+          {action}
+        </Stack>
         {children}
       </Stack>
     </Paper>
+  );
+}
+
+function RequirementsHint({ detail }: { detail: CompetenceDetail }) {
+  const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
+  const requirements = detail.requirements;
+
+  return (
+    <>
+      <IconButton
+        size="small"
+        color="warning"
+        aria-label="Что требуется по компетенции"
+        aria-haspopup="dialog"
+        aria-expanded={Boolean(anchorEl)}
+        onClick={(event) => setAnchorEl(event.currentTarget)}
+      >
+        <ErrorOutlineIcon fontSize="small" />
+      </IconButton>
+      <Popover
+        open={Boolean(anchorEl)}
+        anchorEl={anchorEl}
+        onClose={() => setAnchorEl(null)}
+        anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
+        transformOrigin={{ vertical: 'top', horizontal: 'left' }}
+        slotProps={{ paper: { sx: { p: 2, maxWidth: 420 } } }}
+      >
+        <Stack spacing={1}>
+          <Typography variant="h3">Что требуется</Typography>
+          {!requirements ? (
+            <Typography variant="body2" color="text.secondary">
+              Для этой компетенции требования к защите пока не заполнены. Ориентируйтесь на
+              описание, контрольно-оценочные средства и индикатор.
+            </Typography>
+          ) : (
+            <>
+              <Typography variant="body2">
+                Чтобы подтвердить компетенцию, нужно выполнить требование на рабочей задаче:
+              </Typography>
+              <Typography variant="body2" sx={{ ...textValueSx, fontWeight: 600 }}>
+                {requirements.threshold || '—'}
+              </Typography>
+              {requirements.evidencePackage.length > 0 && (
+                <>
+                  <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                    Для защиты приложите:
+                  </Typography>
+                  <BulletList items={requirements.evidencePackage} />
+                </>
+              )}
+              {requirements.taskChecklist.length > 0 && (
+                <>
+                  <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                    Перед сдачей проверьте:
+                  </Typography>
+                  <BulletList items={requirements.taskChecklist} />
+                </>
+              )}
+            </>
+          )}
+        </Stack>
+      </Popover>
+    </>
   );
 }
 
@@ -272,7 +349,7 @@ export function CompetenceDetailPage({
             )}
           </DetailSection>
 
-          <DetailSection title="Описание">
+          <DetailSection title="Описание" action={<RequirementsHint detail={detail} />}>
             <TextOrFallback value={detail.description} />
           </DetailSection>
 

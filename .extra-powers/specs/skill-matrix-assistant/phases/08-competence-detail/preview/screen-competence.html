@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Структурный макет — карточка компетенции</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./wireframe.css" />
+    <link rel="stylesheet" href="./wireframe-watermark.css" />
+  </head>
+  <body>
+    <div class="wf-watermark">STRUCTURAL MOCKUP — NOT FINAL DESIGN</div>
+
+    <div class="wf-screen" data-kit="AppShell">
+      <nav class="wf-nav">
+        <span class="logo">Skill Matrix Assistant</span>
+        <span class="wf-spacer"></span>
+        <a class="nav-link active" href="#/progress">Прогресс</a>
+        <a class="nav-link" href="#/tasks">Задачи</a>
+        <a class="nav-link" href="#/confirmed">Защищённые</a>
+      </nav>
+
+      <main class="wf-main">
+        <div class="wf-breadcrumb">
+          <a class="crumb" href="#/progress">Прогресс</a>
+          <span class="sep">/</span>
+          <span class="crumb current">8375</span>
+        </div>
+
+        <div class="wf-row">
+          <div class="wf-col">
+            <h1 class="wf-h1">8375 · Spec-driven development: исполнение спецификации</h1>
+            <span class="wf-muted">Основные · AI Engineering</span>
+          </div>
+          <span class="wf-spacer"></span>
+          <a class="wf-btn ghost" href="#/progress">← К прогрессу</a>
+        </div>
+
+        <div class="wf-note">
+          Две колонки: слева — требования и поля матрицы, справа — материалы для изучения.
+        </div>
+
+        <div class="wf-grid cols-2">
+          <div class="wf-col">
+            <section class="wf-panel" data-kit="RequirementsPanel">
+              <div class="wf-panel-header">
+                <h2 class="wf-h2">Требования для защиты</h2>
+              </div>
+              <div class="wf-label">Порог</div>
+              <p class="wf-text">
+                100% AI-assisted задач выше согласованного порога сложности имеют сохранённую
+                спецификацию; все acceptance criteria имеют проверку.
+              </p>
+              <div class="wf-label">Пакет доказательств</div>
+              <ul class="wf-text">
+                <li>Спецификация: цель, контекст, acceptance criteria, ограничения, non-goals, тесты, definition of done</li>
+                <li>harness-log (лог AI-ассистента)</li>
+                <li>PR со ссылкой на задачу/спецификацию</li>
+                <li>Тесты или проверки к каждому acceptance criterion</li>
+              </ul>
+              <div class="wf-label">Чек-лист задачи</div>
+              <ul class="wf-text">
+                <li>Задача из рабочего проекта и рабочего трекера</li>
+                <li>Спецификация сохранена до генерации кода</li>
+                <li>Каждое acceptance criterion имеет тест или проверку</li>
+              </ul>
+            </section>
+
+            <section class="wf-panel" data-kit="DescriptionPanel">
+              <div class="wf-panel-header">
+                <h2 class="wf-h2">Описание</h2>
+              </div>
+              <p class="wf-text">
+                До генерации использует структурированную спецификацию: цель, контекст,
+                acceptance criteria, ограничения, non-goals, тесты и definition of done.
+              </p>
+            </section>
+
+            <section class="wf-panel" data-kit="ControlToolsPanel">
+              <div class="wf-panel-header">
+                <h2 class="wf-h2">Контрольно-оценочные средства</h2>
+              </div>
+              <p class="wf-text">
+                Для 100% AI-assisted задач свыше согласованного порога сложности спецификация
+                сохранена; все acceptance criteria имеют проверку.
+              </p>
+            </section>
+
+            <section class="wf-panel" data-kit="UsefulResourcesPanel">
+              <div class="wf-panel-header">
+                <h2 class="wf-h2">Полезные ресурсы</h2>
+              </div>
+              <p class="wf-text">—</p>
+            </section>
+
+            <section class="wf-panel" data-kit="IndicatorPanel">
+              <div class="wf-panel-header">
+                <h2 class="wf-h2">Индикатор</h2>
+              </div>
+              <p class="wf-text">Спецификация, harness-log, PR и тесты одной завершённой задачи.</p>
+            </section>
+
+            <section class="wf-panel" data-kit="ApproverPanel">
+              <div class="wf-panel-header">
+                <h2 class="wf-h2">Кому можно сдать</h2>
+              </div>
+              <p class="wf-text">ТОКАРЕНКО ПАВЕЛ ВЛАДИМИРОВИЧ</p>
+            </section>
+          </div>
+
+          <div class="wf-col">
+            <section class="wf-panel" data-kit="StudyPlanPanel">
+              <div class="wf-panel-header">
+                <h2 class="wf-h2">Материалы для изучения</h2>
+              </div>
+
+              <div class="wf-card" data-kit="StudyResourceCard">
+                <div class="wf-row">
+                  <div class="wf-col">
+                    <span class="wf-card-title">React Learn</span>
+                    <span class="wf-card-meta">Официальная документация · актуально до 19.03.2027</span>
+                  </div>
+                  <span class="wf-spacer"></span>
+                  <a class="wf-btn primary" href="https://react.dev/learn">Открыть материал</a>
+                </div>
+              </div>
+
+              <div class="wf-card compact" data-kit="StudyResourceCard">
+                <div class="wf-row">
+                  <div class="wf-col">
+                    <span class="wf-card-title">Model Context Protocol — документация</span>
+                    <span class="wf-card-meta">Официальная документация · актуально до 18.01.2027</span>
+                  </div>
+                  <span class="wf-spacer"></span>
+                  <a class="wf-btn secondary" href="https://modelcontextprotocol.io/">Открыть</a>
+                </div>
+              </div>
+
+              <div class="wf-divider"></div>
+
+              <div class="wf-label">Практика</div>
+              <p class="wf-text">
+                Применить на рабочей задаче: Спецификация: цель, контекст, acceptance criteria;
+                harness-log (лог AI-ассистента).
+              </p>
+
+              <div class="wf-label">Самопроверка</div>
+              <ul class="wf-text">
+                <li>Какой порог сложности считается «свыше согласованного»?</li>
+                <li>Где фиксировать спецификацию: в задаче, репозитории или отдельным документом?</li>
+                <li>Какие задачи включаются в выборку 100% AI-assisted задач?</li>
+              </ul>
+            </section>
+          </div>
+        </div>
+
+        <div class="wf-divider"></div>
+
+        <h2 class="wf-h2">Состояния экрана</h2>
+        <div class="wf-grid cols-3">
+          <div class="wf-box" data-kit="LoadingState">
+            <div class="wf-label">Загрузка</div>
+            <div class="wf-progress">
+              <div class="track"><div class="fill" style="width: 60%"></div></div>
+              <div class="progress-label"><span>Загружаем компетенцию…</span><span>60%</span></div>
+            </div>
+            <div class="wf-box dashed" style="min-height: 48px"></div>
+            <div class="wf-box dashed" style="min-height: 48px"></div>
+          </div>
+
+          <div class="wf-box" data-kit="EmptyCriteriaFallback">
+            <div class="wf-label">Нет карточки критериев</div>
+            <div class="wf-box dashed">
+              <div class="wf-label">Слева · доступные поля матрицы</div>
+              <div class="wf-text">Описание · ККО · Индикатор</div>
+              <div class="wf-muted">Требования к защите пока не заполнены · Проверяющий не указан</div>
+            </div>
+            <div class="wf-row">
+              <div class="wf-col">
+                <div class="wf-label">Справа · материалы</div>
+                <div class="wf-muted">Материалы для изучения пока не добавлены</div>
+              </div>
+              <span class="wf-spacer"></span>
+              <a class="wf-btn secondary" href="#/progress">← К прогрессу</a>
+            </div>
+          </div>
+
+          <section class="wf-panel" data-kit="EmptyMaterialsFallback">
+            <div class="wf-panel-header">
+              <h2 class="wf-h2">Материалы для изучения</h2>
+            </div>
+            <div class="wf-box dashed">
+              <div class="wf-text">Материалы для изучения пока не добавлены</div>
+            </div>
+            <div class="wf-label">Практика</div>
+            <p class="wf-text">Применить на рабочей задаче: Спецификация; harness-log.</p>
+            <div class="wf-label">Самопроверка</div>
+            <p class="wf-text">Какой порог сложности считается «свыше согласованного»?</p>
+          </section>
+        </div>
+
+        <div class="wf-grid cols-3">
+          <div class="wf-alert error" data-kit="NotFoundState">
+            <span class="alert-icon">!</span>
+            <div class="alert-body">
+              <div class="alert-title">Компетенция не найдена</div>
+              <div class="alert-text">Проверьте id компетенции или вернитесь к прогрессу.</div>
+              <div class="wf-row">
+                <a class="wf-btn secondary" href="#/progress">← К прогрессу</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="wf-alert error" data-kit="NetworkErrorState">
+            <span class="alert-icon">!</span>
+            <div class="alert-body">
+              <div class="alert-title">Не удалось загрузить компетенцию</div>
+              <div class="alert-text">Попробуйте ещё раз. Проверьте, что API запущен.</div>
+              <div class="wf-row">
+                <button class="wf-btn primary" type="button">Повторить</button>
+                <a class="wf-btn secondary" href="#/progress">← К прогрессу</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="wf-box" data-kit="UnsafeResourceLink">
+            <div class="wf-label">Ссылка материала с недопустимой схемой</div>
+            <div class="wf-text">javascript:alert(1)</div>
+            <div class="wf-muted">Показывается текстом, не кликабельной ссылкой.</div>
+          </div>
+        </div>
+
+        <div class="wf-note">
+          Примечание: двухколоночная компоновка задана пользователем; конкретные MUI-отступы и
+          порядок карточек — предположение до утверждения spec.
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

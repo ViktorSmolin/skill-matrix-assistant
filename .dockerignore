@@ -26,6 +26,7 @@ goal.seed.json
 decisions.json
 submissions.json
 *.md
+!skills/**
 .env
 .env.*
 !.env.example

@@ -3,6 +3,10 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const PROJECT_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
+const MATERIALS_SKILL_PATH = path.join(PROJECT_ROOT, 'skills', 'learning-materials', 'SKILL.md');
 
 /** Найденный агентом учебный материал. */
 export interface LearningMaterial {
@@ -75,7 +79,20 @@ const DEFAULT_TIMEOUT_MS = 120_000;
 const MAX_OUTPUT_BYTES = 2 * 1024 * 1024;
 const MAX_MATERIALS = 3;
 
-/** Собирает понятный агенту запрос строго на JSON-ответ с 1–3 материалами. */
+/** Читает скил приложения «Материалы для изучения» без YAML-frontmatter. */
+export function loadLearningMaterialsSkill(): string {
+  if (!fs.existsSync(MATERIALS_SKILL_PATH)) {
+    throw new DeepSeekHarnessError(
+      `Не найден скил приложения: ${path.relative(PROJECT_ROOT, MATERIALS_SKILL_PATH)}.`,
+      'HARNESS_ERROR',
+      500,
+    );
+  }
+  const raw = fs.readFileSync(MATERIALS_SKILL_PATH, 'utf8').replace(/^\uFEFF/, '');
+  return raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '').trim();
+}
+
+/** Собирает запрос к DeepSeek Harness по скилу приложения и карточке компетенции. */
 export function buildMaterialPrompt(input: MaterialSearchInput): string {
   const competence = {
     id: input.competenceId,
@@ -89,14 +106,9 @@ export function buildMaterialPrompt(input: MaterialSearchInput): string {
   };
 
   return [
-    'Ты — помощник по изучению технических компетенций. Нужно найти актуальные материалы для изучения конкретной компетенции.',
-    'Используй только веб-поиск и чтение веб-страниц. Не читай и не изменяй локальные файлы, не запускай shell-команды и не используй внутренние инструменты кроме поиска и открытия страниц.',
-    'Найди от 1 до 3 действительно полезных материалов: официальную документацию, сильный практический гайд или курс. Проверь, что каждая ссылка открывается и относится к теме компетенции.',
-    'Не придумывай ссылки, названия и факты. Если подходящих материалов нет — верни пустой массив materials.',
-    'Ответь строго одним JSON-объектом без markdown и пояснений вне JSON:',
-    '{"materials":[{"title":"...","url":"https://...","source":"...","snippet":"...","reason":"..."}]}',
+    loadLearningMaterialsSkill(),
     '',
-    'Компетенция:',
+    '## Карточка компетенции',
     JSON.stringify(competence, null, 2),
   ].join('\n');
 }

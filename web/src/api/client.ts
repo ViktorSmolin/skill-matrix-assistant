@@ -4,6 +4,7 @@ import type {
   EvidencePlan,
   ImportSummary,
   MatchSuggestion,
+  MatrixImportResult,
   ProgressSnapshot,
   SkillMatrixSyncResult,
   TaskCard,
@@ -83,6 +84,8 @@ function mapRequestError(error: unknown, timedOut: boolean): never {
 interface RequestOptions {
   method?: 'GET' | 'POST' | 'DELETE';
   body?: unknown;
+  rawBody?: BodyInit;
+  contentType?: string;
   headers?: Record<string, string>;
   signal?: AbortSignal;
   parse?: 'json' | 'text';
@@ -105,8 +108,11 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
   try {
     const baseUrl = resolveApiBaseUrl(import.meta.env.VITE_API_BASE_URL);
     const headers: Record<string, string> = { ...options.headers };
-    let body: string | undefined;
-    if (options.body !== undefined) {
+    let body: BodyInit | undefined;
+    if (options.rawBody !== undefined) {
+      if (options.contentType) headers['content-type'] = options.contentType;
+      body = options.rawBody;
+    } else if (options.body !== undefined) {
       headers['content-type'] = 'application/json';
       body = JSON.stringify(options.body);
     }
@@ -211,6 +217,19 @@ export function getEvidencePackMarkdown(
   signal?: AbortSignal,
 ): Promise<string> {
   return request<string>(packMarkdownPath(taskId, competenceId), { signal, parse: 'text' });
+}
+
+/** Загружает Excel-файл матрицы компетенций на сервер. */
+export function importMatrix(file: File, signal?: AbortSignal): Promise<MatrixImportResult> {
+  return request<MatrixImportResult>(
+    `/api/skill-matrix/matrix/import?fileName=${encodeURIComponent(file.name)}`,
+    {
+      method: 'POST',
+      rawBody: file,
+      contentType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+      signal,
+    },
+  );
 }
 
 /** Синхронизирует профиль и официальный план с матрицей компетенций по токену Keycloak. */

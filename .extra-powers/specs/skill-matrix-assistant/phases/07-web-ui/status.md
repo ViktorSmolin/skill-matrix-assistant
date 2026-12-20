@@ -45,6 +45,7 @@ SPA на React 19 + Vite поверх Fastify API: прогресс, задач�
 - По запросу пользователя добавлена интеграция с матрицей компетенций: Keycloak-вход в UI и `POST /api/skill-matrix/sync` на сервере; подтягиваются подтверждённые/изучаемые компетенции и официальный плановый уровень (`get_competences`, `find_by_specialization`, `get_levels`), обновляются `profile.seed.json` и `goal.seed.json`, покрыто `tests/skill-matrix-sync.test.ts`.
 - По запросу пользователя UI переведён на Material UI 7 (`web/src/theme.ts`, компоненты/страницы на MUI); блок «Следующие действия» убран с экрана прогресса, вместо него показываются официальный план матрицы, изучаемые и защищённые компетенции. Плоский CSS из исходного spec заменён темой MUI + минимальным `styles.css`.
 - По запросу пользователя добавлена тёмная тема MUI и переключатель светлая/тёмная в шапке с сохранением выбора в `localStorage` (по умолчанию тёмная).
+- По запросу пользователя добавлена загрузка Excel-матрицы через приложение: `POST /api/skill-matrix/matrix/import`, кнопка «Загрузить матрицу (.xlsx)» на экране «Прогресс», парсер `src/core/matrix/importExcel.ts`; `matrix.seed.json` обновлён из `Competency_matrix_report.xlsx` (101 компетенция), `thresholds` сохранены, покрыто `tests/matrix-import.test.ts`.
 
 ### Follow-up
 

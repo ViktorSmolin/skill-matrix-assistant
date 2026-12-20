@@ -71,6 +71,21 @@ export interface ProgressSnapshot {
   confirmed: ProfileCompetenceView[];
 }
 
+/** Итог импорта Excel-матрицы компетенций. */
+export interface MatrixImportResult {
+  fileName: string;
+  sheetName: string;
+  version: string;
+  importedAt: string;
+  counts: {
+    total: number;
+    actual: number;
+    byCategory: Record<string, number>;
+    clusters: number;
+  };
+  warnings: string[];
+}
+
 /** Итог синхронизации с матрицей компетенций. */
 export interface SkillMatrixSyncResult {
   syncedAt: string;

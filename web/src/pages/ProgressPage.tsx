@@ -2,6 +2,7 @@ import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import LoginIcon from '@mui/icons-material/Login';
 import LogoutIcon from '@mui/icons-material/Logout';
 import SyncIcon from '@mui/icons-material/Sync';
+import UploadFileIcon from '@mui/icons-material/UploadFile';
 import {
   Accordion,
   AccordionDetails,
@@ -21,12 +22,14 @@ import {
   Typography,
 } from '@mui/material';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import { useState } from 'react';
-import { ApiError, getProgress, syncSkillMatrix } from '../api';
+import { useEffect, useRef, useState, type ChangeEvent } from 'react';
+import { ApiError, getProgress, importMatrix, syncSkillMatrix, type MatrixImportResult } from '../api';
 import { EmptyState, ErrorState, LoadingState } from '../components/AsyncState';
 import { useAsyncResource } from '../hooks/useAsyncResource';
 import { useKeycloakAuth } from '../hooks/useKeycloakAuth';
 import { formatDate, progressPercent } from '../utils/format';
+
+const MAX_MATRIX_UPLOAD_BYTES = 5 * 1024 * 1024;
 
 const statGridSx = {
   display: 'grid',
@@ -51,9 +54,57 @@ function StatBox({ label, value }: { label: string; value: string }) {
 export function ProgressPage() {
   const resource = useAsyncResource((signal) => getProgress(signal), []);
   const auth = useKeycloakAuth();
+  const uploadAbortRef = useRef<AbortController | null>(null);
   const [syncing, setSyncing] = useState(false);
   const [syncNotice, setSyncNotice] = useState<string | null>(null);
   const [syncError, setSyncError] = useState<string | null>(null);
+  const [matrixUploading, setMatrixUploading] = useState(false);
+  const [matrixResult, setMatrixResult] = useState<MatrixImportResult | null>(null);
+  const [matrixError, setMatrixError] = useState<string | null>(null);
+
+  useEffect(
+    () => () => {
+      uploadAbortRef.current?.abort();
+    },
+    [],
+  );
+
+  async function handleMatrixFileChange(event: ChangeEvent<HTMLInputElement>): Promise<void> {
+    const input = event.currentTarget;
+    const file = input.files?.[0];
+    input.value = '';
+    if (!file || matrixUploading) return;
+
+    setMatrixResult(null);
+    setMatrixError(null);
+    if (!/\.(xlsx|xlsm)$/i.test(file.name)) {
+      setMatrixError('Выберите файл Excel с расширением .xlsx или .xlsm.');
+      return;
+    }
+    if (file.size > MAX_MATRIX_UPLOAD_BYTES) {
+      setMatrixError('Файл больше 5 МиБ. Загрузите матрицу меньшего размера.');
+      return;
+    }
+
+    const controller = new AbortController();
+    uploadAbortRef.current?.abort();
+    uploadAbortRef.current = controller;
+    setMatrixUploading(true);
+    try {
+      const result = await importMatrix(file, controller.signal);
+      if (controller.signal.aborted) return;
+      setMatrixResult(result);
+      resource.reload();
+    } catch (error) {
+      if (controller.signal.aborted) return;
+      setMatrixError(
+        error instanceof Error ? error.message : 'Не удалось загрузить матрицу компетенций.',
+      );
+    } finally {
+      if (uploadAbortRef.current === controller) uploadAbortRef.current = null;
+      if (!controller.signal.aborted) setMatrixUploading(false);
+    }
+  }
 
   async function handleSync(): Promise<void> {
     if (syncing) return;
@@ -145,6 +196,21 @@ export function ProgressPage() {
               Войти через Keycloak
             </Button>
           )}
+          <Button
+            variant="outlined"
+            component="label"
+            startIcon={<UploadFileIcon />}
+            disabled={matrixUploading}
+          >
+            {matrixUploading ? 'Загружаем матрицу…' : 'Загрузить матрицу (.xlsx)'}
+            <input
+              hidden
+              type="file"
+              accept=".xlsx,.xlsm,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+              aria-label="Файл Excel с матрицей компетенций"
+              onChange={(event) => void handleMatrixFileChange(event)}
+            />
+          </Button>
           <Button variant="contained" endIcon={<ArrowForwardIcon />} href="#/tasks">
             Открыть задачи
           </Button>
@@ -154,6 +220,19 @@ export function ProgressPage() {
       {auth.error && <Alert severity="warning">Не удалось подключиться к Keycloak: {auth.error}</Alert>}
       {syncNotice && <Alert severity="success">{syncNotice}</Alert>}
       {syncError && <Alert severity="error">{syncError}</Alert>}
+      {matrixResult && (
+        <Alert severity={matrixResult.warnings.length > 0 ? 'warning' : 'success'}>
+          Матрица обновлена: {matrixResult.fileName}, лист «{matrixResult.sheetName}», версия{' '}
+          {matrixResult.version}. Компетенций: {matrixResult.counts.total} (актуальных:{' '}
+          {matrixResult.counts.actual}).
+          {matrixResult.warnings.length > 0 && (
+            <Typography variant="body2" sx={{ mt: 0.5 }}>
+              {matrixResult.warnings.join('; ')}
+            </Typography>
+          )}
+        </Alert>
+      )}
+      {matrixError && <Alert severity="error">{matrixError}</Alert>}
       {progress.alerts.map((alert) => (
         <Alert key={alert} severity="warning">
           {alert}

@@ -1,14 +1,14 @@
 {
   "schemaVersion": "1.0.0",
   "kind": "competency_matrix",
-  "importedAt": "2026-12-17T15:58:40.218Z",
-  "version": "2026-12-11",
+  "importedAt": "2026-12-20T15:07:05.702Z",
+  "version": "2026-12-20",
   "source": {
-    "format": "json-api",
-    "fileName": "specialization.json",
-    "sha256": "9dbe10d0c7306993bad684b06080c55e3166848d60301b8b4d990dcb7112d8bc",
-    "sheetName": null,
-    "headerRow": null
+    "format": "xlsx",
+    "fileName": "Competency_matrix_report.xlsx",
+    "sha256": "3e626b7c097538957f06dad418c079f4dcf12de9e6242e6b5607061ac9fcf51a",
+    "sheetName": "Оценка сотрудников - дек 2026",
+    "headerRow": 5
   },
   "matrix": {
     "specialization": "PRG.FRNT",
@@ -33,14 +33,14 @@
   "counts": {
     "total": 101,
     "actual": 101,
-    "archivedSkipped": 59,
     "byCategory": {
       "Эффективность": 11,
       "Лидерство": 7,
-      "Основные": 66,
-      "Дополнительные": 17
+      "Основные": 62,
+      "Дополнительные": 21
     },
-    "clusters": 28
+    "clusters": 28,
+    "archivedSkipped": 0
   },
   "validation": {
     "ok": true,
@@ -53,28 +53,123 @@
       "code": "BASIC",
       "clusters": [
         {
+          "key": "1:AI Engineering",
+          "name": "AI Engineering",
+          "competenceIds": [
+            8379,
+            8380,
+            8377,
+            8375,
+            8378,
+            8381,
+            8373,
+            8376,
+            8407,
+            8374,
+            8408
+          ],
+          "count": 11
+        },
+        {
+          "key": "1:HTML/CSS",
+          "name": "HTML/CSS",
+          "competenceIds": [
+            8340,
+            8341,
+            8338,
+            8342,
+            8339
+          ],
+          "count": 5
+        },
+        {
+          "key": "1:HTTP и данные",
+          "name": "HTTP и данные",
+          "competenceIds": [
+            8345,
+            8347,
+            8348,
+            8346
+          ],
+          "count": 4
+        },
+        {
           "key": "1:JavaScript",
           "name": "JavaScript",
           "competenceIds": [
-            8333,
-            8330,
-            8331,
-            8332,
-            8334,
             8335,
+            8331,
+            8333,
+            8337,
             8336,
-            8337
+            8332,
+            8330,
+            8334
           ],
           "count": 8
+        },
+        {
+          "key": "1:React 19+",
+          "name": "React 19+",
+          "competenceIds": [
+            8354,
+            8356,
+            8353,
+            8355,
+            8352,
+            8350,
+            8349,
+            8351
+          ],
+          "count": 8
+        },
+        {
+          "key": "1:Senior-экспертиза",
+          "name": "Senior-экспертиза",
+          "competenceIds": [
+            8382,
+            8383,
+            8384
+          ],
+          "count": 3
+        },
+        {
+          "key": "1:Web API",
+          "name": "Web API",
+          "competenceIds": [
+            8399,
+            8400,
+            8401,
+            8402,
+            8398
+          ],
+          "count": 5
+        },
+        {
+          "key": "1:Безопасность",
+          "name": "Безопасность",
+          "competenceIds": [
+            8367
+          ],
+          "count": 1
+        },
+        {
+          "key": "1:Доступность",
+          "name": "Доступность",
+          "competenceIds": [
+            8368,
+            8344
+          ],
+          "count": 2
         },
         {
           "key": "1:Инженерная база",
           "name": "Инженерная база",
           "competenceIds": [
             8328,
+            8329,
             8326,
-            8327,
-            8329
+            8327
           ],
           "count": 4
         },
@@ -86,123 +181,6 @@
             8372
           ],
           "count": 2
-        },
-        {
-          "key": "1:HTML/CSS",
-          "name": "HTML/CSS",
-          "competenceIds": [
-            8338,
-            8340,
-            8342,
-            8339,
-            8341
-          ],
-          "count": 5
-        },
-        {
-          "key": "1:React 19+",
-          "name": "React 19+",
-          "competenceIds": [
-            8349,
-            8350,
-            8351,
-            8353,
-            8352,
-            8354,
-            8355,
-            8356
-          ],
-          "count": 8
-        },
-        {
-          "key": "1:HTTP и данные",
-          "name": "HTTP и данные",
-          "competenceIds": [
-            8345,
-            8347,
-            8346,
-            8348
-          ],
-          "count": 4
-        },
-        {
-          "key": "1:AI Engineering",
-          "name": "AI Engineering",
-          "competenceIds": [
-            8375,
-            8373,
-            8374,
-            8377,
-            8376,
-            8379,
-            8378,
-            8380,
-            8381,
-            8407,
-            8408
-          ],
-          "count": 11
-        },
-        {
-          "key": "1:Сборка и поставка",
-          "name": "Сборка и поставка",
-          "competenceIds": [
-            8361,
-            8362,
-            8363
-          ],
-          "count": 3
-        },
-        {
-          "key": "1:Доступность",
-          "name": "Доступность",
-          "competenceIds": [
-            8343,
-            8344
-          ],
-          "count": 2
-        },
-        {
-          "key": "1:Тестирование",
-          "name": "Тестирование",
-          "competenceIds": [
-            8357,
-            8358,
-            8359,
-            8360
-          ],
-          "count": 4
-        },
-        {
-          "key": "1:Безопасность",
-          "name": "Безопасность",
-          "competenceIds": [
-            8367,
-            8368
-          ],
-          "count": 2
-        },
-        {
-          "key": "1:Web API",
-          "name": "Web API",
-          "competenceIds": [
-            8399,
-            8400,
-            8401,
-            8398,
-            8402
-          ],
-          "count": 5
-        },
-        {
-          "key": "1:Архитектура",
-          "name": "Архитектура",
-          "competenceIds": [
-            8364,
-            8365,
-            8366
-          ],
-          "count": 3
         },
         {
           "key": "1:Наблюдаемость",
@@ -221,14 +199,25 @@
           "count": 1
         },
         {
-          "key": "1:Senior-экспертиза",
-          "name": "Senior-экспертиза",
+          "key": "1:Сборка и поставка",
+          "name": "Сборка и поставка",
           "competenceIds": [
-            8382,
-            8383,
-            8384
+            8361,
+            8362,
+            8363
           ],
           "count": 3
+        },
+        {
+          "key": "1:Тестирование",
+          "name": "Тестирование",
+          "competenceIds": [
+            8359,
+            8358,
+            8357,
+            8360
+          ],
+          "count": 4
         }
       ]
     },
@@ -238,29 +227,71 @@
       "code": "ADDITIONAL",
       "clusters": [
         {
-          "key": "2:Legacy",
-          "name": "Legacy",
-          "competenceIds": [
-            8388,
-            8389
-          ],
-          "count": 2
-        },
-        {
-          "key": "2:Vue",
-          "name": "Vue",
-          "competenceIds": [
-            8385,
-            8386,
-            8387
-          ],
-          "count": 3
-        },
-        {
           "key": "2:Bun",
           "name": "Bun",
           "competenceIds": [
             8395
+          ],
+          "count": 1
+        },
+        {
+          "key": "2:Data/API",
+          "name": "Data/API",
+          "competenceIds": [
+            8404,
+            8405
+          ],
+          "count": 2
+        },
+        {
+          "key": "2:Frontend Security",
+          "name": "Frontend Security",
+          "competenceIds": [
+            8406
+          ],
+          "count": 1
+        },
+        {
+          "key": "2:Legacy",
+          "name": "Legacy",
+          "competenceIds": [
+            8389,
+            8388
+          ],
+          "count": 2
+        },
+        {
+          "key": "2:Microfrontend",
+          "name": "Microfrontend",
+          "competenceIds": [
+            8396
+          ],
+          "count": 1
+        },
+        {
+          "key": "2:Next.js",
+          "name": "Next.js",
+          "competenceIds": [
+            8391,
+            8392,
+            8390
+          ],
+          "count": 3
+        },
+        {
+          "key": "2:Node.js",
+          "name": "Node.js",
+          "competenceIds": [
+            8393,
+            8394
+          ],
+          "count": 2
+        },
+        {
+          "key": "2:PWA",
+          "name": "PWA",
+          "competenceIds": [
+            8397
           ],
           "count": 1
         },
@@ -273,56 +304,25 @@
           "count": 1
         },
         {
-          "key": "2:Node.js",
-          "name": "Node.js",
+          "key": "2:Vue",
+          "name": "Vue",
           "competenceIds": [
-            8393,
-            8394
-          ],
-          "count": 2
-        },
-        {
-          "key": "2:Data/API",
-          "name": "Data/API",
-          "competenceIds": [
-            8405,
-            8404
-          ],
-          "count": 2
-        },
-        {
-          "key": "2:Next.js",
-          "name": "Next.js",
-          "competenceIds": [
-            8390,
-            8391,
-            8392
+            8387,
+            8385,
+            8386
           ],
           "count": 3
         },
         {
-          "key": "2:PWA",
-          "name": "PWA",
+          "key": "2:Архитектура",
+          "name": "Архитектура",
           "competenceIds": [
-            8397
+            8343,
+            8364,
+            8365,
+            8366
           ],
-          "count": 1
-        },
-        {
-          "key": "2:Frontend Security",
-          "name": "Frontend Security",
-          "competenceIds": [
-            8406
-          ],
-          "count": 1
-        },
-        {
-          "key": "2:Microfrontend",
-          "name": "Microfrontend",
-          "competenceIds": [
-            8396
-          ],
-          "count": 1
+          "count": 4
         }
       ]
     },
@@ -339,13 +339,13 @@
             539,
             540,
             546,
+            544,
             547,
             543,
             538,
             541,
             542,
-            537,
-            544
+            537
           ],
           "count": 11
         }
@@ -427,7 +427,7 @@
       "description": "Умеет ставить SMART задачи коллегам, берет на себя ответственность",
       "controlEvaluationTools": "Источник данных: план работ",
       "usefulResources": null,
-      "indicator": "90% поставленных  задач выполнены в срок",
+      "indicator": "90% поставленных задач выполнены в срок",
       "levels": [
         {
           "level": "Trainee",
@@ -592,7 +592,7 @@
       "clusterTypeId": 3,
       "cluster": "Эффективность",
       "clusterKey": "3:Эффективность",
-      "description": "Умение планировать свой день, неделю, следование плану, умение подстраиваться под ситуацию для оптимизации своего времени ",
+      "description": "Умение планировать свой день, неделю, следование плану, умение подстраиваться под ситуацию для оптимизации своего времени",
       "controlEvaluationTools": "Наблюдение в практической деятельности. Источник данных: Pmsys\\Azure",
       "usefulResources": null,
       "indicator": "сроки не сдвигаются более чем на 10%, порядок исполнения задач не меняется более чем на 10%",
@@ -721,7 +721,7 @@
       "description": "Базовые принципы: планирование спринта, дйэлики, демо, ретроспективы, работа с Kanban/\\Scrum доской",
       "controlEvaluationTools": "Наблюдение в практической деятельности. Источник данных : Azure",
       "usefulResources": null,
-      "indicator": "Сотрудник демонстрирует навык работы по Agile методологии, выполняет создание решения  без четкого технического задания, карточка продвигается по доске проекта в соответствии со сроками и зафиксированными объемами работ",
+      "indicator": "Сотрудник демонстрирует навык работы по Agile методологии, выполняет создание решения без четкого технического задания, карточка продвигается по доске проекта в соответствии со сроками и зафиксированными объемами работ",
       "levels": [
         {
           "level": "Trainee",
@@ -1099,7 +1099,7 @@
       "description": "Выполнение экспертизы технической документации",
       "controlEvaluationTools": "Анализ технической документации",
       "usefulResources": null,
-      "indicator": "Не более 20% изменений прошедших экспертизу  специалиста получают дополнительные замечания по этому направлению",
+      "indicator": "Не более 20% изменений прошедших экспертизу специалиста получают дополнительные замечания по этому направлению",
       "levels": [
         {
           "level": "Trainee",
@@ -1751,11 +1751,11 @@
     {
       "id": 8343,
       "name": "Базовая доступность интерфейса",
-      "category": "Основные",
-      "categoryId": 1,
-      "clusterTypeId": 1,
-      "cluster": "Доступность",
-      "clusterKey": "1:Доступность",
+      "category": "Дополнительные",
+      "categoryId": 2,
+      "clusterTypeId": 2,
+      "cluster": "Архитектура",
+      "clusterKey": "2:Архитектура",
       "description": "Обеспечивает клавиатурную навигацию, видимый focus, accessible name, корректный tab order и управление фокусом.",
       "controlEvaluationTools": "100% новых пользовательских сценариев проходят без мыши; 0 critical/serious axe-ошибок в изменённой области.",
       "usefulResources": null,
@@ -2457,11 +2457,11 @@
     {
       "id": 8364,
       "name": "Декомпозиция и границы модулей",
-      "category": "Основные",
-      "categoryId": 1,
-      "clusterTypeId": 1,
+      "category": "Дополнительные",
+      "categoryId": 2,
+      "clusterTypeId": 2,
       "cluster": "Архитектура",
-      "clusterKey": "1:Архитектура",
+      "clusterKey": "2:Архитектура",
       "description": "Разделяет UI, доменную логику, интеграции и инфраструктуру; управляет зависимостями и публичными API модулей.",
       "controlEvaluationTools": "Циклические зависимости отсутствуют; не менее 80% изменений подсистемы не требуют нарушения её публичных границ.",
       "usefulResources": null,
@@ -2487,11 +2487,11 @@
     {
       "id": 8365,
       "name": "Технические решения и ADR",
-      "category": "Основные",
-      "categoryId": 1,
-      "clusterTypeId": 1,
+      "category": "Дополнительные",
+      "categoryId": 2,
+      "clusterTypeId": 2,
       "cluster": "Архитектура",
-      "clusterKey": "1:Архитектура",
+      "clusterKey": "2:Архитектура",
       "description": "Сравнивает варианты по ограничениям, стоимости поддержки, безопасности, производительности и миграции; фиксирует принятое решение.",
       "controlEvaluationTools": "Для минимум 2 значимых решений за период зафиксированы альтернативы, последствия и результат проверки после внедрения.",
       "usefulResources": null,
@@ -2513,11 +2513,11 @@
     {
       "id": 8366,
       "name": "Эволюция legacy",
-      "category": "Основные",
-      "categoryId": 1,
-      "clusterTypeId": 1,
+      "category": "Дополнительные",
+      "categoryId": 2,
+      "clusterTypeId": 2,
       "cluster": "Архитектура",
-      "clusterKey": "1:Архитектура",
+      "clusterKey": "2:Архитектура",
       "description": "Планирует инкрементальную миграцию JS/jQuery или старых React-решений, вводит anti-corruption boundary, тесты и критерии завершения.",
       "controlEvaluationTools": "Миграция выполнена без блокирующего простоя; legacy-поверхность уменьшена по измеримой метрике минимум на 20% или достигнут согласованный этап.",
       "usefulResources": null,
@@ -2576,8 +2576,8 @@
       "category": "Основные",
       "categoryId": 1,
       "clusterTypeId": 1,
-      "cluster": "Безопасность",
-      "clusterKey": "1:Безопасность",
+      "cluster": "Доступность",
+      "clusterKey": "1:Доступность",
       "description": "Определяет assets, trust boundaries, abuse cases и меры защиты для значимых функций: auth, upload, iframe, realtime, AI output и внешние интеграции.",
       "controlEvaluationTools": "Не менее 2 моделей за период; 100% high-risk мер реализованы либо формально приняты владельцем риска.",
       "usefulResources": null,

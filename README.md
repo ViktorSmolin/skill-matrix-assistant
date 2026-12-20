@@ -64,6 +64,8 @@ UI откроется на `http://localhost:5173`; запросы `/api` про
 
 Экраны: «Прогресс», «Задачи» (список, форма добавления/редактирования задачи, импорт JSON и удаление с подтверждением), «Задача и матчи», «Пакет доказательств» (скачивание Markdown и копирование комментария). Переходы на задачу и пакет используют hash-маршруты и кодируют `taskId` с `#`: `#/tasks/AB%231001`.
 
+Матрицу компетенций можно обновить из Excel прямо в приложении: на экране «Прогресс» кнопка **«Загрузить матрицу (.xlsx)»** разбирает файл, валидирует его и атомарно обновляет `matrix.seed.json` (пороги и остальные метаданные сохраняются). Поддерживается формат `Competency_matrix_report.xlsx`.
+
 Сборка и предпросмотр:
 
 ```powershell
@@ -111,6 +113,7 @@ docker compose up --build -d
 - `GET /api/tasks/:taskId/competences/:competenceId/plan`
 - `GET /api/tasks/:taskId/competences/:competenceId/pack` (`?format=markdown`)
 - `GET /api/competences/:id/study`
+- `POST /api/skill-matrix/matrix/import?fileName=...` — загрузка Excel-матрицы (тело запроса — бинарный `.xlsx`)
 
 `taskId` с `#` в пути кодируется: `/api/tasks/AB%231001`. Ошибки приходят в JSON `{ "error": { "code": "...", "message": "..." } }`.
 

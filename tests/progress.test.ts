@@ -24,9 +24,9 @@ describe('calculateProgress', () => {
     expect(snapshot.targetLevel).toBe('Middle+');
 
     const main = snapshot.categories.find((c) => c.id === 1)!;
-    expect(main).toMatchObject({ score: 0, targetThreshold: 128, missing: 63 });
+    expect(main).toMatchObject({ score: 0, targetThreshold: 128, missing: 59 });
     const additional = snapshot.categories.find((c) => c.id === 2)!;
-    expect(additional).toMatchObject({ score: 0, targetThreshold: 42, missing: 17 });
+    expect(additional).toMatchObject({ score: 0, targetThreshold: 42, missing: 21 });
     const efficiency = snapshot.categories.find((c) => c.id === 3)!;
     expect(efficiency).toMatchObject({ score: 7, targetThreshold: 15, missing: 7 });
     const leadership = snapshot.categories.find((c) => c.id === 4)!;
@@ -40,8 +40,8 @@ describe('calculateProgress', () => {
     const snapshot = calculateProgress(matrix, profile, goal);
     expect(snapshot.missing.total).toBe(87);
     expect(snapshot.missing.byCategory).toEqual({
-      Основные: 63,
-      Дополнительные: 17,
+      Основные: 59,
+      Дополнительные: 21,
       Эффективность: 7,
     });
     expect(snapshot.missing.byStatus).toEqual({ studying: 4, not_started: 83 });

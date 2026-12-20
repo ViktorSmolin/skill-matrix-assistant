@@ -31,6 +31,9 @@ describe('calculateProgress', () => {
     expect(efficiency).toMatchObject({ score: 7, targetThreshold: 15, missing: 7 });
     const leadership = snapshot.categories.find((c) => c.id === 4)!;
     expect(leadership.affectsLevel).toBe(false);
+    expect(snapshot.studying.map((c) => c.competenceId)).toEqual([8375, 8374, 8377, 8379]);
+    expect(snapshot.studying[0]?.name).toContain('Spec-driven');
+    expect(snapshot.confirmed).toHaveLength(4);
   });
 
   it('считает остаток, кластеры, статусы и предупреждения', () => {

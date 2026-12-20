@@ -41,6 +41,16 @@ export interface OfficialPlanSnapshot {
   missingClusters: string[];
 }
 
+/** Компетенция из профиля сотрудника с названием из матрицы. */
+export interface ProfileCompetenceView {
+  competenceId: number;
+  name: string;
+  category: string;
+  cluster: string;
+  knowledge?: string;
+  date?: string;
+}
+
 /** Снимок прогресса, который отдаёт API. */
 export interface ProgressSnapshot {
   approvedLevel: string | null;
@@ -57,6 +67,8 @@ export interface ProgressSnapshot {
   nextActions: NextAction[];
   alerts: string[];
   official: OfficialPlanSnapshot | null;
+  studying: ProfileCompetenceView[];
+  confirmed: ProfileCompetenceView[];
 }
 
 /** Итог синхронизации с матрицей компетенций. */

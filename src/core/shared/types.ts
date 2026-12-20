@@ -57,6 +57,15 @@ export interface ProfileCompetenceRef {
   addedAt?: string;
 }
 
+export interface ProfileCompetenceView {
+  competenceId: number;
+  name: string;
+  category: string;
+  cluster: string;
+  knowledge?: string;
+  date?: string;
+}
+
 export interface OfficialPlanSnapshot {
   fetchedAt: string;
   currentLevel: string | null;

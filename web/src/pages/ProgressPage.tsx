@@ -153,6 +153,62 @@ export function ProgressPage() {
         </section>
       )}
 
+      <section className="section" aria-label="Компетенции на изучении">
+        <div className="section-header">
+          <h2>Компетенции на изучении</h2>
+          <span className="muted">Всего: {progress.studying.length}</span>
+        </div>
+        {progress.studying.length === 0 ? (
+          <p className="muted">
+            Компетенций на изучении нет. Добавь их в матрице и нажми «Обновить из матрицы».
+          </p>
+        ) : (
+          <div className="card-grid">
+            {progress.studying.map((item) => (
+              <article key={item.competenceId} className="card">
+                <header className="card-header">
+                  <h3>
+                    {item.competenceId} · {item.name}
+                  </h3>
+                </header>
+                {item.knowledge && (
+                  <div className="badge-row">
+                    <span className="badge badge-warning">{item.knowledge}</span>
+                  </div>
+                )}
+                <p className="muted">
+                  {item.category} · {item.cluster}
+                  {item.date ? ` · добавлена ${formatDate(item.date)}` : ''}
+                </p>
+              </article>
+            ))}
+          </div>
+        )}
+      </section>
+
+      <details className="details">
+        <summary>Защищённые компетенции ({progress.confirmed.length})</summary>
+        {progress.confirmed.length === 0 ? (
+          <p className="muted">Подтверждённых компетенций нет.</p>
+        ) : (
+          <ul className="compact-list">
+            {progress.confirmed.map((item) => (
+              <li key={item.competenceId}>
+                <strong>
+                  {item.competenceId} · {item.name}
+                </strong>
+                <span className="muted">
+                  {' '}
+                  · {item.category} · {item.cluster}
+                  {item.knowledge ? ` · ${item.knowledge}` : ''}
+                  {item.date ? ` · подтверждена ${formatDate(item.date)}` : ''}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </details>
+
       {progress.alerts.length > 0 && (
         <div className="stack" role="status">
           {progress.alerts.map((alert) => (

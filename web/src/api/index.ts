@@ -30,6 +30,7 @@ export type {
   MatchVerdict,
   NextAction,
   OfficialPlanSnapshot,
+  ProfileCompetenceView,
   ProgressSnapshot,
   SkillMatrixSyncResult,
   TaskCard,

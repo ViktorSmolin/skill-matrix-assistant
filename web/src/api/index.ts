@@ -13,6 +13,7 @@ export {
   importTasks,
   parseApiErrorPayload,
   resolveApiBaseUrl,
+  searchCompetenceMaterials,
   syncSkillMatrix,
 } from './client';
 export type { ApiErrorPayload } from './client';
@@ -21,6 +22,7 @@ export type {
   CategoryProgress,
   ClusterGap,
   CompetenceDetail,
+  CompetenceMaterial,
   CompetenceRequirements,
   DeleteTaskResult,
   EvidenceAction,
@@ -32,6 +34,7 @@ export type {
   ImportSummary,
   MatchSuggestion,
   MatchVerdict,
+  MaterialSearchResult,
   MatrixImportResult,
   NextAction,
   OfficialPlanSnapshot,

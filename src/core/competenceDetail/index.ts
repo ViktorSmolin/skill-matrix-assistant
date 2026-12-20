@@ -2,6 +2,8 @@ import { getCriteriaCard, type CriteriaCard, type CriteriaSeed } from '../criter
 import { buildStudyPlan, type ResourcesSeed, type StudyPlan } from '../learning/index.js';
 import type { MatrixSeed } from '../shared/index.js';
 
+const EMPTY_RESOURCES: ResourcesSeed = { schemaVersion: '1.0.0', resources: [] };
+
 export interface CompetenceRequirements {
   threshold: string;
   evidencePackage: string[];
@@ -37,7 +39,6 @@ export function buildCompetenceDetail(
   competenceId: number,
   matrix: MatrixSeed,
   criteriaSeed: CriteriaSeed,
-  resourcesSeed: ResourcesSeed,
   now: Date = new Date(),
 ): CompetenceDetail | null {
   const competence = matrix.competencies.find((item) => item.id === competenceId);
@@ -63,6 +64,6 @@ export function buildCompetenceDetail(
     indicator: normalizeText(competence.indicator),
     requirements,
     approver: card ? readApprover(card) : null,
-    studyPlan: card ? buildStudyPlan(competenceId, criteriaSeed, resourcesSeed, now) : null,
+    studyPlan: card ? buildStudyPlan(competenceId, criteriaSeed, EMPTY_RESOURCES, now) : null,
   };
 }

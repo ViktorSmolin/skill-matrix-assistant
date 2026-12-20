@@ -5,6 +5,7 @@ import type {
   EvidencePlan,
   ImportSummary,
   MatchSuggestion,
+  MaterialSearchResult,
   MatrixImportResult,
   ProgressSnapshot,
   SkillMatrixSyncResult,
@@ -12,6 +13,7 @@ import type {
 } from './types';
 import {
   competencePath,
+  materialsSearchPath,
   packMarkdownPath,
   packPath,
   planPath,
@@ -91,6 +93,7 @@ interface RequestOptions {
   headers?: Record<string, string>;
   signal?: AbortSignal;
   parse?: 'json' | 'text';
+  timeoutMs?: number;
 }
 
 async function request<T>(path: string, options: RequestOptions = {}): Promise<T> {
@@ -99,7 +102,7 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
   const timer = setTimeout(() => {
     timedOut = true;
     controller.abort();
-  }, REQUEST_TIMEOUT_MS);
+  }, options.timeoutMs ?? REQUEST_TIMEOUT_MS);
 
   const onAbort = (): void => controller.abort();
   if (options.signal) {
@@ -171,6 +174,18 @@ export function getCompetenceDetail(
   signal?: AbortSignal,
 ): Promise<CompetenceDetail> {
   return request<CompetenceDetail>(competencePath(competenceId), { signal });
+}
+
+/** Ищет учебные материалы компетенции через DeepSeek Harness. */
+export function searchCompetenceMaterials(
+  competenceId: number,
+  signal?: AbortSignal,
+): Promise<MaterialSearchResult> {
+  return request<MaterialSearchResult>(materialsSearchPath(competenceId), {
+    method: 'POST',
+    signal,
+    timeoutMs: 180_000,
+  });
 }
 
 /** Загружает список рабочих задач. */

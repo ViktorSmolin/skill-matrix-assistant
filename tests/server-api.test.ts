@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { FastifyInstance } from 'fastify';
 import { afterEach, describe, expect, it } from 'vitest';
+import { DeepSeekHarnessError, type DeepSeekHarnessService } from '../src/core/deepseekHarness/index.js';
 import { createApp, type ServerConfig } from '../src/server/index.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -196,11 +197,11 @@ describe('server competence detail', () => {
       },
       studyPlan: {
         competenceId: 8375,
-        resources: expect.any(Array),
+        resources: [],
         selfCheck: expect.any(Array),
       },
     });
-    expect((detail.json() as { studyPlan: { resources: unknown[] } }).studyPlan.resources.length).toBeGreaterThanOrEqual(2);
+    expect((detail.json() as { studyPlan: { resources: unknown[] } }).studyPlan.resources).toEqual([]);
     expect((detail.json() as { requirements: unknown }).requirements).not.toHaveProperty('questionsForApprover');
 
     const missing = await app.inject({ method: 'GET', url: '/api/competences/999999' });
@@ -230,6 +231,97 @@ describe('server competence detail', () => {
     const expired = await appExpired.inject({ method: 'GET', url: '/api/competences/8375' });
     expect(expired.statusCode).toBe(200);
     expect((expired.json() as { studyPlan: { resources: unknown[] } }).studyPlan.resources).toEqual([]);
+  });
+});
+
+describe('server competence materials search', () => {
+  it('передаёт контекст компетенции в сервис и возвращает материалы или 503', async () => {
+    const dir = makeTempDir();
+    copyFixtures(dir);
+    const seen: Array<{ competenceId: number; name: string; hasRequirements: boolean }> = [];
+    const fakeService: DeepSeekHarnessService = {
+      async searchMaterials(input) {
+        seen.push({
+          competenceId: input.competenceId,
+          name: input.name,
+          hasRequirements: input.requirements !== null,
+        });
+        return {
+          sessionId: 'session-1',
+          materials: [
+            {
+              title: 'React Learn',
+              url: 'https://react.dev/learn',
+              source: 'react.dev',
+              snippet: 'Учебник',
+              reason: 'Официальный материал',
+            },
+          ],
+        };
+      },
+    };
+    const app = createApp(makeConfig(dir), { logger: false, materialSearchService: fakeService });
+    apps.push(app);
+
+    const response = await app.inject({
+      method: 'POST',
+      url: '/api/competences/8375/materials/search',
+    });
+    expect(response.statusCode).toBe(200);
+    expect(response.json()).toEqual({
+      sessionId: 'session-1',
+      materials: [
+        {
+          title: 'React Learn',
+          url: 'https://react.dev/learn',
+          source: 'react.dev',
+          snippet: 'Учебник',
+          reason: 'Официальный материал',
+        },
+      ],
+    });
+    expect(seen).toEqual([{ competenceId: 8375, name: expect.stringContaining('Spec-driven'), hasRequirements: true }]);
+
+    const fallback = await app.inject({
+      method: 'POST',
+      url: '/api/competences/538/materials/search',
+    });
+    expect(fallback.statusCode).toBe(200);
+    expect(seen[1]).toEqual({ competenceId: 538, name: expect.any(String), hasRequirements: false });
+
+    const missing = await app.inject({
+      method: 'POST',
+      url: '/api/competences/999999/materials/search',
+    });
+    expect(missing.statusCode).toBe(404);
+    expect(errorCode(missing.body)).toBe('NOT_FOUND');
+
+    const badId = await app.inject({
+      method: 'POST',
+      url: '/api/competences/abc/materials/search',
+    });
+    expect(badId.statusCode).toBe(400);
+    expect(errorCode(badId.body)).toBe('BAD_REQUEST');
+
+    const failingApp = createApp(makeConfig(dir), {
+      logger: false,
+      materialSearchService: {
+        async searchMaterials() {
+          throw new DeepSeekHarnessError(
+            'DeepSeek Harness недоступна: нет DEEPSEEK_API_KEY.',
+            'HARNESS_UNAVAILABLE',
+            503,
+          );
+        },
+      },
+    });
+    apps.push(failingApp);
+    const failed = await failingApp.inject({
+      method: 'POST',
+      url: '/api/competences/8375/materials/search',
+    });
+    expect(failed.statusCode).toBe(503);
+    expect(errorCode(failed.body)).toBe('HARNESS_UNAVAILABLE');
   });
 });
 

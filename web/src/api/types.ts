@@ -114,6 +114,21 @@ export interface CompetenceDetail {
   studyPlan: StudyPlan | null;
 }
 
+/** Материал, найденный DeepSeek Harness. */
+export interface CompetenceMaterial {
+  title: string;
+  url: string;
+  source: string;
+  snippet: string;
+  reason: string;
+}
+
+/** Ответ поиска учебных материалов через DeepSeek Harness. */
+export interface MaterialSearchResult {
+  materials: CompetenceMaterial[];
+  sessionId: string | null;
+}
+
 /** Итог импорта Excel-матрицы компетенций. */
 export interface MatrixImportResult {
   fileName: string;

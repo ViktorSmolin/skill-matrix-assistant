@@ -96,6 +96,7 @@ Adversarial: ran agent `ses_d6bdc0e46ffeAOVlysRToZFqch`
 - `npm test` — PASS (23 файла, 93 теста)
 - Ручная проверка в браузере: `#/progress` → карточка 8375 со стрелкой → `#/competences/8375` (все поля и материалы), `#/competences/538` (fallback), `#/competences/999999` (404), сетевая ошибка и «Повторить», возврат «К прогрессу» — PASS.
 - Пост-ревью изменение по запросу пользователя (`!` и popover «Что требуется» в блоке «Описание»): `npm run typecheck` — PASS, `npm run build:web` — PASS, targeted main-тесты — PASS (35); полный `npm test` в текущем окружении дополнительно подхватывает сторонний worktree `.kilo/worktrees/early-coil` и падает на нём из-за отсутствующих зависимостей — к изменению не относится. Проверка UI — в `tests.md` TC-07.
+- Этап 1 DeepSeek Harness: `competenceDetail` больше не отдаёт статические материалы, добавлен `POST /api/competences/:id/materials/search` и кнопка «Найти материалы»; `npm run typecheck`, `npm run build`, `npm run build:web` — PASS; `npx vitest run --exclude ".kilo/**" --exclude "node_modules/**" --exclude "dist/**"` — PASS (24 файла, 99 тестов). Живой вызов DSH без `DEEPSEEK_API_KEY` возвращает понятную 503 `HARNESS_UNAVAILABLE`; UI-проверка — в `tests.md` TC-08.
 
 ## Вердикт
 

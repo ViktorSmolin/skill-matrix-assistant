@@ -1,6 +1,7 @@
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import ErrorOutlineIcon from '@mui/icons-material/ErrorOutline';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
+import SearchIcon from '@mui/icons-material/Search';
 import {
   Alert,
   AlertTitle,
@@ -10,22 +11,24 @@ import {
   Card,
   CardContent,
   IconButton,
+  LinearProgress,
   Link,
   Paper,
   Popover,
   Stack,
   Typography,
 } from '@mui/material';
-import { useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
   ApiError,
   getCompetenceDetail,
+  searchCompetenceMaterials,
   type CompetenceDetail,
-  type StudyPlanResource,
+  type CompetenceMaterial,
 } from '../api';
 import { ErrorState, LoadingState } from '../components/AsyncState';
 import { useAsyncResource } from '../hooks/useAsyncResource';
-import { formatDate, safeHttpUrl } from '../utils/format';
+import { safeHttpUrl } from '../utils/format';
 
 const detailGridSx = {
   display: 'grid',
@@ -157,29 +160,33 @@ function BulletList({ items }: { items: string[] }) {
   );
 }
 
-function formatSourceType(sourceType: string): string {
-  if (sourceType === 'official_docs') return 'Официальная документация';
-  if (sourceType === 'internal_docs' || sourceType === 'internal_doc') return 'Внутренние материалы';
-  return sourceType;
-}
-
-function StudyResourceCard({
-  resource,
+function AgentMaterialCard({
+  material,
   isPrimary,
 }: {
-  resource: StudyPlanResource;
+  material: CompetenceMaterial;
   isPrimary: boolean;
 }) {
-  const safeUrl = safeHttpUrl(resource.url);
+  const safeUrl = safeHttpUrl(material.url);
   return (
     <Card variant="outlined">
       <CardContent sx={{ display: 'flex', flexDirection: 'column', gap: 1, p: 1.5, '&:last-child': { pb: 1.5 } }}>
         <Typography variant="h3" sx={{ overflowWrap: 'anywhere' }}>
-          {resource.title}
+          {material.title}
         </Typography>
         <Typography variant="body2" color="text.secondary">
-          {formatSourceType(resource.sourceType)} · актуально до {formatDate(resource.expiresAt)}
+          {material.source}
         </Typography>
+        {material.snippet && (
+          <Typography variant="body2" sx={textValueSx}>
+            {material.snippet}
+          </Typography>
+        )}
+        {material.reason && (
+          <Typography variant="body2" color="text.secondary" sx={textValueSx}>
+            Почему подходит: {material.reason}
+          </Typography>
+        )}
         {safeUrl ? (
           <Box>
             <Button
@@ -195,7 +202,7 @@ function StudyResourceCard({
           </Box>
         ) : (
           <Typography variant="body2" color="text.secondary" sx={{ overflowWrap: 'anywhere' }}>
-            {resource.url} (ссылка недоступна)
+            {material.url} (ссылка недоступна)
           </Typography>
         )}
       </CardContent>
@@ -203,51 +210,125 @@ function StudyResourceCard({
   );
 }
 
-function MaterialsColumn({ studyPlan }: { studyPlan: CompetenceDetail['studyPlan'] }) {
-  if (!studyPlan) {
-    return (
-      <DetailSection title="Материалы для изучения">
-        <Typography color="text.secondary">Материалы для изучения пока не добавлены</Typography>
-      </DetailSection>
-    );
+function MaterialsColumn({
+  competenceId,
+  studyPlan,
+}: {
+  competenceId: number;
+  studyPlan: CompetenceDetail['studyPlan'];
+}) {
+  const [materials, setMaterials] = useState<CompetenceMaterial[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [searched, setSearched] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const abortRef = useRef<AbortController | null>(null);
+
+  useEffect(
+    () => () => {
+      abortRef.current?.abort();
+    },
+    [],
+  );
+
+  async function handleSearch(): Promise<void> {
+    if (loading) return;
+    setLoading(true);
+    setError(null);
+    const controller = new AbortController();
+    abortRef.current?.abort();
+    abortRef.current = controller;
+    try {
+      const result = await searchCompetenceMaterials(competenceId, controller.signal);
+      if (controller.signal.aborted) return;
+      setMaterials(result.materials);
+      setSearched(true);
+    } catch (searchError) {
+      if (controller.signal.aborted) return;
+      setError(
+        searchError instanceof Error ? searchError.message : 'Не удалось найти материалы.',
+      );
+    } finally {
+      if (abortRef.current === controller) abortRef.current = null;
+      if (!controller.signal.aborted) setLoading(false);
+    }
   }
 
-  const firstSafeIndex = studyPlan.resources.findIndex((resource) => safeHttpUrl(resource.url) !== null);
+  const firstSafeIndex = materials.findIndex((material) => safeHttpUrl(material.url) !== null);
+  const searchButton = (
+    <Button
+      variant={searched ? 'outlined' : 'contained'}
+      size="small"
+      startIcon={<SearchIcon />}
+      onClick={() => void handleSearch()}
+      disabled={loading}
+    >
+      {loading ? 'Ищем материалы…' : searched ? 'Найти ещё раз' : 'Найти материалы'}
+    </Button>
+  );
 
   return (
-    <DetailSection title="Материалы для изучения">
-      {studyPlan.resources.length === 0 ? (
-        <Typography color="text.secondary">Материалы для изучения пока не добавлены</Typography>
-      ) : (
+    <DetailSection title="Материалы для изучения" action={searchButton}>
+      <Typography variant="body2" color="text.secondary">
+        Поиск выполняет DeepSeek Harness в интернете.
+      </Typography>
+
+      {loading && (
+        <Box>
+          <LinearProgress aria-label="Поиск материалов" />
+          <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
+            DeepSeek Harness ищет материалы…
+          </Typography>
+        </Box>
+      )}
+
+      {!loading && error && <Alert severity="error">{error}</Alert>}
+
+      {!loading && !error && materials.length > 0 && (
         <Stack spacing={1.25}>
-          {studyPlan.resources.map((resource, index) => (
-            <StudyResourceCard
-              key={`${resource.title}-${resource.url}`}
-              resource={resource}
+          {materials.map((material, index) => (
+            <AgentMaterialCard
+              key={`${material.title}-${material.url}`}
+              material={material}
               isPrimary={index === firstSafeIndex}
             />
           ))}
         </Stack>
       )}
 
-      <Box sx={{ pt: 0.5 }}>
-        <Typography variant="subtitle2" component="div" sx={{ fontWeight: 700, mb: 0.5 }}>
-          Практика
+      {!loading && !error && searched && materials.length === 0 && (
+        <Typography color="text.secondary">
+          DeepSeek Harness не нашла подходящих материалов. Попробуйте повторить поиск.
         </Typography>
-        <Typography variant="body2" sx={textValueSx}>
-          {studyPlan.practice.action}
-        </Typography>
-        <Typography variant="body2" color="text.secondary" sx={{ ...textValueSx, mt: 0.5 }}>
-          Ожидаемый артефакт: {studyPlan.practice.expectedArtifact}
-        </Typography>
-      </Box>
+      )}
 
-      <Box>
-        <Typography variant="subtitle2" component="div" sx={{ fontWeight: 700, mb: 0.5 }}>
-          Самопроверка
+      {!loading && !error && !searched && materials.length === 0 && (
+        <Typography color="text.secondary">
+          Материалы для изучения пока не найдены. Нажмите «Найти материалы».
         </Typography>
-        <BulletList items={studyPlan.selfCheck} />
-      </Box>
+      )}
+
+      {studyPlan && (
+        <>
+          <Box sx={{ pt: 0.5 }}>
+            <Typography variant="subtitle2" component="div" sx={{ fontWeight: 700, mb: 0.5 }}>
+              Практика
+            </Typography>
+            <Typography variant="body2" sx={textValueSx}>
+              {studyPlan.practice.action}
+            </Typography>
+            <Typography variant="body2" color="text.secondary" sx={{ ...textValueSx, mt: 0.5 }}>
+              Ожидаемый артефакт: {studyPlan.practice.expectedArtifact}
+            </Typography>
+          </Box>
+
+          <Box>
+            <Typography variant="subtitle2" component="div" sx={{ fontWeight: 700, mb: 0.5 }}>
+              Самопроверка
+            </Typography>
+            <BulletList items={studyPlan.selfCheck} />
+          </Box>
+        </>
+      )}
     </DetailSection>
   );
 }
@@ -370,7 +451,7 @@ export function CompetenceDetailPage({
           </DetailSection>
         </Stack>
 
-        <MaterialsColumn studyPlan={detail.studyPlan} />
+        <MaterialsColumn competenceId={detail.id} studyPlan={detail.studyPlan} />
       </Box>
     </Stack>
   );

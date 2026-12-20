@@ -7,6 +7,10 @@ export type ErrorCode =
   | 'NOT_FOUND'
   | 'PAYLOAD_TOO_LARGE'
   | 'UPSTREAM_ERROR'
+  | 'HARNESS_UNAVAILABLE'
+  | 'HARNESS_ERROR'
+  | 'HARNESS_TIMEOUT'
+  | 'INVALID_RESPONSE'
   | 'INTERNAL_ERROR';
 
 /** Ошибка маршрута с явным HTTP-статусом и кодом ответа. */

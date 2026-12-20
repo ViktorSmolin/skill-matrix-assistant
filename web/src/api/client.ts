@@ -7,6 +7,7 @@ import type {
   MatchSuggestion,
   MaterialSearchResult,
   MatrixImportResult,
+  MatrixListResult,
   ProgressSnapshot,
   SkillMatrixSyncResult,
   TaskCard,
@@ -14,6 +15,7 @@ import type {
 import {
   competencePath,
   materialsSearchPath,
+  matrixCompetencesPath,
   packMarkdownPath,
   packPath,
   planPath,
@@ -166,6 +168,11 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
 /** Загружает снимок прогресса к цели. */
 export function getProgress(signal?: AbortSignal): Promise<ProgressSnapshot> {
   return request<ProgressSnapshot>('/api/progress', { signal });
+}
+
+/** Загружает полный список актуальных компетенций матрицы. */
+export function getMatrixCompetences(signal?: AbortSignal): Promise<MatrixListResult> {
+  return request<MatrixListResult>(matrixCompetencesPath(), { signal });
 }
 
 /** Загружает агрегированную карточку компетенции. */

@@ -178,6 +178,32 @@ describe('server progress and criteria', () => {
 });
 
 describe('server competence detail', () => {
+  it('отдаёт полный список компетенций матрицы', async () => {
+    const dir = makeTempDir();
+    copyFixtures(dir);
+    const app = makeApp(makeConfig(dir));
+
+    const response = await app.inject({ method: 'GET', url: '/api/competences' });
+    expect(response.statusCode).toBe(200);
+    const body = response.json() as {
+      items: Array<{ id: number; name: string; category: string; cluster: string }>;
+      total: number;
+      version: string;
+    };
+    expect(body.total).toBe(101);
+    expect(body.items).toHaveLength(101);
+    expect(body.items.find((item) => item.id === 538)).toMatchObject({
+      name: 'Эффективность выполнения поставленных задач',
+      category: 'Эффективность',
+      cluster: 'Эффективность',
+    });
+    expect(body.items.find((item) => item.id === 8375)).toMatchObject({
+      category: 'Основные',
+      cluster: 'AI Engineering',
+    });
+    expect(typeof body.version).toBe('string');
+  });
+
   it('отдаёт агрегированную карточку компетенции, 404 и 400 для id', async () => {
     const dir = makeTempDir();
     copyFixtures(dir);

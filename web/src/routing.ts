@@ -1,6 +1,7 @@
 /** Разобранный hash-маршрут UI. */
 export type Route =
   | { name: 'progress' }
+  | { name: 'matrix' }
   | { name: 'confirmed' }
   | { name: 'competence'; competenceId: number }
   | { name: 'tasks' }
@@ -48,6 +49,7 @@ export function parseHashRoute(rawHash: string): Route {
   }
 
   if (decoded.length === 1 && decoded[0] === 'progress') return { name: 'progress' };
+  if (decoded.length === 1 && decoded[0] === 'matrix') return { name: 'matrix' };
   if (decoded.length === 1 && decoded[0] === 'confirmed') return { name: 'confirmed' };
   if (decoded.length === 1 && decoded[0] === 'tasks') return { name: 'tasks' };
   if (decoded.length === 2 && decoded[0] === 'competences') {

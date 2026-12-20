@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   competencePath,
   materialsSearchPath,
+  matrixCompetencesPath,
   packMarkdownPath,
   packPath,
   planPath,
@@ -36,6 +37,7 @@ describe('api urls', () => {
   });
 
   it('строит путь карточки компетенции и отклоняет некорректный id', () => {
+    expect(matrixCompetencesPath()).toBe('/api/competences');
     expect(competencePath(8375)).toBe('/api/competences/8375');
     expect(materialsSearchPath(8375)).toBe('/api/competences/8375/materials/search');
     expect(() => materialsSearchPath(0)).toThrow();

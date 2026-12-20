@@ -5,6 +5,11 @@ function assertCompetenceId(competenceId: number): number {
   return competenceId;
 }
 
+/** Путь полного списка компетенций матрицы. */
+export function matrixCompetencesPath(): string {
+  return '/api/competences';
+}
+
 /** Путь карточки компетенции по id. */
 export function competencePath(competenceId: number): string {
   return `/api/competences/${assertCompetenceId(competenceId)}`;

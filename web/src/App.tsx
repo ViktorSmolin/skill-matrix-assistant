@@ -12,6 +12,7 @@ import { useKeycloakAuth } from './hooks/useKeycloakAuth';
 import { CompetenceDetailPage } from './pages/CompetenceDetailPage';
 import { ConfirmedPage } from './pages/ConfirmedPage';
 import { EvidencePackPage } from './pages/EvidencePackPage';
+import { MatrixPage } from './pages/MatrixPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { ProgressPage } from './pages/ProgressPage';
 import { TaskDetailPage } from './pages/TaskDetailPage';
@@ -115,6 +116,9 @@ export function App({ mode, onToggleMode }: AppProps) {
   switch (route.name) {
     case 'progress':
       content = <ProgressPage refreshKey={refreshKey} />;
+      break;
+    case 'matrix':
+      content = <MatrixPage refreshKey={refreshKey} />;
       break;
     case 'confirmed':
       content = <ConfirmedPage refreshKey={refreshKey} />;

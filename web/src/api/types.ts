@@ -99,6 +99,21 @@ export interface CompetenceRequirements {
   taskChecklist: string[];
 }
 
+/** Компетенция в полном списке матрицы. */
+export interface MatrixCompetenceItem {
+  id: number;
+  name: string;
+  category: string;
+  cluster: string;
+}
+
+/** Полный список актуальных компетенций матрицы. */
+export interface MatrixListResult {
+  items: MatrixCompetenceItem[];
+  total: number;
+  version: string;
+}
+
 /** Агрегированная карточка компетенции для экрана #/competences/:id. */
 export interface CompetenceDetail {
   id: number;

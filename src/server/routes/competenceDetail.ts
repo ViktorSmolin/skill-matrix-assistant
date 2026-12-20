@@ -23,6 +23,19 @@ export function registerCompetenceDetailRoutes(
     materialSearchService ??
     createDeepSeekHarnessService({ logDir: path.join(config.dataDir, 'harness-runs') });
 
+  app.get('/api/competences', async () => {
+    const matrix = loadMatrixSeed(config.matrixPath);
+    const items = matrix.competencies
+      .filter((item) => item.isActual !== false)
+      .map((item) => ({
+        id: item.id,
+        name: item.name,
+        category: item.category,
+        cluster: item.cluster,
+      }));
+    return { items, total: items.length, version: matrix.version };
+  });
+
   app.get('/api/competences/:id', async (request) => {
     const { id: rawId } = request.params as { id: string };
     const id = parseCompetenceId(rawId);

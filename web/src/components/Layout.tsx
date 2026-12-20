@@ -5,6 +5,7 @@ import DarkModeOutlinedIcon from '@mui/icons-material/DarkModeOutlined';
 import LightModeOutlinedIcon from '@mui/icons-material/LightModeOutlined';
 import LoginIcon from '@mui/icons-material/Login';
 import LogoutIcon from '@mui/icons-material/Logout';
+import MenuBookIcon from '@mui/icons-material/MenuBook';
 import SyncIcon from '@mui/icons-material/Sync';
 import UploadFileIcon from '@mui/icons-material/UploadFile';
 import { AppBar, Box, Button, Container, IconButton, Toolbar, Tooltip, Typography } from '@mui/material';
@@ -40,6 +41,7 @@ export function Layout({
   children,
 }: LayoutProps) {
   const progressActive = route.name === 'progress' || route.name === 'competence';
+  const matrixActive = route.name === 'matrix';
   const confirmedActive = route.name === 'confirmed';
   const tasksActive =
     route.name === 'tasks' || route.name === 'task' || route.name === 'evidence';
@@ -104,6 +106,16 @@ export function Layout({
               aria-current={progressActive ? 'page' : undefined}
             >
               Прогресс
+            </Button>
+            <Button
+              component="a"
+              href="#/matrix"
+              startIcon={<MenuBookIcon />}
+              variant={matrixActive ? 'contained' : 'text'}
+              color={matrixActive ? 'primary' : 'inherit'}
+              aria-current={matrixActive ? 'page' : undefined}
+            >
+              Матрица
             </Button>
             <Button
               component="a"

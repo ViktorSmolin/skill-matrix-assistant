@@ -1,3 +1,25 @@
+import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import ContentCopyIcon from '@mui/icons-material/ContentCopy';
+import DownloadIcon from '@mui/icons-material/Download';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import OpenInNewIcon from '@mui/icons-material/OpenInNew';
+import {
+  Accordion,
+  AccordionDetails,
+  AccordionSummary,
+  Alert,
+  Box,
+  Breadcrumbs,
+  Button,
+  Chip,
+  Link,
+  List,
+  ListItem,
+  ListItemText,
+  Paper,
+  Stack,
+  Typography,
+} from '@mui/material';
 import { useEffect, useState } from 'react';
 import {
   getEvidencePack,
@@ -9,27 +31,30 @@ import { ErrorState, LoadingState } from '../components/AsyncState';
 import { VerdictBadge } from '../components/StatusBadge';
 import { useAsyncResource } from '../hooks/useAsyncResource';
 import { taskHash } from '../routing';
-import {
-  fileSafeTaskId,
-  formatConfidence,
-  safeHttpUrl,
-} from '../utils/format';
+import { fileSafeTaskId, formatConfidence, safeHttpUrl } from '../utils/format';
 
 function LinkItem({ link }: { link: EvidenceLink }) {
   const safeUrl = safeHttpUrl(link.url);
   return (
-    <li>
+    <ListItem disableGutters sx={{ py: 0.25 }}>
       {safeUrl ? (
-        <a href={safeUrl} target="_blank" rel="noopener noreferrer">
-          {link.title}
-        </a>
+        <Link
+          href={safeUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5, overflowWrap: 'anywhere' }}
+        >
+          {link.title} <OpenInNewIcon fontSize="inherit" />
+        </Link>
       ) : (
-        <>
-          <span>{link.title}</span>{' '}
-          <span className="muted">{link.url} (ссылка недоступна)</span>
-        </>
+        <Typography variant="body2">
+          {link.title}{' '}
+          <Typography component="span" color="text.secondary">
+            {link.url} (ссылка недоступна)
+          </Typography>
+        </Typography>
       )}
-    </li>
+    </ListItem>
   );
 }
 
@@ -62,9 +87,9 @@ export function EvidencePackPage({
   if (resource.status === 'error') {
     return (
       <ErrorState message={resource.error.message} onRetry={resource.reload}>
-        <a className="btn secondary" href={taskHash(taskId)}>
-          ← К задаче
-        </a>
+        <Button color="inherit" size="small" variant="outlined" startIcon={<ArrowBackIcon />} href={taskHash(taskId)}>
+          К задаче
+        </Button>
       </ErrorState>
     );
   }
@@ -109,176 +134,224 @@ export function EvidencePackPage({
   }
 
   return (
-    <div className="page">
-      <nav className="breadcrumb" aria-label="Хлебные крошки">
-        <a href="#/tasks">Задачи</a>
-        <span aria-hidden="true">/</span>
-        <a href={taskHash(taskId)}>{taskId}</a>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page">{pack.competenceId}</span>
-      </nav>
+    <Stack spacing={3}>
+      <Breadcrumbs aria-label="Хлебные крошки">
+        <Link href="#/tasks" color="inherit" underline="hover">
+          Задачи
+        </Link>
+        <Link href={taskHash(taskId)} color="inherit" underline="hover">
+          {taskId}
+        </Link>
+        <Typography color="text.primary">{pack.competenceId}</Typography>
+      </Breadcrumbs>
 
-      <header className="page-header">
-        <div>
-          <p className="eyebrow">Пакет доказательств</p>
-          <h1>
+      <Stack
+        direction={{ xs: 'column', md: 'row' }}
+        spacing={2}
+        sx={{ justifyContent: 'space-between', alignItems: { xs: 'stretch', md: 'flex-start' } }}
+      >
+        <Box>
+          <Typography variant="caption" color="text.secondary" sx={{ textTransform: 'uppercase', letterSpacing: 1 }}>
+            Пакет доказательств
+          </Typography>
+          <Typography variant="h1">
             {pack.competenceId} · {pack.competenceName}
-          </h1>
-          <p className="muted">
+          </Typography>
+          <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
             Задача {pack.taskId} · уровень: {pack.level || '—'} · матрица: {pack.matrixVersion} ·
             критерии: {pack.criteriaVersion}
-          </p>
-          <div className="badge-row">
+          </Typography>
+          <Stack direction="row" spacing={1} useFlexGap sx={{ mt: 1, flexWrap: 'wrap' }}>
             <VerdictBadge verdict={plan.verdict} />
-            <span className="badge">Уверенность: {formatConfidence(plan.confidence)}</span>
-          </div>
-        </div>
-        <div className="actions">
-          <button
-            type="button"
-            className="btn primary"
+            <Chip size="small" label={`Уверенность: ${formatConfidence(plan.confidence)}`} />
+          </Stack>
+        </Box>
+
+        <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
+          <Button
+            variant="contained"
+            startIcon={<DownloadIcon />}
             onClick={() => void handleDownload()}
             disabled={downloading}
           >
             {downloading ? 'Готовим файл...' : 'Скачать Markdown'}
-          </button>
-          <button
-            type="button"
-            className="btn secondary"
+          </Button>
+          <Button
+            variant="outlined"
+            startIcon={<ContentCopyIcon />}
             onClick={() => void handleCopy()}
             disabled={!pack.defenseComment.trim()}
           >
             Скопировать комментарий
-          </button>
-          <a className="btn ghost" href={taskHash(taskId)}>
-            ← К задаче
-          </a>
-        </div>
-      </header>
+          </Button>
+          <Button variant="text" color="inherit" startIcon={<ArrowBackIcon />} href={taskHash(taskId)}>
+            К задаче
+          </Button>
+        </Stack>
+      </Stack>
 
-      {actionError && (
-        <p className="alert alert-error" role="alert">
-          {actionError}
-        </p>
-      )}
-      {copyStatus === 'copied' && (
-        <p className="status-text" role="status">
-          Скопировано
-        </p>
-      )}
+      {actionError && <Alert severity="error">{actionError}</Alert>}
+      {copyStatus === 'copied' && <Alert severity="success">Скопировано</Alert>}
       {copyStatus === 'error' && (
-        <p className="alert alert-error" role="alert">
-          Не удалось скопировать. Выделите текст вручную.
-        </p>
+        <Alert severity="error">Не удалось скопировать. Выделите текст вручную.</Alert>
       )}
 
-      <section className="section panel">
-        <h2>Комментарий к защите</h2>
-        <p className="pre-wrap">{pack.defenseComment}</p>
-      </section>
+      <Paper variant="outlined" sx={{ p: 2.5 }}>
+        <Stack spacing={1.5}>
+          <Typography variant="h2">Комментарий к защите</Typography>
+          <Typography sx={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>
+            {pack.defenseComment}
+          </Typography>
+        </Stack>
+      </Paper>
 
-      <section className="section">
-        <h2>Чек-лист критериев</h2>
-        <ul className="checklist">
-          {pack.criteriaChecklist.map((item, index) => (
-            <li key={`${item.item}-${index}`}>
-              <span
-                className={
-                  item.status === 'done' ? 'badge badge-success' : 'badge badge-warning'
-                }
-              >
-                {item.status === 'done' ? 'подтверждено' : 'не подтверждено'}
-              </span>
-              <div>
-                <p>{item.item}</p>
-                <p className="muted">{item.evidence}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <div className="two-columns">
-        <section className="section">
-          <h2>Что добрать</h2>
-          {plan.actions.length > 0 ? (
-            <ul className="compact-list">
-              {plan.actions.map((action, index) => (
-                <li key={`${action.action}-${index}`}>
-                  {action.action}{' '}
-                  <span className="muted">· ожидаемый артефакт: {action.expectedArtifact}</span>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="muted">Пробелов нет — пакет готов к проверке.</p>
-          )}
-        </section>
-
-        <section className="section">
-          <h2>Файлы и ссылки</h2>
-          <h3>Файлы</h3>
-          {pack.files.length > 0 ? (
-            <ul className="compact-list">
-              {pack.files.map((file, index) => (
-                <li key={`${file.name}-${index}`}>
-                  {file.name} <span className="muted">({file.type})</span>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="muted">Файлы не указаны.</p>
-          )}
-          <h3>Ссылки</h3>
-          {pack.links.length > 0 ? (
-            <ul className="compact-list">
-              {pack.links.map((link, index) => (
-                <LinkItem key={`${link.url}-${index}`} link={link} />
-              ))}
-            </ul>
-          ) : (
-            <p className="muted">Ссылки не указаны.</p>
-          )}
-        </section>
-      </div>
-
-      <details className="details">
-        <summary>Вопросы проверяющему</summary>
-        {pack.questionsForApprover.length > 0 ? (
-          <ul className="compact-list">
-            {pack.questionsForApprover.map((question) => (
-              <li key={question}>{question}</li>
+      <Box component="section">
+        <Stack spacing={1.5}>
+          <Typography variant="h2">Чек-лист критериев</Typography>
+          <Stack spacing={1}>
+            {pack.criteriaChecklist.map((item, index) => (
+              <Paper key={`${item.item}-${index}`} variant="outlined" sx={{ p: 1.5 }}>
+                <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} alignItems={{ sm: 'flex-start' }}>
+                  <Chip
+                    size="small"
+                    color={item.status === 'done' ? 'success' : 'warning'}
+                    label={item.status === 'done' ? 'подтверждено' : 'не подтверждено'}
+                    sx={{ alignSelf: 'flex-start' }}
+                  />
+                  <Box>
+                    <Typography>{item.item}</Typography>
+                    <Typography variant="body2" color="text.secondary" sx={{ mt: 0.25 }}>
+                      {item.evidence}
+                    </Typography>
+                  </Box>
+                </Stack>
+              </Paper>
             ))}
-          </ul>
-        ) : (
-          <p className="muted">Вопросов нет.</p>
-        )}
-      </details>
+          </Stack>
+        </Stack>
+      </Box>
 
-      <details className="details">
-        <summary>История</summary>
-        {pack.history.length > 0 ? (
-          <ul className="compact-list">
-            {pack.history.map((entry) => (
-              <li key={entry}>{entry}</li>
-            ))}
-          </ul>
-        ) : (
-          <p className="muted">Сформирован черновик пакета.</p>
-        )}
-      </details>
+      <Box
+        sx={{
+          display: 'grid',
+          gridTemplateColumns: { xs: '1fr', md: 'repeat(2, minmax(0, 1fr))' },
+          gap: 2,
+        }}
+      >
+        <Paper variant="outlined" sx={{ p: 2.5 }}>
+          <Stack spacing={1.5}>
+            <Typography variant="h2">Что добрать</Typography>
+            {plan.actions.length > 0 ? (
+              <List dense disablePadding>
+                {plan.actions.map((action, index) => (
+                  <ListItem key={`${action.action}-${index}`} disableGutters alignItems="flex-start">
+                    <ListItemText
+                      primary={action.action}
+                      secondary={`Ожидаемый артефакт: ${action.expectedArtifact}`}
+                    />
+                  </ListItem>
+                ))}
+              </List>
+            ) : (
+              <Typography color="text.secondary">Пробелов нет — пакет готов к проверке.</Typography>
+            )}
+          </Stack>
+        </Paper>
 
-      <details className="details">
-        <summary>Источник критерия</summary>
-        <dl className="source-list">
-          <dt>Описание</dt>
-          <dd>{pack.source.description || '—'}</dd>
-          <dt>Контрольно-оценочные средства</dt>
-          <dd>{pack.source.controlEvaluationTools || '—'}</dd>
-          <dt>Индикатор</dt>
-          <dd>{pack.source.indicator || '—'}</dd>
-        </dl>
-      </details>
-    </div>
+        <Paper variant="outlined" sx={{ p: 2.5 }}>
+          <Stack spacing={1.5}>
+            <Typography variant="h2">Файлы и ссылки</Typography>
+            <Typography variant="h3">Файлы</Typography>
+            {pack.files.length > 0 ? (
+              <List dense disablePadding>
+                {pack.files.map((file, index) => (
+                  <ListItem key={`${file.name}-${index}`} disableGutters>
+                    <ListItemText primary={file.name} secondary={file.type} />
+                  </ListItem>
+                ))}
+              </List>
+            ) : (
+              <Typography color="text.secondary">Файлы не указаны.</Typography>
+            )}
+            <Typography variant="h3">Ссылки</Typography>
+            {pack.links.length > 0 ? (
+              <List dense disablePadding>
+                {pack.links.map((link, index) => (
+                  <LinkItem key={`${link.url}-${index}`} link={link} />
+                ))}
+              </List>
+            ) : (
+              <Typography color="text.secondary">Ссылки не указаны.</Typography>
+            )}
+          </Stack>
+        </Paper>
+      </Box>
+
+      <Accordion variant="outlined" disableGutters>
+        <AccordionSummary expandIcon={<ExpandMoreIcon />}>
+          <Typography sx={{ fontWeight: 600 }}>Вопросы проверяющему</Typography>
+        </AccordionSummary>
+        <AccordionDetails>
+          {pack.questionsForApprover.length > 0 ? (
+            <List dense disablePadding>
+              {pack.questionsForApprover.map((question) => (
+                <ListItem key={question} disableGutters>
+                  <ListItemText primary={question} />
+                </ListItem>
+              ))}
+            </List>
+          ) : (
+            <Typography color="text.secondary">Вопросов нет.</Typography>
+          )}
+        </AccordionDetails>
+      </Accordion>
+
+      <Accordion variant="outlined" disableGutters>
+        <AccordionSummary expandIcon={<ExpandMoreIcon />}>
+          <Typography sx={{ fontWeight: 600 }}>История</Typography>
+        </AccordionSummary>
+        <AccordionDetails>
+          {pack.history.length > 0 ? (
+            <List dense disablePadding>
+              {pack.history.map((entry) => (
+                <ListItem key={entry} disableGutters>
+                  <ListItemText primary={entry} />
+                </ListItem>
+              ))}
+            </List>
+          ) : (
+            <Typography color="text.secondary">Сформирован черновик пакета.</Typography>
+          )}
+        </AccordionDetails>
+      </Accordion>
+
+      <Accordion variant="outlined" disableGutters>
+        <AccordionSummary expandIcon={<ExpandMoreIcon />}>
+          <Typography sx={{ fontWeight: 600 }}>Источник критерия</Typography>
+        </AccordionSummary>
+        <AccordionDetails>
+          <Stack spacing={1}>
+            <Box>
+              <Typography variant="subtitle2" color="text.secondary">
+                Описание
+              </Typography>
+              <Typography>{pack.source.description || '—'}</Typography>
+            </Box>
+            <Box>
+              <Typography variant="subtitle2" color="text.secondary">
+                Контрольно-оценочные средства
+              </Typography>
+              <Typography>{pack.source.controlEvaluationTools || '—'}</Typography>
+            </Box>
+            <Box>
+              <Typography variant="subtitle2" color="text.secondary">
+                Индикатор
+              </Typography>
+              <Typography>{pack.source.indicator || '—'}</Typography>
+            </Box>
+          </Stack>
+        </AccordionDetails>
+      </Accordion>
+    </Stack>
   );
 }

@@ -11,14 +11,14 @@ Project entry point for the Extra Powers harness.
 
 Личный помощник по матрице компетенций PRG.FRNT: сопоставляет реальные рабочие задачи с критериями компетенций, подсказывает недостающие доказательства и считает прогресс до цели. Засчитываются только рабочие проекты; pet-проекты не принимаются; автоподтверждения нет. Доступен через CLI и HTTP API.
 
-Стек: TypeScript 5.x (strict, ESM) + Node.js 22.12+, CLI-first, JSON-хранилище, Vitest, Fastify-сервер, Docker, React 19 + Vite (UI).
+Стек: TypeScript 5.x (strict, ESM) + Node.js 22.12+, CLI-first, JSON-хранилище, Vitest, Fastify-сервер, Docker, React 19 + Vite + Material UI 7 (UI).
 
 ## Structure
 
 - `src/core/` — логика 8 блоков (matrix, profile, tasks, matching, evidence, progress, review, llm), без привязки к CLI/HTTP/UI.
 - `src/cli/` — тонкий CLI-адаптер.
 - `src/server/` — тонкий HTTP-адаптер на Fastify (health/ready, API, ошибки, запуск).
-- `web/` — SPA на React 19 + Vite: hash-маршруты, API-клиент, экраны прогресса/задач/матчей/пакета; `web/README` нет, правила — здесь и в `README.md`.
+- `web/` — SPA на React 19 + Vite + Material UI 7: hash-маршруты, API-клиент, экраны прогресса/задач/матчей/пакета; тема в `web/src/theme.ts`, `web/README` нет, правила — здесь и в `README.md`.
 - `Dockerfile`, `docker-compose.yml`, `.dockerignore`, `.env.example` — контейнер и compose с named volume.
 - `matrix.seed.json`, `criteria.seed.json` — канон матрицы и критериев.
 - `APP_SCHEME.md` — схема и логика блоков; `SYSTEM_DESIGN.md` — системный дизайн MVP; `README.md` — краткое описание и глоссарий.

@@ -33,7 +33,7 @@
 
 ## Стек
 
-**TypeScript 5.x (strict, ESM) + Node.js 22.12+**, CLI-first, JSON-файлы, Vitest; Fastify-сервер, Docker и веб-интерфейс на React 19 + Vite уже в проекте. Kubernetes не задача проекта (манифесты — от платформенной команды при деплое в OpenShift). Подробно — `SYSTEM_DESIGN.md`.
+**TypeScript 5.x (strict, ESM) + Node.js 22.12+**, CLI-first, JSON-файлы, Vitest; Fastify-сервер, Docker и веб-интерфейс на React 19 + Vite + Material UI 7 уже в проекте. Kubernetes не задача проекта (манифесты — от платформенной команды при деплое в OpenShift). Подробно — `SYSTEM_DESIGN.md`.
 
 ## Как запускается CLI
 
@@ -53,7 +53,7 @@ npm run dev -- study 8375
 
 ## Веб-интерфейс
 
-SPA на React 19 + Vite в `web/` работает поверх Fastify API. Запустите API и UI в двух терминалах:
+SPA на React 19 + Vite + Material UI 7 в `web/` работает поверх Fastify API. Тема MUI — `web/src/theme.ts`, глобальные стили — `web/src/styles.css`. Запустите API и UI в двух терминалах:
 
 ```powershell
 npm run dev:server

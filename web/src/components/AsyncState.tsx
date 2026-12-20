@@ -1,12 +1,33 @@
+import {
+  Alert,
+  AlertTitle,
+  Box,
+  Button,
+  CircularProgress,
+  Paper,
+  Stack,
+  Typography,
+} from '@mui/material';
 import type { ReactNode } from 'react';
 
 /** Индикатор загрузки с объявлением для скринридеров. */
 export function LoadingState({ label }: { label: string }) {
   return (
-    <div className="state-panel" role="status" aria-live="polite">
-      <span className="spinner" aria-hidden="true" />
-      <p>{label}</p>
-    </div>
+    <Paper
+      variant="outlined"
+      sx={{
+        p: 4,
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        gap: 2,
+      }}
+      role="status"
+      aria-live="polite"
+    >
+      <CircularProgress size={30} />
+      <Typography color="text.secondary">{label}</Typography>
+    </Paper>
   );
 }
 
@@ -19,20 +40,22 @@ interface ErrorStateProps {
 /** Алерт ошибки с кнопкой повтора и дополнительными действиями. */
 export function ErrorState({ message, onRetry, children }: ErrorStateProps) {
   return (
-    <div className="alert alert-error" role="alert">
-      <div>
-        <strong>Не удалось загрузить данные</strong>
-        <p>{message}</p>
-      </div>
-      <div className="actions">
-        {onRetry && (
-          <button type="button" className="btn primary" onClick={onRetry}>
-            Повторить
-          </button>
-        )}
-        {children}
-      </div>
-    </div>
+    <Alert
+      severity="error"
+      action={
+        <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
+          {onRetry && (
+            <Button color="inherit" size="small" variant="outlined" onClick={onRetry}>
+              Повторить
+            </Button>
+          )}
+          {children}
+        </Stack>
+      }
+    >
+      <AlertTitle>Не удалось загрузить данные</AlertTitle>
+      {message}
+    </Alert>
   );
 }
 
@@ -45,10 +68,23 @@ interface EmptyStateProps {
 /** Пустое состояние экрана с заголовком, текстом и действием. */
 export function EmptyState({ title, text, action }: EmptyStateProps) {
   return (
-    <div className="empty-state">
-      <h2>{title}</h2>
-      <p>{text}</p>
-      {action && <div className="actions">{action}</div>}
-    </div>
+    <Paper
+      variant="outlined"
+      sx={{
+        p: 3,
+        borderStyle: 'dashed',
+        borderColor: 'divider',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'flex-start',
+        gap: 1.5,
+      }}
+    >
+      <Typography variant="h2">{title}</Typography>
+      <Typography color="text.secondary">{text}</Typography>
+      {action && (
+        <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>{action}</Box>
+      )}
+    </Paper>
   );
 }

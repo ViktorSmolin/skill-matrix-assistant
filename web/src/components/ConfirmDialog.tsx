@@ -1,4 +1,11 @@
-import { useEffect, useRef } from 'react';
+import {
+  Button,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogContentText,
+  DialogTitle,
+} from '@mui/material';
 
 interface ConfirmDialogProps {
   open: boolean;
@@ -11,7 +18,7 @@ interface ConfirmDialogProps {
   onCancel: () => void;
 }
 
-/** Модальное окно подтверждения действия с фокусом на отмене и закрытием по Escape. */
+/** Модальное окно подтверждения действия на MUI Dialog. */
 export function ConfirmDialog({
   open,
   title,
@@ -22,58 +29,29 @@ export function ConfirmDialog({
   onConfirm,
   onCancel,
 }: ConfirmDialogProps) {
-  const cancelRef = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    if (!open) return;
-    const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    cancelRef.current?.focus();
-    return () => previous?.focus();
-  }, [open]);
-
-  if (!open) return null;
-
   return (
-    <div
-      className="modal-backdrop"
-      onMouseDown={(event) => {
-        if (event.target === event.currentTarget && !busy) onCancel();
+    <Dialog
+      open={open}
+      onClose={() => {
+        if (!busy) onCancel();
       }}
-      onKeyDown={(event) => {
-        if (event.key === 'Escape' && !busy) {
-          event.stopPropagation();
-          onCancel();
-        }
-      }}
+      maxWidth="xs"
+      fullWidth
+      aria-labelledby="confirm-dialog-title"
+      aria-describedby="confirm-dialog-message"
     >
-      <div
-        className="modal"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="confirm-dialog-title"
-        aria-describedby="confirm-dialog-message"
-      >
-        <h2 id="confirm-dialog-title" className="modal-title">
-          {title}
-        </h2>
-        <p id="confirm-dialog-message" className="modal-message">
-          {message}
-        </p>
-        <div className="modal-actions">
-          <button
-            ref={cancelRef}
-            type="button"
-            className="btn secondary"
-            onClick={onCancel}
-            disabled={busy}
-          >
-            {cancelLabel}
-          </button>
-          <button type="button" className="btn danger-solid" onClick={onConfirm} disabled={busy}>
-            {busy ? 'Удаляем…' : confirmLabel}
-          </button>
-        </div>
-      </div>
-    </div>
+      <DialogTitle id="confirm-dialog-title">{title}</DialogTitle>
+      <DialogContent>
+        <DialogContentText id="confirm-dialog-message">{message}</DialogContentText>
+      </DialogContent>
+      <DialogActions sx={{ px: 3, pb: 2 }}>
+        <Button onClick={onCancel} disabled={busy} variant="outlined" color="inherit" autoFocus>
+          {cancelLabel}
+        </Button>
+        <Button onClick={onConfirm} disabled={busy} variant="contained" color="error">
+          {busy ? 'Удаляем…' : confirmLabel}
+        </Button>
+      </DialogActions>
+    </Dialog>
   );
 }

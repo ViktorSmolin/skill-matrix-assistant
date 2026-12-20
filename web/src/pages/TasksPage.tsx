@@ -1,3 +1,22 @@
+import AddIcon from '@mui/icons-material/Add';
+import DeleteIcon from '@mui/icons-material/Delete';
+import EditIcon from '@mui/icons-material/Edit';
+import UploadFileIcon from '@mui/icons-material/UploadFile';
+import {
+  Alert,
+  Box,
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  List,
+  ListItem,
+  ListItemText,
+  Paper,
+  Stack,
+  TextField,
+  Typography,
+} from '@mui/material';
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { deleteTask, getTasks, importTasks, type ImportSummary, type TaskCard } from '../api';
 import { EmptyState, ErrorState, LoadingState } from '../components/AsyncState';
@@ -33,47 +52,61 @@ interface TaskListItemProps {
 
 function TaskListItem({ task, deleting, onEdit, onDelete }: TaskListItemProps) {
   return (
-    <article className="card task-card">
-      <div className="task-card-main">
-        <div>
-          <a className="task-title" href={taskHash(task.taskId)}>
-            {task.title}
-          </a>
-          <p className="muted">
-            {task.taskId} · {task.project} · обновлена {formatDate(task.updatedAt)}
-          </p>
-        </div>
-        <div className="actions">
-          <a className="btn secondary" href={taskHash(task.taskId)}>
-            Открыть
-          </a>
-          <button
-            type="button"
-            className="btn secondary"
-            onClick={() => onEdit(task)}
-            disabled={deleting}
-          >
-            Редактировать
-          </button>
-          <button
-            type="button"
-            className="btn danger"
-            onClick={() => onDelete(task)}
-            disabled={deleting}
-          >
-            {deleting ? 'Удаляем…' : 'Удалить'}
-          </button>
-        </div>
-      </div>
-      <div className="badge-row">
-        <span className="badge">{task.projectType}</span>
-        {task.qualityFlags.hasAC && <span className="badge">Критерии приёмки ✓</span>}
-        {task.qualityFlags.hasArtifacts && <span className="badge">Артефакты ✓</span>}
-        {task.qualityFlags.secretsDetected && (
-          <span className="badge badge-warning">Секреты замаскированы</span>
-        )}
-      </div>
-    </article>
+    <Card variant="outlined">
+      <CardContent sx={{ display: 'flex', flexDirection: 'column', gap: 1.25 }}>
+        <Stack
+          direction={{ xs: 'column', md: 'row' }}
+          spacing={1.5}
+          sx={{ justifyContent: 'space-between', alignItems: { xs: 'stretch', md: 'flex-start' } }}
+        >
+          <Box>
+            <Typography
+              component="a"
+              href={taskHash(task.taskId)}
+              variant="h3"
+              sx={{ color: 'primary.main', textDecoration: 'none', '&:hover': { textDecoration: 'underline' } }}
+            >
+              {task.title}
+            </Typography>
+            <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
+              {task.taskId} · {task.project} · обновлена {formatDate(task.updatedAt)}
+            </Typography>
+          </Box>
+          <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
+            <Button size="small" variant="outlined" href={taskHash(task.taskId)}>
+              Открыть
+            </Button>
+            <Button
+              size="small"
+              variant="outlined"
+              startIcon={<EditIcon />}
+              onClick={() => onEdit(task)}
+              disabled={deleting}
+            >
+              Редактировать
+            </Button>
+            <Button
+              size="small"
+              variant="outlined"
+              color="error"
+              startIcon={<DeleteIcon />}
+              onClick={() => onDelete(task)}
+              disabled={deleting}
+            >
+              {deleting ? 'Удаляем…' : 'Удалить'}
+            </Button>
+          </Stack>
+        </Stack>
+        <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
+          <Chip size="small" label={task.projectType} />
+          {task.qualityFlags.hasAC && <Chip size="small" label="Критерии приёмки ✓" />}
+          {task.qualityFlags.hasArtifacts && <Chip size="small" label="Артефакты ✓" />}
+          {task.qualityFlags.secretsDetected && (
+            <Chip size="small" color="warning" label="Секреты замаскированы" />
+          )}
+        </Stack>
+      </CardContent>
+    </Card>
   );
 }
 
@@ -260,301 +293,247 @@ export function TasksPage() {
   const tasks = resource.data.items;
 
   return (
-    <div className="page">
-      <header className="page-header">
-        <div>
-          <p className="eyebrow">Рабочие задачи</p>
-          <h1>Задачи</h1>
-        </div>
+    <Stack spacing={2.5}>
+      <Stack
+        direction={{ xs: 'column', sm: 'row' }}
+        spacing={2}
+        sx={{ justifyContent: 'space-between', alignItems: { xs: 'stretch', sm: 'flex-start' } }}
+      >
+        <Box>
+          <Typography variant="caption" color="text.secondary" sx={{ textTransform: 'uppercase', letterSpacing: 1 }}>
+            Рабочие задачи
+          </Typography>
+          <Typography variant="h1">Задачи</Typography>
+        </Box>
         {tasks.length > 0 && (
-          <div className="actions">
-            <button type="button" className="btn secondary" onClick={openJsonPanel}>
+          <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
+            <Button variant="outlined" startIcon={<UploadFileIcon />} onClick={openJsonPanel}>
               Импорт JSON
-            </button>
-            <button type="button" className="btn primary" onClick={openNewTaskForm}>
+            </Button>
+            <Button variant="contained" startIcon={<AddIcon />} onClick={openNewTaskForm}>
               Добавить задачу
-            </button>
-          </div>
+            </Button>
+          </Stack>
         )}
-      </header>
+      </Stack>
 
       {summary && (
-        <div className="alert alert-success" role="status">
-          <div>
-            <strong>
-              Импортировано: {summary.imported}, обновлено: {summary.updated}, отклонено:{' '}
-              {summary.rejected}
-            </strong>
-            {summary.rejectedTasks.length > 0 && (
-              <ul className="compact-list">
-                {summary.rejectedTasks.map((rejected, index) => (
-                  <li key={`${rejected.taskId ?? 'task'}-${index}`}>
-                    {rejected.taskId ? `${rejected.taskId}: ` : ''}
-                    {rejected.reason}
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        </div>
+        <Alert severity="success">
+          <Typography sx={{ fontWeight: 600 }}>
+            Импортировано: {summary.imported}, обновлено: {summary.updated}, отклонено:{' '}
+            {summary.rejected}
+          </Typography>
+          {summary.rejectedTasks.length > 0 && (
+            <List dense disablePadding sx={{ mt: 0.5 }}>
+              {summary.rejectedTasks.map((rejected, index) => (
+                <ListItem key={`${rejected.taskId ?? 'task'}-${index}`} disableGutters>
+                  <ListItemText
+                    primary={`${rejected.taskId ? `${rejected.taskId}: ` : ''}${rejected.reason}`}
+                  />
+                </ListItem>
+              ))}
+            </List>
+          )}
+        </Alert>
       )}
 
-      {deleteError && (
-        <p className="alert alert-error" role="alert">
-          {deleteError}
-        </p>
-      )}
+      {deleteError && <Alert severity="error">{deleteError}</Alert>}
 
       {panelMode === 'task' && (
-        <section
-          className="panel import-panel"
-          aria-label={editingTaskId ? 'Редактирование задачи' : 'Новая задача'}
-        >
-          <div className="panel-header">
-            <h2>{editingTaskId ? 'Редактировать задачу' : 'Новая задача'}</h2>
-            <button type="button" className="btn ghost" onClick={closePanel} disabled={submitting}>
-              Отмена
-            </button>
-          </div>
-          <form className="form" onSubmit={handleTaskSubmit} noValidate>
-            <div className="form-grid">
-              <div className="field">
-                <label htmlFor="task-id">Номер задачи *</label>
-                <input
-                  id="task-id"
-                  name="task-id"
-                  className="input"
+        <Paper variant="outlined" sx={{ p: 2.5 }} aria-label={editingTaskId ? 'Редактирование задачи' : 'Новая задача'}>
+          <Stack spacing={2}>
+            <Stack direction="row" spacing={1} sx={{ justifyContent: 'space-between', alignItems: 'center' }}>
+              <Typography variant="h2">{editingTaskId ? 'Редактировать задачу' : 'Новая задача'}</Typography>
+              <Button variant="text" color="inherit" onClick={closePanel} disabled={submitting}>
+                Отмена
+              </Button>
+            </Stack>
+            <Box component="form" onSubmit={handleTaskSubmit} noValidate sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+              <Box
+                sx={{
+                  display: 'grid',
+                  gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))' },
+                  gap: 2,
+                }}
+              >
+                <TextField
+                  label="Номер задачи *"
                   value={taskForm.taskId}
                   onChange={(event) => updateTaskField('taskId', event.target.value)}
                   placeholder="AB#12345"
-                  autoComplete="off"
-                  readOnly={editingTaskId !== null}
                   disabled={submitting}
-                  aria-describedby="task-id-hint"
+                  fullWidth
+                  slotProps={{ htmlInput: { readOnly: editingTaskId !== null } }}
+                  helperText={
+                    editingTaskId
+                      ? 'Номер при редактировании не меняется.'
+                      : 'Уникальный номер задачи, например AB#12345.'
+                  }
                 />
-                <p id="task-id-hint" className="field-hint">
-                  {editingTaskId
-                    ? 'Номер при редактировании не меняется.'
-                    : 'Уникальный номер задачи, например AB#12345.'}
-                </p>
-              </div>
-              <div className="field">
-                <label htmlFor="task-project">Проект *</label>
-                <input
-                  id="task-project"
-                  name="task-project"
-                  className="input"
+                <TextField
+                  label="Проект *"
                   value={taskForm.project}
                   onChange={(event) => updateTaskField('project', event.target.value)}
                   placeholder="PRG.FRNT"
                   disabled={submitting}
+                  fullWidth
                 />
-              </div>
-            </div>
+              </Box>
 
-            <div className="field">
-              <label htmlFor="task-title">Название *</label>
-              <input
-                id="task-title"
-                name="task-title"
-                className="input"
+              <TextField
+                label="Название *"
                 value={taskForm.title}
                 onChange={(event) => updateTaskField('title', event.target.value)}
                 placeholder="Коротко: что это за задача"
                 disabled={submitting}
+                fullWidth
               />
-            </div>
 
-            <div className="field">
-              <label htmlFor="task-description">Что сделано *</label>
-              <textarea
-                id="task-description"
-                name="task-description"
-                className="input"
-                rows={5}
+              <TextField
+                label="Что сделано *"
                 value={taskForm.description}
                 onChange={(event) => updateTaskField('description', event.target.value)}
                 placeholder="Опиши действия и результат: что реализовал, какие проверки прошёл, какие ссылки приложил."
                 disabled={submitting}
-                aria-describedby="task-description-hint"
+                fullWidth
+                multiline
+                minRows={5}
+                helperText="По этому описанию подбираются компетенции — пиши конкретные действия и результат."
               />
-              <p id="task-description-hint" className="field-hint">
-                По этому описанию подбираются компетенции — пиши конкретные действия и результат.
-              </p>
-            </div>
 
-            <div className="field">
-              <label htmlFor="task-acceptance">Критерии приёмки</label>
-              <textarea
-                id="task-acceptance"
-                name="task-acceptance"
-                className="input"
-                rows={3}
+              <TextField
+                label="Критерии приёмки"
                 value={taskForm.acceptanceCriteria}
                 onChange={(event) => updateTaskField('acceptanceCriteria', event.target.value)}
                 placeholder={'По одному критерию на строке\nНапример: добавлены тесты на новый сценарий'}
                 disabled={submitting}
-                aria-describedby="task-acceptance-hint"
+                fullWidth
+                multiline
+                minRows={3}
+                helperText="Каждый критерий с новой строки."
               />
-              <p id="task-acceptance-hint" className="field-hint">
-                Каждый критерий с новой строки.
-              </p>
-            </div>
 
-            <div className="field">
-              <label htmlFor="task-url">Ссылка на задачу</label>
-              <input
-                id="task-url"
-                name="task-url"
-                className="input"
+              <TextField
+                label="Ссылка на задачу"
                 value={taskForm.taskUrl}
                 onChange={(event) => updateTaskField('taskUrl', event.target.value)}
                 placeholder="https://..."
                 disabled={submitting}
+                fullWidth
               />
-            </div>
 
-            <div className="field">
-              <label htmlFor="task-artifacts">Артефакты</label>
-              <textarea
-                id="task-artifacts"
-                name="task-artifacts"
-                className="input"
-                rows={3}
+              <TextField
+                label="Артефакты"
                 value={taskForm.artifactsText}
                 onChange={(event) => updateTaskField('artifactsText', event.target.value)}
-                placeholder={'pr | https://example.com/pr/123 | Pull request'}
+                placeholder="pr | https://example.com/pr/123 | Pull request"
                 disabled={submitting}
-                aria-describedby="task-artifacts-hint"
+                fullWidth
+                multiline
+                minRows={3}
+                helperText="По одному на строке: тип | ссылка | подпись. Можно просто ссылку."
               />
-              <p id="task-artifacts-hint" className="field-hint">
-                По одному на строке: тип | ссылка | подпись. Можно просто ссылку.
-              </p>
-            </div>
 
-            {taskFormError && (
-              <p className="field-error" role="alert">
-                {taskFormError}
-              </p>
-            )}
-            {submitError && (
-              <p className="alert alert-error" role="alert">
-                {submitError}
-              </p>
-            )}
+              {taskFormError && <Alert severity="error">{taskFormError}</Alert>}
+              {submitError && <Alert severity="error">{submitError}</Alert>}
 
-            <div className="actions">
-              <button type="submit" className="btn primary" disabled={submitting}>
-                {submitting
-                  ? 'Сохраняем…'
-                  : editingTaskId
-                    ? 'Сохранить изменения'
-                    : 'Сохранить задачу'}
-              </button>
-              <button
-                type="button"
-                className="btn secondary"
-                onClick={closePanel}
-                disabled={submitting}
-              >
-                Отмена
-              </button>
-            </div>
-          </form>
-        </section>
+              <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
+                <Button type="submit" variant="contained" disabled={submitting}>
+                  {submitting
+                    ? 'Сохраняем…'
+                    : editingTaskId
+                      ? 'Сохранить изменения'
+                      : 'Сохранить задачу'}
+                </Button>
+                <Button variant="outlined" color="inherit" onClick={closePanel} disabled={submitting}>
+                  Отмена
+                </Button>
+              </Stack>
+            </Box>
+          </Stack>
+        </Paper>
       )}
 
       {panelMode === 'json' && (
-        <section className="panel import-panel" aria-label="Импорт задач">
-          <div className="panel-header">
-            <h2>Импорт задач из JSON</h2>
-            <button type="button" className="btn ghost" onClick={closePanel} disabled={submitting}>
-              Отмена
-            </button>
-          </div>
-          <form className="form" onSubmit={handleJsonSubmit} noValidate>
-            <div className="field">
-              <label htmlFor="tasks-json">JSON задач</label>
-              <textarea
-                id="tasks-json"
-                name="tasks-json"
-                className={formError ? 'input error' : 'input'}
-                rows={10}
+        <Paper variant="outlined" sx={{ p: 2.5 }} aria-label="Импорт задач">
+          <Stack spacing={2}>
+            <Stack direction="row" spacing={1} sx={{ justifyContent: 'space-between', alignItems: 'center' }}>
+              <Typography variant="h2">Импорт задач из JSON</Typography>
+              <Button variant="text" color="inherit" onClick={closePanel} disabled={submitting}>
+                Отмена
+              </Button>
+            </Stack>
+            <Box component="form" onSubmit={handleJsonSubmit} noValidate sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+              <TextField
+                label="JSON задач"
                 value={jsonText}
                 onChange={(event) => setJsonText(event.target.value)}
                 placeholder='Массив задач или объект { "tasks": [ ... ] }…'
-                autoComplete="off"
-                spellCheck={false}
                 disabled={submitting}
-                aria-describedby={formError ? 'tasks-json-error' : undefined}
+                fullWidth
+                multiline
+                minRows={10}
+                error={Boolean(formError)}
+                helperText={formError ?? undefined}
+                slotProps={{ htmlInput: { autoComplete: 'off', spellCheck: false } }}
               />
-              {formError && (
-                <p id="tasks-json-error" className="field-error" role="alert">
-                  {formError}
-                </p>
-              )}
-            </div>
 
-            <div className="field">
-              <label htmlFor="tasks-file">Или выберите файл .json (до 1 МиБ)</label>
-              <input
-                id="tasks-file"
-                name="tasks-file"
-                className="input file-input"
-                type="file"
-                accept=".json,application/json"
-                onChange={(event) => void handleFileChange(event)}
-                disabled={submitting}
-              />
-              {fileError && (
-                <p className="field-error" role="alert">
-                  {fileError}
-                </p>
-              )}
-            </div>
+              <Box>
+                <Button variant="outlined" component="label" startIcon={<UploadFileIcon />} disabled={submitting}>
+                  Выбрать файл .json (до 1 МиБ)
+                  <input
+                    hidden
+                    type="file"
+                    accept=".json,application/json"
+                    aria-label="Выбрать файл .json"
+                    onChange={(event) => void handleFileChange(event)}
+                  />
+                </Button>
+                {fileError && (
+                  <Alert severity="error" sx={{ mt: 1 }}>
+                    {fileError}
+                  </Alert>
+                )}
+              </Box>
 
-            {submitError && (
-              <p className="alert alert-error" role="alert">
-                {submitError}
-              </p>
-            )}
+              {submitError && <Alert severity="error">{submitError}</Alert>}
 
-            <div className="actions">
-              <button type="submit" className="btn primary" disabled={submitting}>
-                {submitting ? 'Импортируем…' : 'Импортировать'}
-              </button>
-              <button
-                type="button"
-                className="btn secondary"
-                onClick={closePanel}
-                disabled={submitting}
-              >
-                Отмена
-              </button>
-            </div>
-          </form>
-        </section>
+              <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
+                <Button type="submit" variant="contained" disabled={submitting}>
+                  {submitting ? 'Импортируем…' : 'Импортировать'}
+                </Button>
+                <Button variant="outlined" color="inherit" onClick={closePanel} disabled={submitting}>
+                  Отмена
+                </Button>
+              </Stack>
+            </Box>
+          </Stack>
+        </Paper>
       )}
 
       {tasks.length === 0 ? (
-        <EmptyState
-          title="Рабочих задач пока нет"
-          text="Добавьте рабочую задачу в форме или импортируйте JSON, чтобы подобрать компетенции."
-          action={
-            <>
-              <button type="button" className="btn primary" onClick={openNewTaskForm}>
-                Добавить задачу
-              </button>
-              <button type="button" className="btn secondary" onClick={openJsonPanel}>
-                Импортировать JSON
-              </button>
-            </>
-          }
-        />
+        panelMode === null && (
+          <EmptyState
+            title="Рабочих задач пока нет"
+            text="Добавьте рабочую задачу в форме или импортируйте JSON, чтобы подобрать компетенции."
+            action={
+              <>
+                <Button variant="contained" startIcon={<AddIcon />} onClick={openNewTaskForm}>
+                  Добавить задачу
+                </Button>
+                <Button variant="outlined" startIcon={<UploadFileIcon />} onClick={openJsonPanel}>
+                  Импортировать JSON
+                </Button>
+              </>
+            }
+          />
+        )
       ) : (
-        <section className="section">
-          <p className="muted">Найдено задач: {tasks.length}</p>
-          <div className="task-list">
+        <Stack spacing={1.5}>
+          <Typography variant="body2" color="text.secondary">
+            Найдено задач: {tasks.length}
+          </Typography>
+          <Stack spacing={1.5}>
             {tasks.map((task) => (
               <TaskListItem
                 key={task.taskId}
@@ -564,8 +543,8 @@ export function TasksPage() {
                 onDelete={setPendingDelete}
               />
             ))}
-          </div>
-        </section>
+          </Stack>
+        </Stack>
       )}
 
       <ConfirmDialog
@@ -582,6 +561,6 @@ export function TasksPage() {
           if (!deletingId) setPendingDelete(null);
         }}
       />
-    </div>
+    </Stack>
   );
 }

@@ -1,3 +1,6 @@
+import AssignmentIcon from '@mui/icons-material/Assignment';
+import DashboardIcon from '@mui/icons-material/Dashboard';
+import { AppBar, Box, Button, Container, Toolbar, Typography } from '@mui/material';
 import type { ReactNode } from 'react';
 import type { Route } from '../routing';
 
@@ -13,34 +16,90 @@ export function Layout({ route, children }: LayoutProps) {
     route.name === 'tasks' || route.name === 'task' || route.name === 'evidence';
 
   return (
-    <div className="app-shell">
-      <a className="skip-link" href="#main-content">
+    <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', bgcolor: 'background.default' }}>
+      <Box
+        component="a"
+        href="#main-content"
+        sx={{
+          position: 'absolute',
+          left: 16,
+          top: -64,
+          zIndex: 2000,
+          px: 2,
+          py: 1,
+          bgcolor: 'primary.main',
+          color: 'primary.contrastText',
+          borderRadius: 2,
+          textDecoration: 'none',
+          '&:focus': { top: 12 },
+        }}
+      >
         Перейти к содержимому
-      </a>
-      <header className="app-topbar">
-        <a className="brand" href="#/progress">
-          Skill Matrix Assistant
-        </a>
-        <nav className="app-nav" aria-label="Основная навигация">
-          <a
-            className={progressActive ? 'nav-link active' : 'nav-link'}
+      </Box>
+
+      <AppBar position="sticky" color="inherit" elevation={0}>
+        <Toolbar
+          sx={{
+            maxWidth: 'lg',
+            width: '100%',
+            mx: 'auto',
+            px: { xs: 2, sm: 3 },
+            gap: 2,
+            flexWrap: 'wrap',
+          }}
+        >
+          <Typography
+            component="a"
             href="#/progress"
-            aria-current={progressActive ? 'page' : undefined}
+            variant="h6"
+            sx={{
+              color: 'text.primary',
+              textDecoration: 'none',
+              fontWeight: 800,
+              mr: 'auto',
+              whiteSpace: 'nowrap',
+            }}
           >
-            Прогресс
-          </a>
-          <a
-            className={tasksActive ? 'nav-link active' : 'nav-link'}
-            href="#/tasks"
-            aria-current={tasksActive ? 'page' : undefined}
+            Skill Matrix Assistant
+          </Typography>
+          <Box
+            component="nav"
+            aria-label="Основная навигация"
+            sx={{ display: 'flex', gap: 0.5, flexWrap: 'wrap' }}
           >
-            Задачи
-          </a>
-        </nav>
-      </header>
-      <main id="main-content" className="app-main" tabIndex={-1}>
+            <Button
+              component="a"
+              href="#/progress"
+              startIcon={<DashboardIcon />}
+              variant={progressActive ? 'contained' : 'text'}
+              color={progressActive ? 'primary' : 'inherit'}
+              aria-current={progressActive ? 'page' : undefined}
+            >
+              Прогресс
+            </Button>
+            <Button
+              component="a"
+              href="#/tasks"
+              startIcon={<AssignmentIcon />}
+              variant={tasksActive ? 'contained' : 'text'}
+              color={tasksActive ? 'primary' : 'inherit'}
+              aria-current={tasksActive ? 'page' : undefined}
+            >
+              Задачи
+            </Button>
+          </Box>
+        </Toolbar>
+      </AppBar>
+
+      <Container
+        component="main"
+        id="main-content"
+        maxWidth="lg"
+        tabIndex={-1}
+        sx={{ flex: 1, py: { xs: 2, sm: 3 }, width: '100%' }}
+      >
         {children}
-      </main>
-    </div>
+      </Container>
+    </Box>
   );
 }

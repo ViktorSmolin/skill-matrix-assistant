@@ -10,6 +10,7 @@ import {
   Button,
   Card,
   CardContent,
+  Divider,
   IconButton,
   LinearProgress,
   Link,
@@ -22,6 +23,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
   ApiError,
   getCompetenceDetail,
+  getHumanDescription,
   searchCompetenceMaterials,
   type CompetenceDetail,
   type CompetenceMaterial,
@@ -69,31 +71,164 @@ function DetailSection({
   );
 }
 
-function RequirementsHint({ detail }: { detail: CompetenceDetail }) {
+function DescriptionHint({ detail }: { detail: CompetenceDetail }) {
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
+  const [open, setOpen] = useState(false);
+  const [pinned, setPinned] = useState(false);
+  const [humanDescription, setHumanDescription] = useState<string | null>(null);
+  const [cached, setCached] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const abortRef = useRef<AbortController | null>(null);
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const rawDescription = detail.description?.trim() ?? '';
   const requirements = detail.requirements;
+
+  useEffect(
+    () => () => {
+      if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+      abortRef.current?.abort();
+    },
+    [],
+  );
+
+  function clearCloseTimer(): void {
+    if (!closeTimerRef.current) return;
+    clearTimeout(closeTimerRef.current);
+    closeTimerRef.current = null;
+  }
+
+  function close(): void {
+    clearCloseTimer();
+    setOpen(false);
+    setAnchorEl(null);
+    setPinned(false);
+  }
+
+  async function load(force = false): Promise<void> {
+    if (!rawDescription) return;
+    if (loading || abortRef.current) return;
+    if (!force && (humanDescription !== null || error !== null)) return;
+    setLoading(true);
+    setError(null);
+    const controller = new AbortController();
+    abortRef.current = controller;
+    try {
+      const result = await getHumanDescription(detail.id, controller.signal);
+      if (controller.signal.aborted) return;
+      setHumanDescription(result.humanDescription);
+      setCached(result.cached);
+    } catch (descriptionError) {
+      if (controller.signal.aborted) return;
+      setHumanDescription(null);
+      setError(
+        descriptionError instanceof Error
+          ? descriptionError.message
+          : 'Не удалось переработать описание.',
+      );
+    } finally {
+      if (abortRef.current === controller) abortRef.current = null;
+      if (!controller.signal.aborted) setLoading(false);
+    }
+  }
+
+  function handleShow(anchor: HTMLElement, pin = false): void {
+    clearCloseTimer();
+    if (pin) setPinned(true);
+    setAnchorEl(anchor);
+    setOpen(true);
+    void load();
+  }
+
+  function handleMouseLeave(): void {
+    if (pinned) return;
+    clearCloseTimer();
+    closeTimerRef.current = setTimeout(() => {
+      closeTimerRef.current = null;
+      setOpen(false);
+      setAnchorEl(null);
+    }, 180);
+  }
+
+  const showFallback = Boolean(error) || !rawDescription;
+  const shownDescription = humanDescription ?? rawDescription;
 
   return (
     <>
       <IconButton
         size="small"
         color="warning"
-        aria-label="Что требуется по компетенции"
+        aria-label="Описание простыми словами"
         aria-haspopup="dialog"
-        aria-expanded={Boolean(anchorEl)}
-        onClick={(event) => setAnchorEl(event.currentTarget)}
+        aria-expanded={open}
+        onMouseEnter={(event) => handleShow(event.currentTarget)}
+        onMouseLeave={handleMouseLeave}
+        onFocus={(event) => handleShow(event.currentTarget)}
+        onClick={(event) => handleShow(event.currentTarget, true)}
       >
         <ErrorOutlineIcon fontSize="small" />
       </IconButton>
       <Popover
-        open={Boolean(anchorEl)}
+        open={open && Boolean(anchorEl)}
         anchorEl={anchorEl}
-        onClose={() => setAnchorEl(null)}
+        onClose={(_event, reason) => {
+          const anchor = anchorEl;
+          if (reason === 'escapeKeyDown') anchor?.focus();
+          close();
+        }}
         anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
         transformOrigin={{ vertical: 'top', horizontal: 'left' }}
-        slotProps={{ paper: { sx: { p: 2, maxWidth: 420 } } }}
+        slotProps={{
+          paper: {
+            onMouseEnter: clearCloseTimer,
+            onMouseLeave: handleMouseLeave,
+            sx: { p: 2, maxWidth: 420, maxHeight: '70vh', overflowY: 'auto' },
+          },
+        }}
       >
-        <Stack spacing={1}>
+        <Stack spacing={1.25} aria-live="polite">
+          <Typography variant="h3">Описание простыми словами</Typography>
+
+          {!rawDescription ? (
+            <Typography variant="body2" color="text.secondary">
+              Описание пока не заполнено.
+            </Typography>
+          ) : loading ? (
+            <>
+              <Typography variant="body2" color="text.secondary">
+                DeepSeek Harness перерабатывает описание...
+              </Typography>
+              <Typography variant="body2" sx={textValueSx}>
+                {rawDescription}
+              </Typography>
+            </>
+          ) : showFallback ? (
+            <>
+              <Alert severity="warning" sx={{ py: 0.5 }}>
+                Не удалось переработать описание. Показан исходный текст.
+              </Alert>
+              <Typography variant="body2" sx={textValueSx}>
+                {rawDescription}
+              </Typography>
+              <Box>
+                <Button variant="outlined" size="small" onClick={() => void load(true)}>
+                  Повторить
+                </Button>
+              </Box>
+            </>
+          ) : (
+            <>
+              <Typography variant="body2" sx={textValueSx}>
+                {shownDescription}
+              </Typography>
+              <Typography variant="caption" color="text.secondary">
+                {cached ? 'Переработано DeepSeek Harness · из кэша' : 'Переработано DeepSeek Harness'}
+              </Typography>
+            </>
+          )}
+
+          <Divider />
+
           <Typography variant="h3">Что требуется</Typography>
           {!requirements ? (
             <Typography variant="body2" color="text.secondary">
@@ -430,7 +565,7 @@ export function CompetenceDetailPage({
             )}
           </DetailSection>
 
-          <DetailSection title="Описание" action={<RequirementsHint detail={detail} />}>
+          <DetailSection title="Описание" action={<DescriptionHint detail={detail} />}>
             <TextOrFallback value={detail.description} />
           </DetailSection>
 

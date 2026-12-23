@@ -1,7 +1,7 @@
 ## Статус фазы
 
 **Фаза:** `09-human-description`  
-**Статус:** к реализации
+**Статус:** на тестировании
 
 > Статус инициативы — [../../status.md](../../status.md). Обновление через `/expd-status` (seals — user; auto — procedure из plan/init/execute: после Approved → `к реализации`).
 
@@ -9,14 +9,14 @@
 
 | Артефакт | Статус |
 |----------|--------|
-| `spec.md` | Approved |
-| `architecture.md` | создан |
-| `frontend.md` | создан |
+| `spec.md` |  Approved  |
+| `architecture.md` |  есть  |
+| `frontend.md` |  есть  |
 | `preview/screen-human-description.html` | создан |
-| `review.md` | — |
-| `tests.md` | — |
-| `test-session.md` | — |
-| Реализация | не начата |
+| `review.md` |  есть  |
+| `tests.md` |  есть  |
+| `test-session.md` |  —  |
+| Реализация |   на тестировании   |
 
 ### Кратко
 
@@ -30,7 +30,6 @@
 
 ### Осталось
 
-- Реализовать (`/expd-execute`)
 - Verify и review
 
 ### Расхождения с spec
@@ -56,10 +55,12 @@
      Chat-время не подставлять.
      cost-summary: частичная строка при finished_at; полная при «готово». -->
 
-- **started_at:** —
-- **finished_at:** —
+- **started_at:** 2026-12-24T00:13:34+07:00
+- **finished_at:** 2026-12-24T00:19:21+07:00
+- **manual_after_basis:** Фаза 09: app-скил, ядро с кэшем/логгером, endpoint, DescriptionHint с состояниями, тесты и документация
+- **blocked_seconds_at_finished:** 0
 - **review_started_at:** —
 - **ready_at:** —
-- **agent_active_seconds:** —
-- **agent_time_basis:** —
-- **agent_time_quality:** —
+- **agent_active_seconds:** 380
+- **agent_time_basis:** lease_elapsed
+- **agent_time_quality:** approximate

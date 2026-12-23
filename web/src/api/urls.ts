@@ -15,6 +15,11 @@ export function competencePath(competenceId: number): string {
   return `/api/competences/${assertCompetenceId(competenceId)}`;
 }
 
+/** Путь переработки описания компетенции через DeepSeek Harness. */
+export function humanDescriptionPath(competenceId: number): string {
+  return `/api/competences/${assertCompetenceId(competenceId)}/description/humanize`;
+}
+
 /** Путь поиска материалов компетенции через DeepSeek Harness. */
 export function materialsSearchPath(competenceId: number): string {
   return `/api/competences/${assertCompetenceId(competenceId)}/materials/search`;

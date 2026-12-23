@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import type { FastifyInstance } from 'fastify';
 import { afterEach, describe, expect, it } from 'vitest';
 import { DeepSeekHarnessError, type DeepSeekHarnessService } from '../src/core/deepseekHarness/index.js';
+import type { HumanDescriptionService } from '../src/core/humanDescription/index.js';
 import { createApp, type ServerConfig } from '../src/server/index.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -257,6 +258,123 @@ describe('server competence detail', () => {
     const expired = await appExpired.inject({ method: 'GET', url: '/api/competences/8375' });
     expect(expired.statusCode).toBe(200);
     expect((expired.json() as { studyPlan: { resources: unknown[] } }).studyPlan.resources).toEqual([]);
+  });
+});
+
+describe('server human description', () => {
+  it('перерабатывает описание, отдаёт кэш-флаг и обрабатывает 400/404/503', async () => {
+    const dir = makeTempDir();
+    copyFixtures(dir);
+    const seen: Array<{ competenceId: number; description: string; name: string }> = [];
+    const fakeService: HumanDescriptionService = {
+      async humanize(input) {
+        seen.push({
+          competenceId: input.competenceId,
+          description: input.description ?? '',
+          name: input.name,
+        });
+        return {
+          humanDescription: 'Нужно показать спецификацию и проверку критериев на рабочей задаче.',
+          cached: false,
+          generatedAt: '2026-12-23T12:00:00.000Z',
+        };
+      },
+    };
+    const app = createApp(makeConfig(dir), { logger: false, humanDescriptionService: fakeService });
+    apps.push(app);
+
+    const response = await app.inject({
+      method: 'POST',
+      url: '/api/competences/8375/description/humanize',
+    });
+    expect(response.statusCode).toBe(200);
+    expect(response.json()).toEqual({
+      humanDescription: 'Нужно показать спецификацию и проверку критериев на рабочей задаче.',
+      cached: false,
+      generatedAt: '2026-12-23T12:00:00.000Z',
+    });
+    expect(seen).toEqual([
+      {
+        competenceId: 8375,
+        description: expect.stringContaining('структурированную спецификацию'),
+        name: expect.stringContaining('Spec-driven development'),
+      },
+    ]);
+
+    const missing = await app.inject({
+      method: 'POST',
+      url: '/api/competences/999999/description/humanize',
+    });
+    expect(missing.statusCode).toBe(404);
+    expect(errorCode(missing.body)).toBe('NOT_FOUND');
+
+    const badId = await app.inject({
+      method: 'POST',
+      url: '/api/competences/abc/description/humanize',
+    });
+    expect(badId.statusCode).toBe(400);
+    expect(errorCode(badId.body)).toBe('BAD_REQUEST');
+
+    const matrix = JSON.parse(fs.readFileSync(baseMatrixPath, 'utf8')) as {
+      competencies: Array<{ id: number; description: string | null }>;
+    };
+    const emptyCompetence = matrix.competencies.find((item) => item.id === 8375);
+    expect(emptyCompetence).toBeDefined();
+    emptyCompetence!.description = null;
+    const emptyMatrixPath = path.join(dir, 'matrix-empty-description.json');
+    fs.writeFileSync(emptyMatrixPath, JSON.stringify(matrix, null, 2), 'utf8');
+    const emptyApp = createApp(makeConfig(dir, { matrixPath: emptyMatrixPath }), {
+      logger: false,
+      humanDescriptionService: fakeService,
+    });
+    apps.push(emptyApp);
+    const empty = await emptyApp.inject({
+      method: 'POST',
+      url: '/api/competences/8375/description/humanize',
+    });
+    expect(empty.statusCode).toBe(400);
+    expect(errorCode(empty.body)).toBe('BAD_REQUEST');
+
+    const failingApp = createApp(makeConfig(dir), {
+      logger: false,
+      humanDescriptionService: {
+        async humanize() {
+          throw new DeepSeekHarnessError(
+            'DeepSeek Harness недоступна: нет DEEPSEEK_API_KEY.',
+            'HARNESS_UNAVAILABLE',
+            503,
+          );
+        },
+      },
+    });
+    apps.push(failingApp);
+    const failed = await failingApp.inject({
+      method: 'POST',
+      url: '/api/competences/8375/description/humanize',
+    });
+    expect(failed.statusCode).toBe(503);
+    expect(errorCode(failed.body)).toBe('HARNESS_UNAVAILABLE');
+
+    for (const [code, status, statusCode] of [
+      ['INVALID_RESPONSE', 502, 502],
+      ['HARNESS_TIMEOUT', 504, 504],
+    ] as const) {
+      const errorApp = createApp(makeConfig(dir), {
+        logger: false,
+        humanDescriptionService: {
+          async humanize() {
+            throw new DeepSeekHarnessError(`ошибка ${code}`, code, status);
+          },
+        },
+      });
+      apps.push(errorApp);
+      const errorResponse = await errorApp.inject({
+        method: 'POST',
+        url: '/api/competences/8375/description/humanize',
+      });
+      expect(errorResponse.statusCode).toBe(statusCode);
+      expect(errorCode(errorResponse.body)).toBe(code);
+    }
   });
 });
 

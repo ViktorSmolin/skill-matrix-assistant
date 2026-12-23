@@ -99,6 +99,13 @@ export interface CompetenceRequirements {
   taskChecklist: string[];
 }
 
+/** Переработанное человеческим языком описание компетенции. */
+export interface HumanDescriptionResult {
+  humanDescription: string;
+  cached: boolean;
+  generatedAt: string;
+}
+
 /** Компетенция в полном списке матрицы. */
 export interface MatrixCompetenceItem {
   id: number;

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   competencePath,
+  humanDescriptionPath,
   materialsSearchPath,
   matrixCompetencesPath,
   packMarkdownPath,
@@ -40,6 +41,8 @@ describe('api urls', () => {
     expect(matrixCompetencesPath()).toBe('/api/competences');
     expect(competencePath(8375)).toBe('/api/competences/8375');
     expect(materialsSearchPath(8375)).toBe('/api/competences/8375/materials/search');
+    expect(humanDescriptionPath(8375)).toBe('/api/competences/8375/description/humanize');
+    expect(() => humanDescriptionPath(0)).toThrow();
     expect(() => materialsSearchPath(0)).toThrow();
     expect(() => competencePath(0)).toThrow();
     expect(() => competencePath(-5)).toThrow();

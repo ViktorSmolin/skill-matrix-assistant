@@ -3,6 +3,7 @@ import type {
   DeleteTaskResult,
   EvidencePack,
   EvidencePlan,
+  HumanDescriptionResult,
   ImportSummary,
   MatchSuggestion,
   MaterialSearchResult,
@@ -14,6 +15,7 @@ import type {
 } from './types';
 import {
   competencePath,
+  humanDescriptionPath,
   materialsSearchPath,
   matrixCompetencesPath,
   packMarkdownPath,
@@ -181,6 +183,18 @@ export function getCompetenceDetail(
   signal?: AbortSignal,
 ): Promise<CompetenceDetail> {
   return request<CompetenceDetail>(competencePath(competenceId), { signal });
+}
+
+/** Перерабатывает описание компетенции человеческим языком через DeepSeek Harness. */
+export function getHumanDescription(
+  competenceId: number,
+  signal?: AbortSignal,
+): Promise<HumanDescriptionResult> {
+  return request<HumanDescriptionResult>(humanDescriptionPath(competenceId), {
+    method: 'POST',
+    signal,
+    timeoutMs: 180_000,
+  });
 }
 
 /** Ищет учебные материалы компетенции через DeepSeek Harness. */

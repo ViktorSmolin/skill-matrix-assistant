@@ -11,6 +11,7 @@ export type ErrorCode =
   | 'HARNESS_ERROR'
   | 'HARNESS_TIMEOUT'
   | 'INVALID_RESPONSE'
+  | 'EMPTY_DESCRIPTION'
   | 'INTERNAL_ERROR';
 
 /** Ошибка маршрута с явным HTTP-статусом и кодом ответа. */

@@ -41,7 +41,8 @@ export type DeepSeekHarnessErrorCode =
   | 'HARNESS_UNAVAILABLE'
   | 'HARNESS_ERROR'
   | 'HARNESS_TIMEOUT'
-  | 'INVALID_RESPONSE';
+  | 'INVALID_RESPONSE'
+  | 'EMPTY_DESCRIPTION';
 
 export class DeepSeekHarnessError extends Error {
   readonly code: DeepSeekHarnessErrorCode;
@@ -419,7 +420,7 @@ export function runDshTask(
   });
 }
 
-function writeHarnessLog(
+export function writeHarnessLog(
   logDir: string | undefined,
   entry: {
     ok: boolean;
@@ -427,6 +428,7 @@ function writeHarnessLog(
     inputHash: string;
     durationMs: number;
     sessionId: string | null;
+    operation?: string;
     materials?: LearningMaterial[];
     errorCode?: string;
     errorMessage?: string;
@@ -472,6 +474,7 @@ export function createDeepSeekHarnessService(
         const materials = extractMaterials(output.text);
         writeHarnessLog(options.logDir, {
           ok: true,
+          operation: 'materials-search',
           competenceId: input.competenceId,
           inputHash,
           durationMs: Date.now() - started,
@@ -488,6 +491,7 @@ export function createDeepSeekHarnessService(
               );
         writeHarnessLog(options.logDir, {
           ok: false,
+          operation: 'materials-search',
           competenceId: input.competenceId,
           inputHash,
           durationMs: Date.now() - started,

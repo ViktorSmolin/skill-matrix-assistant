@@ -1,5 +1,6 @@
 import Fastify, { type FastifyInstance } from 'fastify';
 import type { DeepSeekHarnessService } from '../core/deepseekHarness/index.js';
+import type { HumanDescriptionService } from '../core/humanDescription/index.js';
 import type { ServerConfig } from './config.js';
 import { registerErrorHandlers } from './errors.js';
 import { registerCompetenceDetailRoutes } from './routes/competenceDetail.js';
@@ -19,6 +20,7 @@ export const BODY_LIMIT_BYTES = 1024 * 1024;
 export interface CreateAppOptions {
   logger?: boolean;
   materialSearchService?: DeepSeekHarnessService;
+  humanDescriptionService?: HumanDescriptionService;
 }
 
 /** Создаёт Fastify-приложение со всеми маршрутами и обработкой ошибок. */
@@ -33,7 +35,12 @@ export function createApp(config: ServerConfig, options: CreateAppOptions = {}):
   registerHealthRoutes(app, config);
   registerProgressRoutes(app, config);
   registerCriteriaRoutes(app, config);
-  registerCompetenceDetailRoutes(app, config, options.materialSearchService);
+  registerCompetenceDetailRoutes(
+    app,
+    config,
+    options.materialSearchService,
+    options.humanDescriptionService,
+  );
   registerTaskRoutes(app, config);
   registerMatchingRoutes(app, config);
   registerEvidenceRoutes(app, config);

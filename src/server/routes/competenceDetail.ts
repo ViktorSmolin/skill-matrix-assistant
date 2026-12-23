@@ -8,6 +8,11 @@ import {
   type DeepSeekHarnessService,
   type MaterialSearchInput,
 } from '../../core/deepseekHarness/index.js';
+import {
+  createHumanDescriptionService,
+  type HumanDescriptionInput,
+  type HumanDescriptionService,
+} from '../../core/humanDescription/index.js';
 import { loadMatrixSeed } from '../../core/matrix/index.js';
 import type { ServerConfig } from '../config.js';
 import { HttpError } from '../errors.js';
@@ -18,10 +23,13 @@ export function registerCompetenceDetailRoutes(
   app: FastifyInstance,
   config: ServerConfig,
   materialSearchService?: DeepSeekHarnessService,
+  humanDescriptionService?: HumanDescriptionService,
 ): void {
-  const service =
-    materialSearchService ??
-    createDeepSeekHarnessService({ logDir: path.join(config.dataDir, 'harness-runs') });
+  const logDir = path.join(config.dataDir, 'harness-runs');
+  const service = materialSearchService ?? createDeepSeekHarnessService({ logDir });
+  const descriptionService =
+    humanDescriptionService ??
+    createHumanDescriptionService({ dataDir: config.dataDir, logDir });
 
   app.get('/api/competences', async () => {
     const matrix = loadMatrixSeed(config.matrixPath);
@@ -89,6 +97,52 @@ export function registerCompetenceDetailRoutes(
         'Не удалось получить материалы через DeepSeek Harness',
       );
       throw new HttpError(502, 'HARNESS_ERROR', 'Не удалось получить материалы от DeepSeek Harness.');
+    }
+  });
+
+  app.post('/api/competences/:id/description/humanize', async (request) => {
+    const { id: rawId } = request.params as { id: string };
+    const id = parseCompetenceId(rawId);
+    const matrix = loadMatrixSeed(config.matrixPath);
+    const competence = matrix.competencies.find((item) => item.id === id);
+    if (!competence) {
+      throw new HttpError(404, 'NOT_FOUND', `Компетенция ${id} не найдена`);
+    }
+    const description = competence.description?.trim();
+    if (!description) {
+      throw new HttpError(400, 'BAD_REQUEST', 'У компетенции нет описания для переработки.');
+    }
+
+    const criteria = loadCriteriaSeed(config.criteriaPath);
+    const card = getCriteriaCard(criteria, id);
+    const input: HumanDescriptionInput = {
+      competenceId: competence.id,
+      name: competence.name,
+      category: competence.category,
+      cluster: competence.cluster,
+      description,
+      controlEvaluationTools: competence.controlEvaluationTools ?? null,
+      indicator: competence.indicator ?? null,
+      requirements: card
+        ? {
+            threshold: card.criteria.threshold,
+            evidencePackage: [...card.criteria.evidencePackage],
+            taskChecklist: [...card.criteria.taskChecklist],
+          }
+        : null,
+    };
+
+    try {
+      return await descriptionService.humanize(input);
+    } catch (error) {
+      if (error instanceof DeepSeekHarnessError) {
+        throw new HttpError(error.httpStatus, error.code, error.message);
+      }
+      request.log.warn(
+        { errorName: error instanceof Error ? error.name : 'unknown' },
+        'Не удалось переработать описание через DeepSeek Harness',
+      );
+      throw new HttpError(502, 'HARNESS_ERROR', 'Не удалось переработать описание.');
     }
   });
 }

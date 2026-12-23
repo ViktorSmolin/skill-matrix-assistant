@@ -100,6 +100,7 @@ describe('DeepSeek Harness adapter', () => {
       expect(files).toHaveLength(1);
       const log = fs.readFileSync(path.join(logDir, files[0]), 'utf8');
       expect(log).toContain('deepseek_harness');
+      expect(log).toContain('"operation": "materials-search"');
       expect(log).toContain('https://react.dev/');
       expect(log).not.toContain(input.description);
     } finally {

@@ -16,7 +16,7 @@
 | `06-server-docker` | готово | [spec.md](phases/06-server-docker/spec.md) |
 | `07-web-ui` | на тестировании | [spec.md](phases/07-web-ui/spec.md) |
 | `08-competence-detail` | на тестировании | [spec.md](phases/08-competence-detail/spec.md) |
-| `09-human-description` | к реализации | [spec.md](phases/09-human-description/spec.md) |
+| `09-human-description` | на тестировании | [spec.md](phases/09-human-description/spec.md) |
 
 ### Кратко
 
@@ -24,7 +24,7 @@
 
 ### Следующий шаг
 
-/expo-run-tests @.extra-powers/specs/skill-matrix-assistant/phases/07-web-ui/ — параллельно `08-competence-detail` (на тестировании), не блокирует
+/expo-run-tests @.extra-powers/specs/skill-matrix-assistant/phases/07-web-ui/ — параллельно `08-competence-detail` (на тестировании), `09-human-description` (на тестировании), не блокирует
 
 ### Сделано
 

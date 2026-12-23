@@ -1,0 +1,23 @@
+/*
+  Our own addition on top of the vendored wireframe.css (chalk-css).
+  Kept in a separate file so re-vendoring a newer chalk.css release never
+  clobbers it. Uses only chalk's own CSS variables — no new colors.
+
+  Usage: link after wireframe.css, add once per screen right after <body>:
+    <div class="wf-watermark">STRUCTURAL MOCKUP — NOT FINAL DESIGN</div>
+*/
+
+.wf-watermark {
+  position: fixed;
+  top: 42%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-24deg);
+  font-family: var(--wf-font);
+  font-size: 28px;
+  letter-spacing: 0.08em;
+  color: var(--wf-ink-ghost);
+  opacity: 0.35;
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 9999;
+}

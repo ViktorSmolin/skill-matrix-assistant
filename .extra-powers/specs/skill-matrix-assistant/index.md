@@ -29,7 +29,7 @@
 | 06-server-docker | [spec.md](phases/06-server-docker/spec.md) |
 | 07-web-ui | [spec.md](phases/07-web-ui/spec.md) |
 | 08-competence-detail | [spec.md](phases/08-competence-detail/spec.md) |
-| 09-human-description | — |
+| 09-human-description | [spec.md](phases/09-human-description/spec.md) |
 
 Список фаз и статусы — в [roadmap.md](roadmap.md) и [status.md](status.md).
 

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Структурный макет — описание простыми словами</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./wireframe.css" />
+    <link rel="stylesheet" href="./wireframe-watermark.css" />
+  </head>
+  <body>
+    <div class="wf-watermark">STRUCTURAL MOCKUP — NOT FINAL DESIGN</div>
+
+    <div class="wf-screen" data-kit="AppShell">
+      <nav class="wf-nav">
+        <span class="logo">Skill Matrix Assistant</span>
+        <span class="wf-spacer"></span>
+        <a class="nav-link active" href="#/progress">Прогресс</a>
+        <a class="nav-link" href="#/matrix">Матрица</a>
+        <a class="nav-link" href="#/tasks">Задачи</a>
+        <a class="nav-link" href="#/confirmed">Защищённые</a>
+      </nav>
+
+      <main class="wf-main">
+        <div class="wf-breadcrumb">
+          <a class="crumb" href="#/progress">Прогресс</a>
+          <span class="sep">/</span>
+          <span class="crumb current">8375</span>
+        </div>
+
+        <div class="wf-row">
+          <div class="wf-col">
+            <h1 class="wf-h1">8375 · Spec-driven development: исполнение спецификации</h1>
+            <span class="wf-muted">Основные · AI Engineering</span>
+          </div>
+          <span class="wf-spacer"></span>
+          <a class="wf-btn ghost" href="#/progress">← К прогрессу</a>
+        </div>
+
+        <div class="wf-note">
+          Блок «Описание»: исходный текст остаётся видимым; знак «!» открывает подсказку при
+          наведении, фокусе или клике.
+        </div>
+
+        <div class="wf-grid cols-2">
+          <div class="wf-col">
+            <section class="wf-panel" data-kit="DescriptionBlock">
+              <div class="wf-row">
+                <div class="wf-col">
+                  <h2 class="wf-h2">Описание</h2>
+                </div>
+                <span class="wf-spacer"></span>
+                <button class="wf-btn secondary sm icon" type="button" aria-label="Описание простыми словами">!</button>
+              </div>
+              <p class="wf-text">
+                До генерации использует структурированную спецификацию: цель, контекст,
+                acceptance criteria, ограничения, non-goals, тесты и definition of done.
+              </p>
+            </section>
+
+            <section class="wf-panel" data-kit="DescriptionPopover">
+              <div class="wf-row">
+                <div class="wf-col">
+                  <h2 class="wf-h2">Описание простыми словами</h2>
+                  <span class="wf-badge outline">Переработано DeepSeek Harness</span>
+                </div>
+              </div>
+              <p class="wf-text">
+                Компетенция про то, чтобы до начала генерации кода договориться о задаче: что
+                делаем, зачем, какие ограничения и как проверить результат. Нужно показать на
+                рабочей задаче спецификацию и проверку каждого критерия приёмки.
+              </p>
+              <div class="wf-note">
+                Повторный запрос: cached: true — тот же текст приходит быстро, подпись меняется на
+                «Переработано DeepSeek Harness · из кэша».
+              </div>
+              <div class="wf-divider"></div>
+              <h3 class="wf-h3">Что требуется</h3>
+              <p class="wf-text">
+                Чтобы подтвердить компетенцию, нужно выполнить требование на рабочей задаче:
+                <strong>100% AI-assisted задач свыше согласованного порога сложности</strong>.
+              </p>
+              <p class="wf-text">Для защиты приложите: спецификацию, harness-log, PR и тесты.</p>
+              <div class="wf-note">
+                Для компетенции без критериев здесь остаётся прежний fallback: «Для этой
+                компетенции требования к защите пока не заполнены. Ориентируйтесь на описание,
+                контрольно-оценочные средства и индикатор.»
+              </div>
+            </section>
+          </div>
+
+          <div class="wf-col">
+            <section class="wf-panel" data-kit="CompetenceContext">
+              <div class="wf-panel-header">
+                <h2 class="wf-h2">Требования для защиты</h2>
+              </div>
+              <p class="wf-text">
+                Порог, пакет доказательств и чек-лист остаются в отдельном блоке — подсказка
+                описания их не дублирует.
+              </p>
+            </section>
+            <section class="wf-panel" data-kit="StudyMaterials">
+              <div class="wf-panel-header">
+                <h2 class="wf-h2">Материалы для изучения</h2>
+              </div>
+              <p class="wf-text">Кнопка «Найти материалы» — существующий сценарий DeepSeek Harness.</p>
+            </section>
+          </div>
+        </div>
+
+        <div class="wf-divider"></div>
+
+        <h2 class="wf-h2">Состояния подсказки</h2>
+        <div class="wf-grid cols-3">
+          <div class="wf-box" data-kit="DescriptionLoading">
+            <div class="wf-label">Загрузка</div>
+            <p class="wf-text">DeepSeek Harness перерабатывает описание…</p>
+            <div class="wf-box dashed">
+              <div class="wf-label">Исходный текст показывается сразу</div>
+              <div class="wf-text">
+                До генерации использует структурированную спецификацию: цель, контекст,
+                acceptance criteria, ограничения, non-goals, тесты и definition of done.
+              </div>
+            </div>
+            <div class="wf-note">Реального процента у HTTP-запроса нет — прогресс не показываем.</div>
+          </div>
+
+          <div class="wf-alert error" data-kit="DescriptionFallback">
+            <span class="alert-icon">!</span>
+            <div class="alert-body">
+              <div class="alert-title">Не удалось переработать описание. Показан исходный текст.</div>
+              <div class="alert-text">
+                До генерации использует структурированную спецификацию: цель, контекст, acceptance
+                criteria, ограничения, non-goals, тесты и definition of done.
+              </div>
+              <div class="wf-row">
+                <button class="wf-btn secondary sm" type="button">Повторить</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="wf-empty" data-kit="DescriptionEmpty">
+            <div class="empty-icon">∅</div>
+            <div class="empty-title">Описание пока не заполнено.</div>
+            <div class="empty-text">
+              Поле description пустое — DeepSeek Harness не вызывается, запрос не отправляется.
+            </div>
+          </div>
+        </div>
+
+        <div class="wf-note">
+          Focus/клик закрепляют popover, Esc/клик вне/уход курсора закрывают; на узком экране
+          popover ограничен шириной окна. Предположение: конкретная форма popover, задержка
+          закрытия и расположение подписи «Переработано DeepSeek Harness» уточняются на ревью.
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

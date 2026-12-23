@@ -16,7 +16,7 @@
 | `06-server-docker` | готово | [spec.md](phases/06-server-docker/spec.md) |
 | `07-web-ui` | на тестировании | [spec.md](phases/07-web-ui/spec.md) |
 | `08-competence-detail` | на тестировании | [spec.md](phases/08-competence-detail/spec.md) |
-| `09-human-description` | в плане | — |
+| `09-human-description` | к реализации | [spec.md](phases/09-human-description/spec.md) |
 
 ### Кратко
 
